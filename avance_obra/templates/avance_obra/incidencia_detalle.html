@@ -1,0 +1,25 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}{{ incidencia.titulo }} | IIC INGENIEROS{% endblock %}
+{% block page_title %}Incidencia de obra{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/evidencias.css' %}"><link rel="stylesheet" href="{% static 'css/gastos.css' %}">{% endblock %}
+{% block content %}
+<main class="evidence-shell">
+<a href="{% url 'detalle_proyecto' incidencia.proyecto_id %}?pestana=incidencias">Volver a {{ incidencia.proyecto.nombre }}</a>
+<section class="evidence-panel" data-modal-content data-modal-size="large"><header class="evidence-section-heading"><div><p class="evidence-eyebrow">{{ incidencia.get_categoria_display }} · {{ incidencia.get_prioridad_display }}</p><h1>{{ incidencia.titulo }}</h1></div><span class="evidence-tag">{{ incidencia.get_estado_display }}{% if incidencia.vencida %} · Vencida{% endif %}</span></header>
+<div class="evidence-overview-body"><p>{{ incidencia.descripcion|linebreaksbr }}</p><dl class="evidence-info-grid"><div><dt>Actividad</dt><dd>{{ incidencia.actividad.nombre|default:'Sin actividad asociada' }}</dd></div><div><dt>Responsable</dt><dd>{{ incidencia.responsable|default:'Sin responsable registrado' }}</dd></div><div><dt>Fecha límite</dt><dd>{{ incidencia.fecha_limite|date:'d/m/Y'|default:'Sin fecha límite' }}</dd></div><div><dt>Registrada</dt><dd>{{ incidencia.fecha_registro|date:'d/m/Y H:i' }} · {{ incidencia.registrado_por.username|default:'Usuario no disponible' }}</dd></div></dl>
+{% if evidencias %}<h2>Evidencias asociadas</h2><div class="evidence-grid">{% for evidencia in evidencias %}<a data-modal-url href="{% url 'detalle_evidencia' incidencia.proyecto_id evidencia.pk %}"><img src="{% url 'archivo_evidencia' incidencia.proyecto_id evidencia.pk 'miniatura' %}" alt="{{ evidencia.titulo }}" width="240" loading="lazy"><p>{{ evidencia.titulo }}</p></a>{% endfor %}</div>{% endif %}
+<h2>Historial de seguimiento</h2>{% for seguimiento in seguimientos %}<article class="evidence-activity"><p><strong>{{ seguimiento.autor.username|default:'Usuario no disponible' }}</strong> · {{ seguimiento.fecha_registro|date:'d/m/Y H:i' }} · {{ seguimiento.get_estado_anterior_display }} → {{ seguimiento.get_estado_nuevo_display }}</p><p>{{ seguimiento.comentario|linebreaksbr }}</p></article>{% empty %}<p>Sin seguimientos registrados.</p>{% endfor %}
+{% if puede_editar %}
+<h2>Registrar seguimiento</h2>
+<form method="post" class="expense-form">
+    {% csrf_token %}
+    {% if form.errors %}<div class="evidence-form-errors" role="alert">Revisa los campos indicados. {{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">{% for field in form %}<div class="form-field{% if field.name == 'comentario' %} form-full{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{{ field.errors }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}</div>{% endfor %}</div>
+    <div class="form-actions"><a href="{% url 'detalle_proyecto' incidencia.proyecto_id %}?pestana=incidencias" class="secondary-button">Cancelar</a><button type="submit" class="evidence-button evidence-button-primary">Guardar seguimiento</button></div>
+</form>
+{% else %}
+<div class="form-actions"><a href="{% url 'detalle_proyecto' incidencia.proyecto_id %}?pestana=incidencias" class="secondary-button">Volver al proyecto</a></div>
+{% endif %}
+</div></section></main>
+{% endblock %}

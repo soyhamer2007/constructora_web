@@ -1,0 +1,341 @@
+:root {
+  --brand-graphite: #1C1C1C;
+  --brand-dark: #1C1C1C;
+  --brand-muted: #5A5A5A;
+  --brand-orange: #D35400;
+  --brand-amber: #F2A900;
+  --brand-paper: #F5F5F5;
+  --brand-line: #DEDEDE;
+  --brand-gradient: linear-gradient(110deg, #F2A900, #F2A900);
+  --primary: #1C1C1C;
+  --primary-dark: #1C1C1C;
+  --primary-soft: #F5F5F5;
+  --accent: #D35400;
+  --accent-soft: #F8E9DF;
+  --background: #F5F5F5;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F5;
+  --surface-muted: #EEEEEE;
+  --text: #1C1C1C;
+  --text-soft: #5A5A5A;
+  --text-muted: #5A5A5A;
+  --border: #DEDEDE;
+}
+
+body {
+  font-family: var(--font-family);
+}
+
+body h1,
+body h2,
+body h3 {
+  font-family: var(--font-family);
+}
+
+body.enterprise-app {
+  --primary: #1C1C1C;
+  --primary-dark: #1C1C1C;
+  --primary-soft: #F5F5F5;
+  --accent: #D35400;
+  --accent-soft: #F8E9DF;
+  --accent-alt: #5A5A5A;
+  --background: #F5F5F5;
+  --surface: #FFFFFF;
+  --surface-alt: #F5F5F5;
+  --surface-muted: #EEEEEE;
+  --border: #DEDEDE;
+  --text: #1C1C1C;
+  --text-soft: #5A5A5A;
+  --text-muted: #5A5A5A;
+  --warning: #D35400;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-family);
+}
+
+body.enterprise-app :is(h1, h2, h3, .module-toolbar h2, .dash-heading h1) {
+  font-family: var(--font-family);
+  letter-spacing: 0;
+}
+
+.enterprise-app .dash-heading h1 {
+  font-family: var(--font-family);
+  letter-spacing: 0;
+}
+
+.app-sidebar {
+  background: #1C1C1C;
+  border-color: #333333;
+}
+
+.app-nav-link.active {
+  background: #F2A900;
+  color: #1C1C1C;
+  box-shadow: none;
+}
+
+.app-nav-link.active > .bi,
+.app-nav-link.active[data-nav] > .bi {
+  color: #1C1C1C;
+}
+
+.app-workspace-mark,
+.app-avatar {
+  color: #1C1C1C;
+  background: #F2A900;
+}
+
+.app-icon-button:hover {
+  color: #D35400;
+  background: #F8E9DF;
+}
+
+.app-topbar {
+  background: #F5F5F5F5;
+  border-bottom-color: #DEDEDE;
+}
+
+.app-breadcrumb > strong,
+.module-toolbar h2,
+.enterprise-app .ui-page-heading h1,
+.enterprise-app .dash-kpi-value {
+  color: #1C1C1C;
+}
+
+.app-account-copy small,
+.module-eyebrow,
+.project-reference,
+.app-breadcrumb > a,
+.enterprise-app .ui-page-heading p:not(.eyebrow),
+.enterprise-app .ui-kpi > span,
+.enterprise-app .ui-kpi > small {
+  color: #5A5A5A;
+}
+
+.enterprise-app :is(.primary-button, .project-primary-button, .gasto-primary-button, .expense-primary-button, .btn-primary, .ui-button-primary, .dash-button-primary, .login-btn),
+.enterprise-app .form-actions button:not([class]) {
+  background: #F2A900;
+  border-color: #F2A900;
+  color: #1C1C1C;
+}
+
+.enterprise-app :is(.primary-button, .project-primary-button, .gasto-primary-button, .expense-primary-button, .btn-primary, .ui-button-primary, .dash-button-primary, .login-btn):hover,
+.enterprise-app .form-actions button:not([class]):hover {
+  background: #DFA000;
+  border-color: #DFA000;
+  color: #1C1C1C;
+}
+
+.enterprise-app :is(.secondary-button, .ghost-button, .ui-button-secondary, .dash-button-secondary, .clear-filters) {
+  color: #1C1C1C;
+  border-color: #DEDEDE;
+  background: #FFFFFF;
+}
+
+.enterprise-app :is(.ui-inline-link, .dash-text-link, .dash-text-blue, .eyebrow, .ui-page-heading .eyebrow) {
+  color: #D35400;
+}
+
+.enterprise-app :is(input, select, textarea):focus,
+.app-global-search:focus-within {
+  border-color: #D35400;
+  box-shadow: 0 0 0 3px #D3540026;
+}
+
+.enterprise-app :focus-visible {
+  outline-color: #D35400;
+}
+
+.enterprise-app input[type="checkbox"],
+.enterprise-app input[type="radio"] {
+  accent-color: #D35400;
+}
+
+.enterprise-app :is(.ui-panel, .dash-panel, .content-card, .form-card, .confirm-box, .operations-chart, .operations-timeline, .project-card, .legal-document) {
+  border-color: #DEDEDE;
+}
+
+.enterprise-app :is(.ui-kpi, .dash-kpi) {
+  border-color: #DEDEDE;
+  border-top-color: #F2A900;
+}
+
+.enterprise-app .ui-kpi:nth-child(n),
+.enterprise-app .dash-kpi:nth-child(n) {
+  border-top-color: #F2A900;
+}
+
+.dashboard-page .dash-heading,
+.chat-ia .chat-header {
+  background: #1C1C1C;
+}
+
+.dashboard-page .dash-heading .dash-eyebrow,
+.dash-heading-meta > .bi {
+  color: #F2A900;
+}
+
+.enterprise-app :is(.dash-icon-blue, .dash-icon-amber, .project-card-icon, .app-settings-icon, .dash-details-icon, .assistant-context-icon, .intelligence-spark) {
+  color: #D35400;
+  background: #F8E9DF;
+  border-color: #F2D3C1;
+}
+
+.enterprise-app :is(.dash-icon-teal, .dash-icon-steel) {
+  color: #5A5A5A;
+  background: #EEEEEE;
+}
+
+.chat-launcher,
+.chat-ia .chat-input button {
+  color: #1C1C1C;
+  background: #F2A900;
+  border-color: #F2A900;
+}
+
+.chat-launcher:hover,
+.chat-ia .chat-input button:hover {
+  background: #DFA000;
+  border-color: #DFA000;
+  color: #1C1C1C;
+}
+
+body.login-page {
+  color: #1C1C1C;
+  background: #1C1C1C;
+  font-family: var(--font-family);
+}
+
+.login-backdrop,
+.login-backdrop::after {
+  background-color: #1C1C1C;
+}
+
+.login-backdrop::after {
+  background: linear-gradient(180deg, #1C1C1CD9 0%, #1C1C1C75 33%, #1C1C1C14 62%, #1C1C1CE8 100%), linear-gradient(90deg, #1C1C1C52, transparent 72%);
+}
+
+.login-panel {
+  border-color: #FFFFFF;
+  background: #F5F5F5;
+}
+
+.login-form h1,
+.login-form h3 {
+  color: #1C1C1C;
+  font-family: var(--font-family);
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.login-form .auth-eyebrow,
+.signup-text a,
+.field-label-row a {
+  color: #D35400;
+}
+
+.login-page .login-btn {
+  background: #F2A900;
+  border-color: #F2A900;
+  color: #1C1C1C;
+}
+
+.login-page .login-btn:hover {
+  background: #DFA000;
+  border-color: #DFA000;
+  color: #1C1C1C;
+}
+
+.login-page .input-wrap input:focus,
+.login-page .registration-input:focus {
+  border-color: #D35400;
+  box-shadow: 0 0 0 3px #D3540026;
+}
+
+.login-page :focus-visible {
+  outline-color: #D35400;
+}
+
+.auth-status {
+  border-color: #F2D3C1;
+  background: #F8E9DF;
+  color: #D35400;
+}
+
+#header {
+  background: #1C1C1C;
+  border-bottom-color: #F2A900;
+}
+
+#site-name > a {
+  color: #F5F5F5;
+}
+
+.admin-brand-mark {
+  color: #1C1C1C;
+  background: #F2A900;
+}
+
+html[data-theme="light"] {
+  --primary: #1C1C1C;
+  --secondary: #1C1C1C;
+  --accent: #F2A900;
+  --body-fg: #1C1C1C;
+  --body-quiet-color: #5A5A5A;
+  --body-medium-color: #5A5A5A;
+  --body-loud-color: #1C1C1C;
+  --header-bg: #1C1C1C;
+  --header-branding-color: #F2A900;
+  --breadcrumbs-bg: #5A5A5A;
+  --link-fg: #D35400;
+  --link-hover-color: #A94100;
+  --link-selected-fg: #D35400;
+  --darkened-bg: #F5F5F5;
+  --selected-bg: #EEEEEE;
+  --selected-row: #FFF3D6;
+  --button-fg: #1C1C1C;
+  --button-bg: #F2A900;
+  --button-hover-bg: #DFA000;
+  --default-button-bg: #F2A900;
+  --default-button-hover-bg: #DFA000;
+  --object-tools-fg: #1C1C1C;
+  --object-tools-bg: #F2A900;
+  --object-tools-hover-bg: #DFA000;
+}
+
+html[data-theme="dark"] {
+  --primary: #5A5A5A;
+  --secondary: #1C1C1C;
+  --accent: #F2A900;
+  --body-bg: #1C1C1C;
+  --body-fg: #F5F5F5;
+  --body-quiet-color: #DEDEDE;
+  --body-medium-color: #DEDEDE;
+  --body-loud-color: #F5F5F5;
+  --header-bg: #1C1C1C;
+  --header-color: #F5F5F5;
+  --header-branding-color: #F2A900;
+  --breadcrumbs-bg: #5A5A5A;
+  --breadcrumbs-fg: #F5F5F5;
+  --breadcrumbs-link-fg: #F5F5F5;
+  --link-fg: #F2A900;
+  --link-hover-color: #F5F5F5;
+  --link-selected-fg: #F2A900;
+  --darkened-bg: #1C1C1C;
+  --selected-bg: #5A5A5A;
+  --selected-row: #5A5A5A;
+  --button-fg: #1C1C1C;
+  --button-bg: #F2A900;
+  --button-hover-bg: #DFA000;
+  --default-button-bg: #F2A900;
+  --default-button-hover-bg: #DFA000;
+  --object-tools-fg: #1C1C1C;
+  --object-tools-bg: #F2A900;
+  --object-tools-hover-bg: #DFA000;
+}
+
+@media (max-width: 800px) {
+  .login-backdrop::after {
+    background: linear-gradient(180deg, #1C1C1C52, #1C1C1C80 55%, #1C1C1CF2);
+  }
+}

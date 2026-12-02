@@ -1,0 +1,70 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Gastos | Constructora{% endblock %}
+{% block page_title %}Gastos de obra{% endblock %}
+{% block body_class %}gastos-page operations-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+<link rel="stylesheet" href="{% static 'css/operaciones.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-wallet2"></i> Control financiero</p>
+                    <h1>Gastos de obra</h1>
+                    <p>Registra y consulta los egresos asociados a cada proyecto.</p>
+                </div>
+                <a class="expense-primary-button" href="{% url 'nuevo_gasto' %}" data-modal-url><i class="bi bi-plus-lg"></i> Nuevo gasto</a>
+            </header>
+{% now "Y-m" as current_month %}
+<section class="ui-kpis module-kpis" aria-label="Resumen financiero de obra">
+<article class="ui-kpi"><span><i class="bi bi-wallet2" aria-hidden="true"></i> Gasto acumulado</span><strong id="expense-total">—</strong><small>Registrado y pagado · sin anulaciones</small></article>
+<article class="ui-kpi"><span><i class="bi bi-calendar3" aria-hidden="true"></i> Gastos del mes</span><strong id="expense-month">—</strong><small>Mes actual · sin anulaciones</small></article>
+<article class="ui-kpi"><span><i class="bi bi-tags" aria-hidden="true"></i> Categorías utilizadas</span><strong id="expense-categories">—</strong><small>{{ gastos|length }} comprobantes y registros</small></article>
+</section>
+            <div class="operations-chart-grid" id="expense-charts" hidden>
+                <section class="operations-chart" aria-labelledby="expense-category-title"><h2 id="expense-category-title">Distribución por categoría</h2><p>Gastos registrados y pagados de todos los proyectos · excluye anulados.</p><div class="operations-bars" id="expense-category-chart"></div></section>
+                <section class="operations-chart" aria-labelledby="expense-month-title"><h2 id="expense-month-title">Evolución de gastos</h2><p>Últimos seis meses con registros vigentes · importes en soles.</p><div class="operations-bars" id="expense-month-chart"></div></section>
+            </div>
+            <div class="operations-heading"><div><h2>Registro de gastos</h2><p>Consulta los egresos por proyecto, categoría y estado.</p></div><span class="operations-count">{{ gastos|length }} registros</span></div>
+            <div class="expense-table-wrap">
+                {% if gastos %}
+                    <table data-table-tools class="expense-table">
+                        <thead><tr><th>Descripción</th><th>Proyecto</th><th>Categoría</th><th>Fecha</th><th>Monto</th><th>Estado</th><th>Acciones</th></tr></thead>
+                        <tbody>
+                            {% for gasto in gastos %}
+                                <tr data-expense-amount="{{ gasto.monto|unlocalize }}" data-expense-state="{{ gasto.estado }}" data-expense-month="{{ gasto.fecha|date:'Y-m' }}" data-expense-category="{{ gasto.categoria }}" data-expense-category-label="{{ gasto.get_categoria_display }}">
+                                    <td><strong>{{ gasto.descripcion }}</strong><small>{{ gasto.proveedor|default:'Sin proveedor' }}</small></td>
+                                    <td>{{ gasto.proyecto.nombre }}</td>
+                                    <td>{{ gasto.get_categoria_display }}</td>
+                                    <td>{{ gasto.fecha|date:'d/m/Y' }}</td>
+                                    <td class="expense-amount">S/ {{ gasto.monto|floatformat:2 }}</td>
+                                    <td><span class="expense-badge {{ gasto.estado }}">{{ gasto.get_estado_display }}</span></td>
+                                    <td><div class="expense-actions"><a data-modal-url href="{% url 'editar_gasto' gasto.id %}" title="Editar gasto" aria-label="Editar gasto"><i class="bi bi-pencil"></i></a><a data-modal-url href="{% url 'eliminar_gasto' gasto.id %}" class="delete" title="Eliminar gasto" aria-label="Eliminar gasto"><i class="bi bi-trash3"></i></a></div></td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="expense-empty"><i class="bi bi-wallet2"></i><strong>No existen gastos registrados.</strong><span>Comienza agregando el primer egreso de una obra.</span></div>
+                {% endif %}
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/operaciones.js' %}"></script>
+<script>
+(() => {
+const rows = [...document.querySelectorAll('[data-expense-amount]')];
+const valid = rows.filter(row => row.dataset.expenseState !== 'anulado');
+const currency = new Intl.NumberFormat('es-PE', {style: 'currency', currency: 'PEN'});
+const sum = items => currency.format(items.reduce((total, row) => total + Math.round(Number(row.dataset.expenseAmount) * 100), 0) / 100);
+document.getElementById('expense-total').textContent = sum(valid);
+document.getElementById('expense-month').textContent = sum(valid.filter(row => row.dataset.expenseMonth === '{% now "Y-m" %}'));
+document.getElementById('expense-categories').textContent = new Set(rows.map(row => row.dataset.expenseCategory)).size;
+})();
+</script>
+{% endblock %}

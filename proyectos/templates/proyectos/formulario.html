@@ -1,0 +1,117 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}{% if proyecto %}
+            Editar Proyecto
+        {% else %}
+            Nuevo Proyecto
+        {% endif %}{% endblock %}
+{% block page_title %}Proyectos y obras{% endblock %}
+{% block body_class %}trabajadores-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">
+{% endblock %}
+{% block content %}
+<main class="page-shell">
+    <section class="form-card ui-panel" data-modal-content data-modal-size="medium">
+    <div class="section-header ui-page-heading">
+    <div>
+    <h1>
+        {% if proyecto %}
+            Editar Proyecto
+        {% else %}
+            Nuevo Proyecto
+        {% endif %}
+    </h1>
+    <p>Registra y administra la información de la obra.</p>
+    </div>
+    <a href="{% url 'lista_proyectos' %}" class="secondary-button">Cancelar</a>
+    </div>
+
+    <form method="POST">
+
+                    {% csrf_token %}
+                    {% if puede_finanzas %}<div class="form-field"><label for="presupuesto_aprobado">Presupuesto aprobado (S/)</label><input id="presupuesto_aprobado" type="number" name="presupuesto_aprobado" min="0" step="0.01" value="{{ datos.presupuesto_aprobado }}"><small>Dejar vacío si no hay presupuesto aprobado registrado.</small></div>{% endif %}
+        {% if errores %}<div class="alert alert-danger" role="alert"><ul>{% for error in errores %}<li>{{ error }}</li>{% endfor %}</ul></div>{% endif %}
+
+        <div class="form-section">
+        <div class="form-grid">
+
+        <div class="field">
+            <label for="nombre">Nombre:</label>
+            <input
+                id="nombre"
+                type="text"
+                name="nombre"
+                value="{{ datos.nombre|default:'' }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="descripcion">Descripción:</label>
+            <textarea
+                id="descripcion"
+                name="descripcion"
+                rows="4"
+            >{{ datos.descripcion|default:'' }}</textarea>
+        </div>
+
+        <div class="field">
+            <label for="ubicacion">Ubicación:</label>
+            <input
+                id="ubicacion"
+                type="text"
+                name="ubicacion"
+                value="{{ datos.ubicacion|default:'' }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="fecha_inicio">Fecha de inicio:</label>
+            <input
+                id="fecha_inicio"
+                type="date"
+                name="fecha_inicio"
+                value="{{ datos.fecha_inicio|default:'' }}"
+                required
+            >
+        </div>
+
+        <div class="field">
+            <label for="fecha_fin">Fecha de fin:</label>
+            <input
+                id="fecha_fin"
+                type="date"
+                name="fecha_fin"
+                value="{{ datos.fecha_fin|default:'' }}"
+            >
+        </div>
+
+        <div class="field">
+            <label for="estado">Estado:</label>
+
+            <select id="estado" name="estado" required>
+
+                {% for codigo, nombre in estados %}
+                <option value="{{ codigo }}"{% if datos.estado == codigo %} selected{% endif %}>{{ nombre }}</option>
+                {% endfor %}
+
+            </select>
+
+        </div>
+        </div>
+        </div>
+
+        <div class="form-actions">
+            <a href="{% url 'lista_proyectos' %}" class="secondary-button">Cancelar</a>
+            <button type="submit" class="primary-button">Guardar proyecto</button>
+        </div>
+
+    </form>
+    </section>
+</main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

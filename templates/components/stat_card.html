@@ -1,0 +1,1 @@
+<article class="ui-kpi"><span>{% if icon %}<i class="bi bi-{{ icon }}" aria-hidden="true"></i> {% endif %}{{ label }}</span><strong>{{ value|default_if_none:'—' }}{% if suffix %}<small>{{ suffix }}</small>{% endif %}</strong>{% if detail %}<small>{{ detail }}</small>{% endif %}</article>

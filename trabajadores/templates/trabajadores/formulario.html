@@ -1,0 +1,174 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}{% if trabajador %}
+            Editar trabajador
+        {% else %}
+            Nuevo trabajador
+        {% endif %}{% endblock %}
+{% block page_title %}Personal y trabajadores{% endblock %}
+{% block body_class %}trabajadores-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">
+{% endblock %}
+{% block content %}
+<div class="page-shell">
+        <div class="form-card ui-panel" data-modal-content data-modal-size="medium">
+            <div class="section-header ui-page-heading">
+                <div>
+                    <h1>
+                        {% if trabajador %}
+                            Editar trabajador
+                        {% else %}
+                            Nuevo trabajador
+                        {% endif %}
+                    </h1>
+                    <p>Complete la información del personal</p>
+                </div>
+                <a href="{% url 'lista_trabajadores' %}" class="secondary-button">
+                    <i class="bi bi-arrow-left"></i>
+                    Cancelar
+                </a>
+            </div>
+
+            <form method="post" action="{% if trabajador %}{% url 'editar_trabajador' trabajador.id %}{% else %}{% url 'nuevo_trabajador' %}{% endif %}">
+                {% csrf_token %}
+
+               <div class="form-section">
+
+    <div class="form-grid trabajador-grid">
+
+
+        <div class="field">
+            <label for="dni">DNI</label>
+            <input 
+                id="dni"
+                type="text"
+                name="dni" inputmode="numeric" minlength="8" maxlength="8" pattern="[0-9]{8}" data-digits="8"
+                value="{{ trabajador.dni|default:'' }}"
+                required>
+        </div>
+
+
+        <div class="field">
+            <label for="nombres">Nombres</label>
+            <input 
+                id="nombres"
+                type="text"
+                name="nombres"
+                value="{{ trabajador.nombres|default:'' }}"
+                required>
+        </div>
+
+
+        <div class="field">
+            <label for="apellidos">Apellidos</label>
+            <input 
+                id="apellidos"
+                type="text"
+                name="apellidos"
+                value="{{ trabajador.apellidos|default:'' }}"
+                required>
+        </div>
+
+
+
+
+        <div class="field">
+            <label for="cargo">Cargo</label>
+            <input 
+                id="cargo"
+                type="text"
+                name="cargo"
+                value="{{ trabajador.cargo|default:'' }}"
+                required>
+        </div>
+
+
+        <div class="field">
+
+            <label for="tipo_trabajador">Tipo de trabajador</label>
+            <select id="tipo_trabajador" name="tipo_trabajador" required>
+                <option value="administrativo">Administrativo</option>
+                <option value="obra" {% if trabajador.tipo_trabajador == 'obra' %}selected{% endif %}>Obra</option>
+            </select>
+        </div>
+
+
+        <div class="field">
+
+            <label for="estado">
+                Estado
+            </label>
+
+            <select id="estado" name="estado">
+
+                <option value="activo"
+                {% if not trabajador or trabajador.estado == 'activo' %}
+                selected
+                {% endif %}
+                >
+                    Activo
+                </option>
+
+
+                <option value="inactivo"
+                {% if trabajador and trabajador.estado == 'inactivo' %}
+                selected
+                {% endif %}
+                >
+                    Inactivo
+                </option>
+
+
+            </select>
+
+        </div>
+
+
+        <div class="field">
+            <label for="telefono">
+                Teléfono
+            </label>
+
+            <input 
+            id="telefono"
+            type="text"
+            name="telefono" inputmode="numeric" minlength="9" maxlength="9" pattern="[0-9]{9}" data-digits="9"
+            value="{{ trabajador.telefono|default:'' }}" required>
+        </div>
+
+
+        <div class="field">
+            <label for="correo">
+                Correo
+            </label>
+
+            <input 
+            id="correo"
+            type="email"
+            name="correo"
+            value="{{ trabajador.correo|default:'' }}">
+        </div>
+
+
+    </div>
+
+</div>
+
+                <div class="form-actions">
+                    <a href="{% url 'lista_trabajadores' %}" class="secondary-button">Cancelar</a>
+                    <button type="submit" class="primary-button">
+                        <i class="bi bi-check-circle"></i>
+                        {% if trabajador %}
+                            Guardar cambios
+                        {% else %}
+                            Registrar trabajador
+                        {% endif %}
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+{% endblock %}
+{% block extra_js %}
+{% endblock %}

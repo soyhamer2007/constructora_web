@@ -1,0 +1,13 @@
+{% for grupo in grupos_personal %}
+<section class="personnel-group" data-personnel-group="{{ grupo.tipo }}" aria-label="{{ grupo.titulo }}">
+  <header class="personnel-group-heading"><div><h2>{{ grupo.titulo }}</h2><p>{{ grupo.descripcion }}</p></div><span class="badge">{{ grupo.trabajadores|length }} persona{{ grupo.trabajadores|length|pluralize }}</span></header>
+  <div class="table-wrap" role="region" aria-label="{{ grupo.titulo }}" tabindex="0">
+    <table data-table-external class="data-table">
+      <thead><tr><th>ID</th><th>DNI</th><th>Trabajador</th><th>Cargo</th><th>Teléfono</th><th>Correo</th><th>Estado</th><th>Fecha de registro</th>{% if grupo.tipo == 'obra' %}<th>Proyecto asignado</th>{% endif %}<th>Acciones</th></tr></thead>
+      <tbody data-worker-body="{{ grupo.tipo }}">
+        {% for trabajador in grupo.trabajadores %}{% include 'trabajadores/_fila.html' %}{% empty %}<tr><td colspan="{% if grupo.tipo == 'obra' %}10{% else %}9{% endif %}" class="empty-state">No hay personal de {% if grupo.tipo == 'obra' %}obra{% else %}oficina{% endif %} que coincida con la consulta.</td></tr>{% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endfor %}

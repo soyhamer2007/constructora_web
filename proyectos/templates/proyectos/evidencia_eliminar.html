@@ -1,0 +1,10 @@
+{% extends 'proyectos/detalle.html' %}
+{% load tz %}
+{% block title %}Eliminar evidencia | {{ proyecto.nombre }}{% endblock %}
+{% block detail_content %}
+<section class="evidence-panel evidence-delete-panel" data-modal-content data-modal-size="small" aria-labelledby="evidence-delete-title">
+    <div class="evidence-delete-heading"><span class="evidence-delete-icon"><i class="bi bi-trash3" aria-hidden="true"></i></span><p class="evidence-eyebrow">CONFIRMAR ELIMINACIÓN</p><h2 id="evidence-delete-title">Eliminar evidencia fotográfica</h2><p>Esta imagen y su información se eliminarán del proyecto. Esta acción no se puede deshacer.</p></div>
+    <div class="evidence-delete-preview"><img src="{% url 'archivo_evidencia' proyecto.pk evidencia.pk 'miniatura' %}" alt="{{ evidencia.titulo }}" width="160" height="120"><div><span class="evidence-category">{{ evidencia.get_categoria_display }}</span><h3>{{ evidencia.titulo }}</h3><p>{% timezone 'America/Lima' %}{{ evidencia.fecha_registro|date:'d/m/Y · H:i' }}{% endtimezone %}</p></div></div>
+    <form method="post">{% csrf_token %}<div class="form-actions evidence-delete-actions"><a data-modal-close href="{% url 'detalle_evidencia' proyecto.pk evidencia.pk %}" class="evidence-button evidence-button-secondary">Conservar evidencia</a><button type="submit" class="evidence-button evidence-button-danger"><i class="bi bi-trash3" aria-hidden="true"></i> Eliminar evidencia</button></div></form>
+</section>
+{% endblock %}

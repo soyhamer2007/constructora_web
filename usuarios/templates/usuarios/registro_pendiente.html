@@ -1,0 +1,9 @@
+{% extends 'registration/auth_base.html' %}
+{% block title %}Solicitud enviada{% endblock %}
+{% block content %}
+    <div class="auth-status" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg></div>
+    <span class="auth-eyebrow">Solicitud enviada</span>
+    <h1 id="auth-title">Correo verificado</h1>
+    <p class="subtitle">{{ mensaje|default:'Tu solicitud quedó pendiente de revisión. Podrás ingresar cuando el administrador active tu cuenta.' }}</p>
+    <a class="login-btn password-link-button" href="{% url 'login' %}">Volver al inicio de sesión</a>
+{% endblock %}

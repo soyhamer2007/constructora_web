@@ -1,0 +1,68 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Registrar avance | Constructora{% endblock %}
+{% block page_title %}Avance de obra{% endblock %}
+{% block body_class %}gastos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel" data-modal-content data-modal-size="standard">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-clipboard-data"></i> Avance de obra</p>
+                    <h1>Registrar avance</h1>
+                    <p>Actualiza el progreso de una actividad.</p>
+                </div>
+                <a href="{% url 'lista_avances' %}" class="expense-primary-button">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </header>
+
+            <div class="expense-table-wrap">
+                <form method="post" class="expense-form">
+                    {% csrf_token %}
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="actividad">Actividad</label>
+                            <select id="actividad" name="actividad" required>
+                                {% for actividad in actividades %}
+                                    <option value="{{ actividad.id }}">{{ actividad.proyecto.nombre }} - {{ actividad.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="porcentaje_anterior">Porcentaje anterior</label>
+                            <input type="number" step="1" min="0" max="100" id="porcentaje_anterior" name="porcentaje_anterior" value="0" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="porcentaje_nuevo">Nuevo porcentaje</label>
+                            <input type="number" step="1" min="0" max="100" id="porcentaje_nuevo" name="porcentaje_nuevo" value="0" required>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="comentario">Comentario</label>
+                            <textarea id="comentario" name="comentario" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="expense-primary-button">
+                            <i class="bi bi-save"></i> Guardar avance
+                        </button>
+                        <a href="{% url 'lista_avances' %}" class="secondary-button">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

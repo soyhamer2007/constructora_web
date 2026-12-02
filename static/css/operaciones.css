@@ -1,0 +1,71 @@
+/* Shared presentation for inventory, finance, progress and attendance modules. */
+.operations-page .operations-sections { display:flex; gap:8px; flex-wrap:wrap; margin:0 0 24px; padding-bottom:14px; border-bottom:1px solid #d9e0e5; }
+.operations-sections a { display:inline-flex; align-items:center; gap:8px; min-height:42px; padding:10px 15px; border:1px solid #d9e0e5; border-radius:8px; color:#263442; background:#fff; font-size:12px; font-weight:650; text-decoration:none; }
+.operations-sections a:hover { color:#17212b; border-color:#f59e0b; background:#fff4d6; }
+.operations-heading { display:flex; justify-content:space-between; align-items:center; gap:16px; margin:24px 0 6px; }
+.operations-heading h2 { margin:0; color:#17212b; font-size:17px; letter-spacing:-.3px; }
+.operations-heading p { margin:6px 0 0; color:#526170; font-size:12px; }
+.operations-count { border:1px solid #d9e0e5; border-radius:7px; padding:6px 10px; color:#526170; font-size:11px; white-space:nowrap; }
+.operations-notice { display:flex; align-items:center; gap:14px; padding:17px 20px; margin:0 0 24px; border:1px solid #f2dcae; border-radius:10px; background:#fffbf1; color:#8a6019; }
+.operations-notice[hidden], .operations-chart-grid[hidden], .operations-timeline[hidden] { display:none; }
+.operations-notice > .bi { font-size:23px; }
+.operations-notice strong { display:block; font-size:13px; }
+.operations-notice p { margin:4px 0 0; font-size:12px; line-height:1.6; }
+.operations-notice a { margin-left:auto; color:inherit; font-size:12px; font-weight:600; white-space:nowrap; }
+.operations-chart-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:0 0 24px; }
+.operations-chart { min-width:0; padding:22px; border:1px solid #d9e0e5; border-radius:12px; background:white; }
+.operations-chart h2 { margin:0; color:#17212b; font-size:16px; }
+.operations-chart > p { margin:7px 0 24px; color:#526170; font-size:11px; line-height:1.6; }
+.operations-bars { display:grid; gap:15px; }
+.operations-bar-label { display:flex; justify-content:space-between; gap:12px; margin-bottom:7px; color:#526170; font-size:12px; }
+.operations-bar-label strong { color:#17212b; font-weight:600; font-variant-numeric:tabular-nums; }
+.operations-bar-track { height:10px; overflow:hidden; border-radius:5px; background:#f4f5f7; }
+.operations-bar-fill { display:block; height:100%; border-radius:8px; background:#0369a1; }
+.operations-bar:nth-child(2n) .operations-bar-fill { background:#f59e0b; }
+.operations-bar:nth-child(3n) .operations-bar-fill { background:#047857; }
+.operations-chart-empty { padding:24px 0; color:#526170; font-size:12px; text-align:center; }
+.operations-timeline { margin:26px 0; padding:22px; border:1px solid #d9e0e5; border-radius:12px; background:white; }
+.operations-timeline .operations-heading { margin:0 0 22px; }
+.operations-timeline-scale { display:flex; justify-content:space-between; gap:12px; margin:0 0 8px calc(35% + 16px); color:#526170; font-size:10px; }
+.operations-plan { display:grid; grid-template-columns:minmax(160px, .7fr) minmax(200px, 1.3fr); gap:24px; align-items:center; padding:16px 0; border-top:1px solid #d9e0e5; }
+.operations-plan strong { display:block; color:#263442; font-size:12px; }
+.operations-plan small { display:block; margin-top:5px; color:#526170; font-size:11px; }
+.operations-plan-track { position:relative; height:28px; border-radius:5px; background:repeating-linear-gradient(to right,#f4f5f7 0,#f4f5f7 calc(25% - 1px),#d9e0e5 calc(25% - 1px),#d9e0e5 25%); }
+.operations-plan-bar { position:absolute; top:5px; bottom:5px; min-width:4px; overflow:hidden; border-radius:4px; background:#dceaf2; }
+.operations-plan-progress { display:block; height:100%; background:#0369a1; }
+.operations-plan[data-plan-state="retrasado"] .operations-plan-progress { background:#c2410c; }
+.operations-plan[data-plan-state="finalizado"] .operations-plan-progress { background:#047857; }
+.operations-plan-dates { margin:6px 0 0; color:#526170; font-size:10px; text-align:right; }
+.operations-attendance-callout { display:flex; align-items:center; gap:18px; margin:0 0 24px; padding:22px 24px; border:1px solid #efd292; border-left:4px solid #f59e0b; border-radius:12px; background:#fffbf1; }
+.operations-attendance-callout > .bi { display:grid; flex:0 0 50px; place-items:center; height:50px; border-radius:10px; background:#17212b; color:#fbbf24; font-size:25px; }
+.operations-attendance-callout strong { color:#263442; font-size:14px; }
+.operations-attendance-callout p { margin:6px 0 0; color:#526170; font-size:12px; line-height:1.65; }
+.operations-attendance-callout a { margin-left:auto; flex-shrink:0; }
+.operations-page .qr-card { width:100%; max-width:none; padding:28px; }
+.operations-page .qr-header { text-align:left; }
+.operations-scanner-grid { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr); gap:32px; align-items:start; }
+.operations-page .scanner-container { width:100%; max-width:650px; }
+.operations-page #reader button { min-height:44px; margin:6px; padding:11px 17px; border:1px solid #e39408; border-radius:8px; background:#f59e0b; color:#17212b; font:inherit; font-size:13px; font-weight:700; cursor:pointer; }
+.operations-page #reader button:hover { background:#fbbf24; }
+.operations-page #reader a { color:#263442; font-size:12px; }
+.operations-scanner-guide { padding:24px; border:1px solid #d9e0e5; border-radius:12px; background:#f4f5f7; }
+.operations-scanner-guide h2 { margin:0 0 18px; color:#263442; font-size:16px; }
+.operations-scanner-guide ol { display:grid; gap:20px; padding-left:20px; margin:0; }
+.operations-scanner-guide li { padding-left:7px; color:#526170; font-size:12px; line-height:1.7; }
+.operations-scanner-guide strong { display:block; color:#263442; }
+.operations-scanner-guide a { margin-top:22px; }
+.operations-page .qr-actions { justify-content:flex-start; }
+.operations-page .expense-table td > small { display:block; margin-top:5px; color:#526170; font-size:10px; }
+.operations-page .expense-table .operations-material-name { display:flex; align-items:center; gap:10px; }
+.operations-material-icon { display:grid; flex:0 0 36px; place-items:center; height:36px; border-radius:8px; color:#92400e; background:#fff4d6; font-size:18px; }
+@media (max-width:900px) { .operations-chart-grid,.operations-scanner-grid { grid-template-columns:1fr; } }
+@media (max-width:640px) {
+  .operations-notice,.operations-attendance-callout { flex-wrap:wrap; padding:16px; }
+  .operations-notice a,.operations-attendance-callout a { margin-left:0; }
+  .operations-attendance-callout > div { flex:1; min-width:180px; }
+  .operations-plan { grid-template-columns:1fr; gap:12px; }
+  .operations-timeline-scale { margin-left:0; }
+  .operations-chart,.operations-timeline,.operations-page .qr-card { padding:18px; }
+  .operations-heading { align-items:flex-start; }
+  .operations-count { white-space:normal; }
+}

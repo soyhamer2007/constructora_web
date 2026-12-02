@@ -1,0 +1,14 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Eliminar gasto{% endblock %}
+{% block page_title %}Gastos de obra{% endblock %}
+{% block body_class %}gastos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell gastos-form-shell"><section class="gastos-panel confirm-panel" data-modal-content data-modal-size="small"><p class="eyebrow">Control financiero</p><h1>Eliminar gasto</h1><p>¿Deseas eliminar <strong>{{ gasto.descripcion }}</strong> por S/ {{ gasto.monto|floatformat:2 }}?</p><form method="post">{% csrf_token %}<div class="form-actions"><a href="{% url 'lista_gastos' %}">Cancelar</a><button type="submit" class="danger-button">Eliminar</button></div></form></section></main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

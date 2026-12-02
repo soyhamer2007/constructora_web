@@ -1,0 +1,85 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Asistencias | IIC. INGENIEROS{% endblock %}
+{% block page_title %}Asistencias y control QR{% endblock %}
+{% block body_class %}trabajadores-page operations-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">
+<link rel="stylesheet" href="{% static 'css/operaciones.css' %}">
+{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/asistencias.css' %}?v=20261116-3">{% endblock %}
+{% block content %}
+<main class="page-shell">
+        <section class="content-card ui-panel">
+            <div class="section-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-qr-code-scan" aria-hidden="true"></i> Control de personal</p>
+                    <h1>Asistencias QR</h1>
+                    <p>Consulta las entradas y salidas del personal de oficina y de obra.</p>
+                </div>
+                <div class="header-actions"><a href="{% url 'escanear_qr' %}" class="secondary-button"><i class="bi bi-qr-code-scan" aria-hidden="true"></i> Escanear QR</a><a class="primary-button" href="{% url 'registrar_asistencia' %}" data-modal-url><i class="bi bi-plus-lg" aria-hidden="true"></i> Registrar asistencia</a></div>
+            </div>
+
+{% now "Y-m-d" as today %}
+<section class="ui-kpis module-kpis" aria-label="Resumen diario de asistencias">
+<article class="ui-kpi"><span><i class="bi bi-calendar-check" aria-hidden="true"></i> Registros de hoy</span><strong id="attendance-today">{{ resumen.hoy }}</strong><small>{% now "d/m/Y" %} · entradas y salidas</small></article>
+<article class="ui-kpi"><span><i class="bi bi-person-check" aria-hidden="true"></i> Personal presente</span><strong id="attendance-present">{{ resumen.presentes }}</strong><small>Último registro de hoy: entrada</small></article>
+<article class="ui-kpi"><span><i class="bi bi-buildings" aria-hidden="true"></i> Obras con asistencia</span><strong id="attendance-projects">{{ resumen.obras }}</strong><small>Con registros el día de hoy</small></article>
+<article class="ui-kpi"><span><i class="bi bi-clock-history" aria-hidden="true"></i> Historial de registros</span><strong>{{ page_obj.paginator.count }}</strong><small>Entradas y salidas registradas</small></article>
+</section>
+            <aside class="operations-attendance-callout">
+                <i class="bi bi-qr-code-scan" aria-hidden="true"></i>
+                <div><strong>Registro según el trabajador</strong><p>Escanea el QR: oficina registra sin proyecto; obra requiere una asignación vigente.</p></div>
+                <a href="{% url 'escanear_qr' %}" class="secondary-button">Abrir lector QR <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </aside>
+            <div class="operations-heading"><div><h2>Historial de asistencias</h2><p>Busca por nombre o DNI y filtra por proyecto y tipo de registro.</p></div><span class="operations-count">{{ page_obj.paginator.count }} registros</span></div>
+            <form method="get" class="attendance-filters">
+              <label>Buscar trabajador<input type="search" name="buscar" value="{{ busqueda }}" placeholder="Nombre, apellidos o DNI" maxlength="150"></label>
+              <label>Lugar <select name="ambito"><option value="">Todos</option><option value="oficina" {% if ambito == 'oficina' %}selected{% endif %}>Oficina administrativa</option><option value="obra" {% if ambito == 'obra' %}selected{% endif %}>Obra</option></select></label>
+              <label>Proyecto <select name="proyecto"><option value="">Todos los proyectos</option>{% for proyecto in proyectos %}<option value="{{ proyecto.pk }}" {% if proyecto_filtro == proyecto.pk|stringformat:'s' %}selected{% endif %}>{{ proyecto.nombre }}</option>{% endfor %}</select></label>
+              <label>Marcación<select name="tipo"><option value="">Entradas y salidas</option><option value="entrada" {% if tipo_filtro == 'entrada' %}selected{% endif %}>Entrada</option><option value="salida" {% if tipo_filtro == 'salida' %}selected{% endif %}>Salida</option></select></label>
+              <div class="attendance-filter-actions"><button class="primary-button" type="submit">Aplicar filtros</button><a href="{% url 'lista_asistencias' %}">Limpiar</a></div>
+            </form>
+            <div class="table-wrap">
+            {% if asistencias %}
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Trabajador</th>
+                            <th>DNI</th>
+                            <th>Lugar de asistencia</th>
+                            <th>Fecha</th>
+                            <th>Hora</th>
+                            <th>Tipo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for asistencia in asistencias %}
+                            <tr data-attendance-date="{{ asistencia.fecha|date:'Y-m-d' }}" data-attendance-time="{{ asistencia.hora|time:'H:i:s' }}" data-attendance-worker="{{ asistencia.trabajador_id }}" data-attendance-project="{{ asistencia.proyecto_id|default_if_none:'' }}" data-attendance-type="{{ asistencia.tipo }}">
+                                <td>
+                                    <div class="worker-cell">
+                                        <div class="avatar">{{ asistencia.trabajador.nombres|slice:':1'|upper }}{{ asistencia.trabajador.apellidos|slice:':1'|upper }}</div>
+                                        <strong>{{ asistencia.trabajador.nombres }} {{ asistencia.trabajador.apellidos }}</strong>
+                                    </div>
+                                </td>
+                                <td>{{ asistencia.trabajador.dni }}</td>
+                                <td>{% if asistencia.proyecto_id %}{{ asistencia.proyecto.nombre }}{% else %}Oficina administrativa{% endif %}</td>
+                                <td>{{ asistencia.fecha|date:'d/m/Y' }}</td>
+                                <td>{{ asistencia.hora|time:'H:i' }}</td>
+                                <td>
+                                    <span class="badge {% if asistencia.tipo == 'entrada' %}activo{% else %}inactivo{% endif %}">
+                                        {{ asistencia.get_tipo_display }}
+                                    </span>
+                                </td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            {% else %}
+                <p class="empty-state">No hay asistencias registradas.</p>
+            {% endif %}
+            </div>
+
+        </section>
+    </main>
+{% endblock %}

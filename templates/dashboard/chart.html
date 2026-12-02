@@ -1,0 +1,8 @@
+<div class="dash-chart-wrap{% if compact %} dash-chart-compact{% endif %}" data-chart-region="{{ chart_id }}">
+  <canvas id="{{ chart_id }}" role="img" aria-label="{{ chart_label }}"></canvas>
+  <div class="dash-chart-fallback" role="status">
+    <i class="bi bi-bar-chart-line" aria-hidden="true"></i>
+    <strong>Preparando gráfico</strong>
+    <span>Si no carga, puedes consultar los registros desde el módulo correspondiente.</span>
+  </div>
+</div>

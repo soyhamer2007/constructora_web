@@ -1,0 +1,6 @@
+<nav class="app-breadcrumb" aria-label="Ruta de navegación">
+    {% if request.resolver_match.url_name != 'dashboard' or request.GET.modulo == 'alertas' or request.GET.modulo == 'evaluacion' or request.GET.modulo == 'asistente' %}
+    <a href="{% url 'dashboard' %}">Dashboard</a><i class="bi bi-chevron-right" aria-hidden="true"></i>
+    {% endif %}
+    <strong aria-current="page">{% include 'components/module_name.html' %}</strong>
+</nav>

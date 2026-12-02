@@ -1,0 +1,277 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Gestión de Trabajadores | IIC. INGENIEROS E.I.R.L.{% endblock %}
+{% block page_title %}Personal y trabajadores{% endblock %}
+{% block body_class %}trabajadores-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}?v=20261116-2">
+{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/asistencias.css' %}?v=20261116-3">{% endblock %}
+{% block content %}
+<div class="page-shell personnel-list">
+
+        <div class="content-card ui-panel">
+
+            <!-- ENCABEZADO -->
+            <div class="section-header ui-page-heading">
+
+                <div>
+                    <p class="eyebrow"><i class="bi bi-people" aria-hidden="true"></i> Gestión del equipo</p>
+                    <h1>Trabajadores</h1>
+                    <p>
+                        Administra la información del personal de la empresa.
+                    </p>
+                </div>
+
+                <div class="header-actions">
+
+                    <a href="{% url 'asignaciones:lista' %}" class="secondary-button">
+                        <i class="bi bi-building"></i>
+                        Asignaciones a proyectos
+                    </a>
+
+                    <a class="primary-button" href="{% url 'nuevo_trabajador' %}" data-modal-url>
+                        <i class="bi bi-plus-circle"></i>
+                        Nuevo trabajador
+                    </a>
+
+                </div>
+
+            </div>
+
+
+<section class="ui-kpis module-kpis" aria-label="Resumen de personal">
+<article class="ui-kpi"><span><i class="bi bi-people" aria-hidden="true"></i> Trabajadores</span><strong id="worker-total">{{ trabajadores|length }}</strong><small>Personal en la consulta</small></article>
+<article class="ui-kpi"><span><i class="bi bi-person-check" aria-hidden="true"></i> Personal activo</span><strong id="worker-active">—</strong><small>Con estado activo en la consulta</small></article>
+<article class="ui-kpi"><span><i class="bi bi-person-workspace" aria-hidden="true"></i> Personal de obra</span><strong id="worker-onsite">—</strong><small>Tipo de personal en la consulta</small></article>
+<article class="ui-kpi"><span><i class="bi bi-buildings" aria-hidden="true"></i> Personal asignado</span><strong id="worker-assigned">—</strong><small id="worker-assigned-help">Con una asignación activa</small></article>
+</section>
+            <!-- PANEL DE BÚSQUEDA Y FILTROS -->
+            <div class="search-filters-panel" role="search" aria-label="Buscar y filtrar personal">
+
+                <!-- BUSCADOR -->
+                <div class="search-panel">
+
+                    <i class="bi bi-search"></i>
+
+                    <input
+                        id="trabajador-search"
+                        type="search"
+                        aria-label="Buscar trabajador por DNI, nombres o apellidos"
+                        placeholder="Buscar por DNI, nombres o apellidos..."
+                        value="{{ busqueda }}"
+                        autocomplete="off"
+                    >
+
+                    <button
+                        id="clear-search"
+                        class="clear-search"
+                        type="button"
+                        aria-label="Limpiar búsqueda"
+                    >
+                        ✕
+                    </button>
+
+                </div>
+
+
+                <!-- FILTRO POR CARGO -->
+                <div class="filter-group">
+
+                    <label for="cargo-filter">
+                        <i class="bi bi-briefcase"></i>
+                        Cargo
+                    </label>
+
+                    <select id="cargo-filter">
+
+                        <option value="">
+                            Todos los cargos
+                        </option>
+
+                        {% for cargo in cargos %}
+                            <option value="{{ cargo|lower }}" {% if cargo|lower == cargo_filtro %}selected{% endif %}>
+                                {{ cargo }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+
+                <div class="filter-group">
+                    <label for="tipo-filter"><i class="bi bi-people"></i> Tipo</label>
+                    <select id="tipo-filter">
+                        <option value="">Todos los tipos</option>
+                        <option value="administrativo" {% if tipo_filtro == 'administrativo' %}selected{% endif %}>Administrativo</option>
+                        <option value="obra" {% if tipo_filtro == 'obra' %}selected{% endif %}>Obra</option>
+                    </select>
+                </div>
+
+
+                <!-- FILTRO POR ESTADO -->
+                <div class="filter-group">
+
+                    <label for="estado-filter">
+                        <i class="bi bi-person-check"></i>
+                        Estado
+                    </label>
+
+                    <select id="estado-filter">
+
+                        <option value="">
+                            Todos los estados
+                        </option>
+
+                        <option value="activo" {% if estado_filtro == 'activo' %}selected{% endif %}>
+                            Activos
+                        </option>
+
+                        <option value="inactivo" {% if estado_filtro == 'inactivo' %}selected{% endif %}>
+                            Inactivos
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- LIMPIAR FILTROS -->
+                <button
+                    id="clear-filters"
+                    class="clear-filters"
+                    type="button"
+                >
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                    Limpiar filtros
+                </button>
+
+            </div>
+
+
+            <!-- INDICADOR DE BÚSQUEDA -->
+            <div
+                id="search-loading"
+                class="loading-indicator hidden"
+            >
+
+                <span class="spinner"></span>
+
+                <span>
+                    Buscando trabajadores...
+                </span>
+
+            </div>
+
+
+            <!-- CONTADOR DE RESULTADOS -->
+            <div class="results-info">
+
+                <h2 class="personnel-section-title">Directorio de personal</h2>
+                <span id="results-count" role="status" aria-live="polite">
+                    {{ trabajadores|length }} trabajadores encontrados
+                </span>
+
+            </div>
+
+
+            <div id="trabajadores-grupos">{% include 'trabajadores/_grupos.html' %}</div>
+
+            <!-- SIN RESULTADOS -->
+            <div
+                id="empty-state"
+                class="empty-state{% if trabajadores %} hidden{% endif %}"
+            >
+
+                <i class="bi bi-person-x"></i>
+
+                <h3>
+                    No se encontraron trabajadores
+                </h3>
+
+                <p>
+                    Intenta cambiar el nombre, DNI o los filtros de búsqueda.
+                </p>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+    <div class="modal-overlay{% if request.GET.modal == 'crear' or request.GET.modal == 'editar' or form.errors %} is-open{% endif %}" id="trabajador-modal" aria-hidden="{% if request.GET.modal == 'crear' or request.GET.modal == 'editar' or form.errors %}false{% else %}true{% endif %}" data-modal-return-url="{% url 'lista_trabajadores' %}">
+        <div class="modal-card" data-modal-content data-modal-size="medium" aria-labelledby="trabajador-modal-title">
+            <button type="button" class="modal-close" data-close-modal="trabajador-modal" aria-label="Cerrar modal">×</button>
+            <div class="modal-header">
+                <p class="eyebrow">Registro</p>
+                <h2 id="trabajador-modal-title">{% if trabajador_edicion %}Editar trabajador{% else %}Nuevo trabajador{% endif %}</h2>
+            </div>
+
+            <form method="post" action="{% if trabajador_edicion %}{% url 'editar_trabajador' trabajador_edicion.id %}{% else %}{% url 'nuevo_trabajador' %}{% endif %}" class="modal-form">
+                {% csrf_token %}
+                {% if form.errors %}
+                <div class="form-errors" role="alert">
+                    {% for field in form %}
+                        {% for error in field.errors %}<p>{{ field.label }}: {{ error }}</p>{% endfor %}
+                    {% endfor %}
+                    {{ form.non_field_errors }}
+                </div>
+                {% endif %}
+                <div class="modal-form-grid">
+                    <div class="modal-field">
+                        <label for="modal-trabajador-dni">DNI <span aria-hidden="true">*</span></label>
+                        <input id="modal-trabajador-dni" type="text" name="dni" inputmode="numeric" minlength="8" maxlength="8" pattern="[0-9]{8}" data-digits="8" value="{{ datos_trabajador.dni|default:'' }}" required>
+                    </div>
+                    <div class="modal-field">
+                        <label for="modal-trabajador-nombres">Nombres <span aria-hidden="true">*</span></label>
+                        <input id="modal-trabajador-nombres" type="text" name="nombres" value="{{ datos_trabajador.nombres|default:'' }}" required>
+                    </div>
+                    <div class="modal-field">
+                        <label for="modal-trabajador-apellidos">Apellidos <span aria-hidden="true">*</span></label>
+                        <input id="modal-trabajador-apellidos" type="text" name="apellidos" value="{{ datos_trabajador.apellidos|default:'' }}" required>
+                    </div>
+                    <div class="modal-field">
+                        <label for="modal-trabajador-cargo">Cargo <span aria-hidden="true">*</span></label>
+                        <input id="modal-trabajador-cargo" type="text" name="cargo" value="{{ datos_trabajador.cargo|default:'' }}" required>
+                    </div>
+                    <div class="modal-field">
+                        <label for="modal-trabajador-tipo">Tipo de trabajador <span aria-hidden="true">*</span></label>
+                        <select id="modal-trabajador-tipo" name="tipo_trabajador" required>
+                            <option value="administrativo">Administrativo</option>
+                            <option value="obra" {% if tipo_trabajador_seleccionado == 'obra' %}selected{% endif %}>Obra</option>
+                        </select>{{ form.tipo_trabajador.errors }}{{ form.cargo.errors }}{{ form.apellidos.errors }}{{ form.nombres.errors }}{{ form.dni.errors }}
+                    </div>
+                    <div class="modal-field">
+                        <label for="modal-trabajador-estado">Estado</label>
+                        <select id="modal-trabajador-estado" name="estado">
+                            <option value="activo">Activo</option>
+                            <option value="inactivo" {% if datos_trabajador.estado == 'inactivo' %}selected{% endif %}>Inactivo</option>
+                        </select>{{ form.estado.errors }}
+                    </div>
+                    <div class="modal-field">
+                        <label for="modal-trabajador-telefono">Teléfono <span aria-hidden="true">*</span></label>
+                        <input id="modal-trabajador-telefono" type="text" name="telefono" inputmode="numeric" minlength="9" maxlength="9" pattern="[0-9]{9}" data-digits="9" value="{{ datos_trabajador.telefono|default:'' }}" required>{{ form.telefono.errors }}
+                    </div>
+                    <div class="modal-field">
+                        <label for="modal-trabajador-correo">Correo</label>
+                        <input id="modal-trabajador-correo" type="email" name="correo" value="{{ datos_trabajador.correo|default:'' }}">{{ form.correo.errors }}
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="secondary-button" data-close-modal="trabajador-modal">Cancelar</button>
+                    <button type="submit" class="primary-button">Guardar trabajador</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+
+    <!-- JAVASCRIPT -->
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/trabajadores.js' %}?v=20261116-2"></script>
+{% endblock %}

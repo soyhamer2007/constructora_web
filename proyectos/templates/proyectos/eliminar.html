@@ -1,0 +1,21 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}Eliminar proyecto{% endblock %}
+{% block page_title %}Proyectos y obras{% endblock %}
+{% block body_class %}trabajadores-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">{% endblock %}
+{% block content %}
+<section class="confirm-box ui-panel" data-modal-content data-modal-size="small">
+    <p class="eyebrow">Portafolio de obras</p>
+    <h1>Eliminar proyecto</h1>
+    <p>Confirma que deseas eliminar este proyecto.</p>
+    <div class="confirm-details"><span>Proyecto #{{ proyecto.id }}</span><strong>{{ proyecto.nombre }}</strong></div>
+    <form method="POST">
+        {% csrf_token %}
+        <div class="form-actions">
+            <a href="{% url 'lista_proyectos' %}" class="secondary-button">Cancelar</a>
+            <button type="submit" class="danger-button">Eliminar proyecto</button>
+        </div>
+    </form>
+</section>
+{% endblock %}

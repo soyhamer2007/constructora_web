@@ -1,0 +1,16 @@
+<section class="module-view dashboard-view" aria-labelledby="evaluation-title">
+    <div class="ui-page-heading"><div><p class="module-eyebrow">INTELIGENCIA DE PROYECTOS</p><h1 id="evaluation-title">Evaluación de proyectos</h1><p>Consulta el estado de tu portafolio y profundiza en cada obra con el asistente IA.</p></div><a class="ui-button ui-button-primary" href="{% url 'dashboard' %}?modulo=asistente&amp;consulta=evaluacion"><i class="bi bi-stars" aria-hidden="true"></i> Consultar evaluación IA</a></div>
+    <div class="ui-kpis">
+        {% include 'components/stat_card.html' with label='Proyectos registrados' value=total_proyectos icon='buildings' %}
+        {% include 'components/stat_card.html' with label='Proyectos con actividades' value=proyectos_con_avance icon='list-check' %}
+        {% include 'components/stat_card.html' with label='Promedio de actividades' value=avance_promedio_obras suffix='%' icon='graph-up-arrow' detail='Promedio de todas las actividades registradas' %}
+        {% include 'components/stat_card.html' with label='Actividades retrasadas' value=obras_retrasadas icon='clock-history' %}
+    </div>
+    <div class="dash-grid dash-grid-main">
+        <section class="dash-panel"><div class="dash-panel-heading"><div><h2>Avance registrado por proyecto</h2><p>Referencia disponible de la primera actividad de cada obra.</p></div></div><div class="dash-chart-wrap dash-project-chart" data-chart-region="advance-project-chart"><canvas id="advance-project-chart" role="img" aria-label="Avance de la primera actividad de cada proyecto"></canvas><p class="dash-chart-fallback">Consulta las actividades en Avance de obra para revisar los porcentajes.</p></div><div class="dash-panel-foot"><a class="ui-inline-link" href="{% url 'lista_avances' %}">Ver actividades y cronograma <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></section>
+        <section class="dash-panel"><div class="dash-panel-heading"><div><h2>Distribución del portafolio</h2><p>Proyectos según su estado actual.</p></div></div><div class="dash-chart-wrap" data-chart-region="projects-chart"><canvas id="projects-chart" role="img" aria-label="Proyectos por estado"></canvas><p class="dash-chart-fallback">{{ total_proyectos }} proyectos; {{ proyectos_finalizados }} finalizados.</p></div></section>
+    </div>
+    <section class="ui-panel"><div class="ui-section-title"><div><h2>Portafolio para evaluación</h2><p>Selecciona una obra para preparar una consulta al asistente.</p></div><a class="ui-inline-link" href="{% url 'lista_proyectos' %}">Gestionar proyectos <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    {% if proyectos %}{% include 'components/table.html' with label='Proyectos para evaluación IA' headings_template='intelligence/evaluation_headings.html' rows_template='intelligence/evaluation_rows.html' %}{% else %}{% include 'components/empty_state.html' with icon='buildings' title='Aún no hay proyectos para evaluar' description='Registra un proyecto desde el módulo Proyectos para iniciar el seguimiento.' %}{% endif %}
+    </section>
+</section>

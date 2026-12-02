@@ -1,0 +1,29 @@
+﻿{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}{% include 'components/module_name.html' %} | IIC. INGENIEROS{% endblock %}
+{% block page_title %}{% include 'components/module_name.html' %}{% endblock %}
+{% block layout_class %}{% if request.GET.modulo == 'alertas' or request.GET.modulo == 'evaluacion' or request.GET.modulo == 'asistente' %}app-module{% else %}app-dashboard{% endif %}{% endblock %}
+{% block sidebar %}{% if request.GET.modulo == 'alertas' or request.GET.modulo == 'evaluacion' or request.GET.modulo == 'asistente' %}{{ block.super }}{% else %}{% include 'components/sidebar.html' %}{% endif %}{% endblock %}
+{% block app_header %}{% if request.GET.modulo == 'alertas' or request.GET.modulo == 'evaluacion' or request.GET.modulo == 'asistente' %}{{ block.super }}{% else %}{% include 'components/header.html' with show_sidebar=True %}{% endif %}{% endblock %}
+{% block body_class %}{% if request.GET.modulo == 'alertas' or request.GET.modulo == 'evaluacion' or request.GET.modulo == 'asistente' %}module-page intelligence-page{% else %}dashboard-page{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/dashboard.css' %}">{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/dashboard-executive.css' %}">{% endblock %}
+{% block module_header %}{% if request.GET.modulo == 'alertas' or request.GET.modulo == 'evaluacion' or request.GET.modulo == 'asistente' %}{{ block.super }}{% endif %}{% endblock %}
+{% block content %}
+{% if request.GET.modulo == 'alertas' %}
+    {% include 'intelligence/alerts.html' %}
+{% elif request.GET.modulo == 'evaluacion' %}
+    {% include 'intelligence/evaluation.html' %}
+{% elif request.GET.modulo == 'asistente' %}
+    {% include 'asistente_ia/page.html' %}
+{% else %}
+    {% include 'dashboard/executive.html' %}
+{% endif %}
+{% endblock %}
+{% block extra_js %}
+{% if request.GET.modulo != 'asistente' %}
+{{ dashboard_chart_data|json_script:'dashboard-chart-data' }}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+<script src="{% static 'js/dashboard.js' %}?v=20261111-4" defer></script>
+{% endif %}
+{% endblock %}

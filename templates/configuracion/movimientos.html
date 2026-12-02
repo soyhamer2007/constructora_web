@@ -1,0 +1,13 @@
+{% extends 'base_app.html' %}{% load static %}
+{% block title %}Aprobaciones de almacén{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/configuracion.css' %}">{% endblock %}
+{% block page_title %}Movimientos y aprobaciones{% endblock %}
+{% block content %}
+<section class="content-card"><h1>Control de almacén</h1><p>Las solicitudes pendientes no descuentan existencias hasta su aprobación.</p>
+{% for message in messages %}<p role="status">{{ message }}</p>{% endfor %}
+<a data-modal-url class="primary-button" href="{% url 'nuevo_movimiento_material' %}">Registrar movimiento</a>
+<div class="table-wrap"><table><thead><tr><th>Material</th><th>Cantidad</th><th>Solicitante</th><th>Responsable</th><th>Estado</th><th>Acciones</th></tr></thead><tbody>
+{% for item in movimientos %}<tr><td>{{ item.material.nombre }}</td><td>{{ item.cantidad }} · {{ item.get_tipo_display }}</td><td>{{ item.solicitado_por }}</td><td>{{ item.responsable|default:'No requerido' }}</td><td>{{ item.get_estado_display }}</td><td>
+{% if puede_administrar and item.estado == 'pendiente' %}<form method="post" action="{% url 'configuracion:resolver_movimiento' item.pk 'aprobar' %}">{% csrf_token %}<button type="submit">Aprobar</button></form><form method="post" action="{% url 'configuracion:resolver_movimiento' item.pk 'rechazar' %}">{% csrf_token %}<button type="submit">Rechazar</button></form>{% endif %}</td></tr>
+{% empty %}<tr><td colspan="6">No hay solicitudes de movimiento.</td></tr>{% endfor %}</tbody></table></div></section>
+{% endblock %}

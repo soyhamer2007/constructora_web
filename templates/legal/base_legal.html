@@ -1,0 +1,20 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block body_class %}legal-page{% if legal_public %} app-public{% endif %}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/legal.css' %}">{% endblock %}
+{% block content %}
+<div class="legal-layout">
+    <aside class="legal-navigation" aria-label="Documentación legal">
+        <span class="module-eyebrow">CENTRO LEGAL</span>
+        <a href="{% url 'politica_privacidad' %}"{% if request.resolver_match.url_name == 'politica_privacidad' %} class="is-current" aria-current="page"{% endif %}><i class="bi bi-shield-lock" aria-hidden="true"></i> Política de Privacidad</a>
+        <a href="{% url 'terminos_condiciones' %}"{% if request.resolver_match.url_name == 'terminos_condiciones' %} class="is-current" aria-current="page"{% endif %}><i class="bi bi-file-earmark-text" aria-hidden="true"></i> Términos y Condiciones</a>
+        <div class="legal-index"><h2>En este documento</h2><nav aria-label="Índice del documento">{% block legal_index %}{% endblock %}</nav></div>
+        <div class="legal-help"><i class="bi bi-chat-square-text" aria-hidden="true"></i><strong>¿Necesitas orientación?</strong><p>{{ legal_entity_name }}</p><a href="mailto:{{ legal_contact_email }}">{{ legal_contact_email }}</a></div>
+    </aside>
+    <article class="legal-document">
+        <header class="legal-document-header"><span class="legal-document-icon"><i class="bi {% block legal_icon %}bi-shield-lock{% endblock %}" aria-hidden="true"></i></span><span class="module-eyebrow">INFORMACIÓN Y TRANSPARENCIA</span><h1>{% block legal_title %}{% endblock %}</h1><p>{% block legal_intro %}{% endblock %}</p><div class="legal-meta"><span><i class="bi bi-calendar3" aria-hidden="true"></i> Actualizado: 29 de septiembre de 2026</span><span>Versión 1.0</span></div></header>
+        <div class="legal-document-body">{% block legal_body %}{% endblock %}</div>
+        <footer class="legal-document-footer"><i class="bi bi-info-circle" aria-hidden="true"></i><p>Estos documentos describen el uso del sistema y el tratamiento de su información. Su publicación no sustituye los avisos o acuerdos específicos que correspondan a cada organización.</p></footer>
+    </article>
+</div>
+{% endblock %}

@@ -1,0 +1,10 @@
+{% extends "admin/base.html" %}
+{% load static %}
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | IIC INGENIEROS{% endblock %}
+{% block extrastyle %}{{ block.super }}<link rel="stylesheet" href="{% static 'css/admin_theme.css' %}"><link rel="stylesheet" href="{% static 'css/palette.css' %}">{% endblock %}
+{% block extrahead %}{{ block.super }}<meta name="theme-color" content="#1C1C1C">{% endblock %}
+{% block branding %}
+<div id="site-name"><a href="{% url 'admin:index' %}"><span class="admin-brand-mark" aria-hidden="true">IIC</span><span>IIC INGENIEROS<small>Administración de construcción</small></span></a></div>
+{% if user.is_anonymous %}{% include "admin/color_theme_toggle.html" %}{% endif %}
+{% endblock %}
+{% block nav-global %}{% endblock %}

@@ -1,0 +1,33 @@
+{% extends 'registration/auth_base.html' %}
+{% block title %}Solicitar una cuenta{% endblock %}
+{% block content %}
+    <span class="auth-eyebrow">Forma parte del equipo</span>
+    <h1 id="auth-title">Solicita tu acceso</h1>
+    <p class="subtitle">Completa tus datos. Un administrador revisará tu solicitud.</p>
+    <form method="POST">
+        {% csrf_token %}
+        {% if errores %}
+            <div class="error-box" role="alert">
+                {% for error in errores %}<div>{{ error }}</div>{% endfor %}
+            </div>
+        {% endif %}
+        <div class="field-group">
+            <label for="nombre-completo">Nombre completo</label>
+            <input id="nombre-completo" class="registration-input" type="text" name="nombre_completo" placeholder="Tus nombres y apellidos" value="{{ nombre_completo|default:'' }}" autocomplete="name" required>
+        </div>
+        <div class="field-group">
+            <label for="registro-email">Correo electrónico</label>
+            <input id="registro-email" class="registration-input" type="email" name="email" placeholder="nombre@empresa.com" value="{{ email|default:'' }}" autocomplete="email" required>
+        </div>
+        <div class="field-group">
+            <label for="password1">Contraseña</label>
+            <input id="password1" class="registration-input" type="password" name="password1" placeholder="Crea tu contraseña" autocomplete="new-password" required>
+        </div>
+        <div class="field-group">
+            <label for="password2">Confirmar contraseña</label>
+            <input id="password2" class="registration-input" type="password" name="password2" placeholder="Repite tu contraseña" autocomplete="new-password" required>
+        </div>
+        <button type="submit" class="login-btn">Enviar solicitud</button>
+    </form>
+    <p class="signup-text">¿Ya tienes una cuenta? <a href="{% url 'login' %}">Iniciar sesión</a></p>
+{% endblock %}

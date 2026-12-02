@@ -1,0 +1,16 @@
+{% load static %}
+    <aside class="app-sidebar" id="app-sidebar" aria-label="Navegación principal">
+        <a class="app-brand" href="{% url 'dashboard' %}" aria-label="IIC. Ingenieros, ir al dashboard">
+            <span class="app-brand-logo"><img src="{% static 'logo.png' %}" alt="IIC. Ingenieros" width="64" height="40"></span>
+            <span class="app-brand-copy"><strong>IIC. INGENIEROS</strong><small>Gestión de construcción</small></span>
+        </a>
+        <div class="app-workspace-label"><span class="app-workspace-mark"><i class="bi bi-buildings" aria-hidden="true"></i></span><span>Espacio de trabajo<small>Panel de gestión</small></span><i class="bi bi-chevron-expand" aria-hidden="true"></i></div>
+        <nav class="app-navigation">
+            {% include 'components/navigation_links.html' %}
+        </nav>
+        <div class="app-sidebar-bottom">
+            <button type="button" class="app-nav-link" data-open-settings title="Configuración"><i class="bi bi-gear" aria-hidden="true"></i><span>Configuración</span></button>
+            <div class="app-sidebar-footer"><span class="app-live-dot"></span><span>Constructora Inteligente</span><button id="app-collapse" type="button" aria-label="Contraer menú lateral" aria-expanded="true" aria-controls="app-sidebar" title="Contraer menú"><i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i></button></div>
+        </div>
+    </aside>
+    <button class="app-backdrop" type="button" aria-label="Cerrar menú" hidden></button>

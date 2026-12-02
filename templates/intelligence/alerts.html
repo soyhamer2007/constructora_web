@@ -1,0 +1,16 @@
+<section class="module-view" aria-labelledby="alerts-title">
+    <div class="ui-page-heading"><div><p class="module-eyebrow">SEGUIMIENTO Y PREVENCIÓN</p><h1 id="alerts-title">Centro de alertas</h1><p>Prioriza las incidencias de tu operación y consulta su contexto con IA.</p></div><span class="ui-status"><i class="bi bi-clock" aria-hidden="true"></i> {% now 'd/m/Y' %}</span></div>
+    <div class="ui-kpis">
+        {% include 'components/stat_card.html' with label='Actividades retrasadas' value=obras_retrasadas icon='clock-history' detail='Según el estado registrado' %}
+        {% include 'components/stat_card.html' with label='Materiales en nivel crítico' value=materiales_stock_bajo icon='box-seam' detail='Existencias iguales o inferiores al mínimo' %}
+        {% include 'components/stat_card.html' with label='Materiales agotados' value=materiales_sin_stock icon='exclamation-triangle' detail='Incluidos en el nivel crítico' %}
+    </div>
+    <div class="intelligence-layout">
+        <section class="ui-panel"><div class="ui-section-title"><div><h2>Atención operativa</h2><p>Señales obtenidas de los registros actuales.</p></div><i class="bi bi-shield-exclamation" aria-hidden="true"></i></div>
+            {% if obras_retrasadas %}<article class="intelligence-alert"><span class="intelligence-alert-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span><div><span class="ui-status ui-status-warning">Cronograma</span><h3>{{ obras_retrasadas }} actividades con retraso</h3><p>Revisa fechas, responsables y porcentaje ejecutado para planificar el seguimiento.</p><a class="ui-inline-link" href="{% url 'lista_avances' %}">Revisar avance de obra <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></article>{% endif %}
+            {% if materiales_stock_bajo %}<article class="intelligence-alert"><span class="intelligence-alert-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span><div><span class="ui-status ui-status-warning">Abastecimiento</span><h3>{{ materiales_stock_bajo }} materiales con stock crítico</h3><p>{{ materiales_sin_stock }} sin existencias. Revisa el inventario y los movimientos antes de planificar compras.</p><a class="ui-inline-link" href="{% url 'lista_materiales' %}">Revisar inventario <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div></article>{% endif %}
+            {% if not obras_retrasadas and not materiales_stock_bajo %}{% include 'components/empty_state.html' with icon='shield-check' title='Sin incidencias de retraso o stock' description='Los estados registrados no muestran alertas de estas categorías.' %}{% endif %}
+        </section>
+        <aside class="intelligence-assistant"><span class="intelligence-spark"><i class="bi bi-stars" aria-hidden="true"></i></span><span class="module-eyebrow">ASISTENTE IA</span><h2>Convierte la información en una decisión</h2><p>Consulta qué proyectos necesitan atención y profundiza en sus riesgos desde el asistente.</p><a class="ui-button ui-button-primary" href="{% url 'dashboard' %}?modulo=asistente&amp;consulta=alertas"><i class="bi bi-chat-dots" aria-hidden="true"></i> Analizar alertas con IA</a><small>El análisis se genera al enviar tu consulta.</small></aside>
+    </div>
+</section>

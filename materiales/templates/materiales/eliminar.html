@@ -1,0 +1,42 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Eliminar material | Constructora{% endblock %}
+{% block page_title %}Materiales e inventario{% endblock %}
+{% block body_class %}gastos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel" data-modal-content data-modal-size="small">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-box-seam"></i> Materiales e inventario</p>
+                    <h1>Eliminar material</h1>
+                    <p>Confirmar la eliminación del material.</p>
+                </div>
+            </header>
+
+            <div class="expense-table-wrap">
+                <form method="post" class="expense-form">
+                    {% csrf_token %}
+                    <div class="delete-confirm-card">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                        <p>¿Seguro que deseas eliminar el material <strong>{{ material.nombre }}</strong>?</p>
+                        <div class="form-actions">
+                            <button type="submit" class="expense-danger-button">
+                                <i class="bi bi-trash3"></i> Eliminar
+                            </button>
+                            <a href="{% url 'lista_materiales' %}" class="secondary-button">
+                                <i class="bi bi-x-lg"></i> Cancelar
+                            </a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

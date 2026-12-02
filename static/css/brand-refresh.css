@@ -1,0 +1,104 @@
+/* Palette refresh only: keep the original page structure and spacing intact. */
+body.enterprise-app {
+  --primary:#694bc5;
+  --primary-dark:#4c348f;
+  --primary-soft:#f0edfb;
+  --accent:#e87550;
+  --accent-alt:#d96349;
+  --accent-soft:#fff0e9;
+  --background:#f3f5f8;
+  --surface:#fff;
+  --surface-alt:#f8f9fb;
+  --surface-muted:#eef1f5;
+  --text:#202b3b;
+  --text-soft:#536174;
+  --text-muted:#788496;
+  --border:#e2e7ed;
+  --success:#21866c;
+  --warning:#cc8121;
+  --danger:#cc5260;
+  --shadow:0 8px 24px #1c31500d;
+  --shadow-soft:0 2px 8px #1c315008;
+}
+body.enterprise-app .app-sidebar {
+  background:#38286f;
+  border-color:#4b3b83;
+}
+body.enterprise-app .app-brand-logo { background:#fff; }
+body.enterprise-app .app-workspace-mark { background:#ffffff18; color:#f4bd68; }
+body.enterprise-app .app-nav-link { color:#dbe5fa; }
+body.enterprise-app .app-nav-link[data-nav]>.bi { color:#adc2f0; }
+body.enterprise-app .app-nav-link:hover { background:#ffffff13; color:#fff; }
+body.enterprise-app .app-nav-link.active {
+  background:#ffffff1b;
+  box-shadow:inset 3px 0 #f4bd68;
+  color:#fff;
+}
+body.enterprise-app .app-nav-link.active[data-nav]>.bi { color:#f4bd68; }
+body.enterprise-app .app-nav-caption { color:#adc2f0; }
+body.enterprise-app :is(.eyebrow,.module-eyebrow,.workspace-kicker) { color:#694bc5; }
+body.enterprise-app :is(.primary-button,.reports-button,.dash-button-primary) {
+  background:#694bc5;
+  border-color:#694bc5;
+  color:#fff;
+  box-shadow:0 5px 13px #694bc520;
+}
+body.enterprise-app :is(.primary-button,.reports-button,.dash-button-primary):hover {
+  background:#4c348f;
+  border-color:#4c348f;
+}
+body.enterprise-app :is(.project-card-icon,.settings-category-icon,.report-icon,.settings-quick-icon) {
+  background:#f0edfb;
+  color:#694bc5;
+}
+body.enterprise-app .dashboard-executive {
+  --dash-blue:#694bc5;
+  --dash-teal:#15988f;
+  --dash-violet:#a05bc8;
+}
+body.enterprise-app.dashboard-page .dash-heading { background:#39286f; }
+body.enterprise-app.dashboard-page .dash-heading .dash-eyebrow,
+body.enterprise-app.dashboard-page .dash-heading-meta>.bi { color:#e8b7ff; }
+body.enterprise-app .office-hero { background:linear-gradient(110deg,#38286f,#694bc5); }
+body.enterprise-app .office-temperatura { --sensor:#e87550; }
+body.enterprise-app .office-humedad { --sensor:#694bc5; }
+body.enterprise-app .office-iluminacion { --sensor:#f0a53a; }
+body.enterprise-app .office-movimiento { --sensor:#a05bc8; }
+body.enterprise-app[data-theme="oscuro"] {
+  --primary:#ac96f3;
+  --primary-dark:#8b70d4;
+  --primary-soft:#302a49;
+  --accent:#ffa17f;
+  --accent-alt:#ff8a6a;
+  --accent-soft:#462f35;
+  --background:#111d31;
+  --surface:#192943;
+  --surface-alt:#1d304d;
+  --surface-muted:#233654;
+  --text:#edf3ff;
+  --text-soft:#c5d2e7;
+  --text-muted:#9caec9;
+  --border:#2f4564;
+  --success:#70c6a9;
+  --warning:#efbd73;
+  --danger:#ed8791;
+}
+body.enterprise-app[data-theme="oscuro"] .app-sidebar { background:#241d48; }
+
+/* Keep the existing construction photo and make it fully visible. */
+body.login-page { background:#182534; }
+body.login-page .login-backdrop img { opacity:1; filter:none; }
+body.login-page .login-backdrop::after {
+  background:linear-gradient(90deg,#132b4826,transparent 62%),linear-gradient(0deg,#132b482b,transparent 22%);
+}
+body.login-page .welcome-content h2 { color:#163457; text-shadow:0 1px 8px #ffffffa8; }
+body.login-page .welcome-content h2 span { color:#e87550; }
+body.login-page .welcome-content::before,
+body.login-page .auth-capabilities span::before { background-color:#e87550; }
+body.login-page .welcome-content p,
+body.login-page .welcome-content>.auth-eyebrow,
+body.login-page .auth-capabilities { color:#183857; }
+body.login-page .welcome-content { text-shadow:0 1px 8px #ffffff9c; }
+body.login-page .login-btn { background:#694bc5; border-color:#694bc5; color:#fff; }
+body.login-page .login-btn:hover { background:#4c348f; border-color:#4c348f; color:#fff; }
+body.login-page :is(.signup-text a,.field-label-row a) { color:#694bc5; }

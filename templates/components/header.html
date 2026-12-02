@@ -1,0 +1,32 @@
+        <header class="app-topbar">
+            {% if show_sidebar %}<button class="app-icon-button app-mobile-menu" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="app-sidebar"><i class="bi bi-list" aria-hidden="true"></i></button>{% endif %}
+            {% include 'components/breadcrumbs.html' %}
+            <div class="app-global-search">
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <input id="app-search" type="search" placeholder="Buscar en el sistema…" autocomplete="off" aria-label="Buscar módulos o registros de esta página" aria-controls="app-search-results" aria-expanded="false">
+                <kbd aria-hidden="true">Ctrl K</kbd>
+                <div class="app-search-results" id="app-search-results" hidden></div>
+            </div>
+            <details class="app-dropdown app-notifications">
+                <summary class="app-icon-button" aria-label="Ver notificaciones" title="Notificaciones"><i class="bi bi-bell" aria-hidden="true"></i>{% if erp_notificaciones_pendientes %}<span class="app-notification-dot"></span>{% endif %}</summary>
+                <div class="app-dropdown-panel">
+                    <strong>Centro de notificaciones</strong><p>Seguimiento de tus obras e inventario.</p>
+                    <a href="{% url 'configuracion:notificaciones' %}"><i class="bi bi-inbox" aria-hidden="true"></i>Ver todas las notificaciones</a>
+                    {% if materiales_stock_bajo %}<a href="{% url 'lista_materiales' %}"><i class="bi bi-box-seam" aria-hidden="true"></i>{{ materiales_stock_bajo }} materiales con stock bajo</a>{% endif %}
+                    {% if obras_retrasadas %}<a href="{% url 'lista_avances' %}"><i class="bi bi-clock-history" aria-hidden="true"></i>{{ obras_retrasadas }} actividades retrasadas</a>{% endif %}
+                    <a href="{% url 'dashboard' %}?modulo=alertas"><i class="bi bi-shield-check" aria-hidden="true"></i>Revisar alertas de operación</a>
+                </div>
+            </details>
+            <span class="app-topbar-divider"></span>
+            <details class="app-dropdown app-account">
+                <summary><span class="app-avatar">{{ request.user.first_name|default:request.user.username|slice:':1'|upper }}</span><span class="app-account-copy"><strong>{{ request.user.get_full_name|default:request.user.username }}</strong><small>{{ request.user.perfil.get_rol_display|default:'Usuario' }}</small></span><i class="bi bi-chevron-down" aria-hidden="true"></i></summary>
+                <div class="app-dropdown-panel">
+                    <strong>{{ request.user.get_full_name|default:request.user.username }}</strong><p>{{ request.user.email }}</p>
+                    <button type="button" data-open-settings><i class="bi bi-sliders" aria-hidden="true"></i>Preferencias de interfaz</button>
+                    <a href="{% url 'configuracion:inicio' %}"><i class="bi bi-gear" aria-hidden="true"></i>Centro de configuración</a>
+                    <a href="{% url 'password_reset' %}"><i class="bi bi-key" aria-hidden="true"></i>Cambiar contraseña</a>
+                    {% if request.user.is_staff %}<a href="{% url 'admin:index' %}"><i class="bi bi-gear" aria-hidden="true"></i>Administración</a>{% endif %}
+                    <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="app-signout" type="submit"><i class="bi bi-box-arrow-right" aria-hidden="true"></i>Cerrar sesión</button></form>
+                </div>
+            </details>
+        </header>

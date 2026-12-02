@@ -1,0 +1,5 @@
+{% if messages %}
+<div class="settings-messages" aria-live="polite">
+    {% for message in messages %}<div class="settings-message settings-message--{{ message.tags|default:'info' }}" role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}"><i class="bi bi-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}" aria-hidden="true"></i><span>{{ message }}</span></div>{% endfor %}
+</div>
+{% endif %}

@@ -1,0 +1,72 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}{% if material %}Editar material{% else %}Nuevo material{% endif %} | Constructora{% endblock %}
+{% block page_title %}Materiales e inventario{% endblock %}
+{% block body_class %}gastos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel" data-modal-content data-modal-size="standard">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-box-seam"></i> Materiales e inventario</p>
+                    <h1>{% if material %}Editar material{% else %}Nuevo material{% endif %}</h1>
+                    <p>Registra o actualiza un material del inventario.</p>
+                </div>
+                <a href="{% url 'lista_materiales' %}" class="expense-primary-button">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </header>
+
+            <div class="expense-table-wrap">
+                <form method="post" class="expense-form">
+                    {% csrf_token %}
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="nombre">Nombre</label>
+                            <input type="text" id="nombre" name="nombre" value="{{ material.nombre|default:'' }}" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="unidad_medida">Unidad de medida</label>
+                            <input type="text" id="unidad_medida" name="unidad_medida" value="{{ material.unidad_medida|default:'' }}" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="stock_actual">Stock actual</label>
+                            <input type="number" step="0.01" id="stock_actual" name="stock_actual" value="{{ material.stock_actual|default:0 }}" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="stock_minimo">Stock mínimo</label>
+                            <input type="number" step="0.01" id="stock_minimo" name="stock_minimo" value="{{ material.stock_minimo|default:0 }}" required>
+                        </div>
+                        <div class="form-field form-full">
+                            <label for="estado">Estado</label>
+                            <select id="estado" name="estado" required>
+                                {% for value, label in estados %}
+                                    <option value="{{ value }}" {% if material and material.estado == value %}selected{% endif %}>{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-field form-full">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" name="descripcion" rows="4">{{ material.descripcion|default:'' }}</textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="expense-primary-button">
+                            <i class="bi bi-save"></i> Guardar material
+                        </button>
+                        <a href="{% url 'lista_materiales' %}" class="secondary-button">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

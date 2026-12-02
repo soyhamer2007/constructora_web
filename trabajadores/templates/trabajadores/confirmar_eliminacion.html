@@ -1,0 +1,36 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Eliminar trabajador{% endblock %}
+{% block page_title %}Personal y trabajadores{% endblock %}
+{% block body_class %}trabajadores-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">
+{% endblock %}
+{% block content %}
+<div class="confirm-box" data-modal-content data-modal-size="small">
+        <h1><i class="bi bi-exclamation-triangle-fill" style="color: var(--danger);"></i> Eliminar trabajador</h1>
+        {% if error %}<p class="form-errors" role="alert">{{ error }}</p>{% endif %}
+        <p>¿Está seguro de eliminar este trabajador?</p>
+
+        <div class="confirm-details">
+            <span>Nombre</span>
+            <strong>{{ trabajador.nombres }} {{ trabajador.apellidos }}</strong>
+            <span>DNI</span>
+            <strong>{{ trabajador.dni }}</strong>
+        </div>
+
+        <form method="POST">
+            {% csrf_token %}
+            <div class="form-actions">
+                <a href="{% url 'lista_trabajadores' %}" class="secondary-button">Cancelar</a>
+                {% if not error %}<button type="submit" class="danger-button">
+                    <i class="bi bi-trash"></i>
+                    Eliminar
+                </button>{% endif %}
+            </div>
+        </form>
+    </div>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

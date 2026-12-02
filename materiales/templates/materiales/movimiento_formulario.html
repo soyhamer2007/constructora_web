@@ -1,0 +1,81 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Nuevo movimiento | Constructora{% endblock %}
+{% block page_title %}Materiales e inventario{% endblock %}
+{% block body_class %}gastos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel" data-modal-content data-modal-size="medium">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-arrow-repeat"></i> Movimientos de materiales</p>
+                    <h1>Nuevo movimiento</h1>
+                    <p>Registra una entrada o salida de material.</p>
+                </div>
+                <a href="{% url 'lista_materiales' %}" class="expense-primary-button">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </header>
+
+            <div class="expense-table-wrap">
+                <form method="post" class="expense-form">
+                    {% csrf_token %}
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="material">Material</label>
+                            <select id="material" name="material" required>
+                                {% for material in materiales %}
+                                    <option value="{{ material.id }}">{{ material.id }} - {{ material.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="tipo">Tipo</label>
+                            <select id="tipo" name="tipo" required>
+                                {% for value, label in tipos %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="cantidad">Cantidad</label>
+                            <input type="number" step="0.01" id="cantidad" name="cantidad" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="fecha">Fecha</label>
+                            <input type="date" id="fecha" name="fecha" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="proyecto">Proyecto</label>
+                            <select id="proyecto" name="proyecto">
+                                <option value="">Sin proyecto</option>
+                                {% for proyecto in proyectos %}
+                                    <option value="{{ proyecto.id }}">{{ proyecto.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="observaciones">Observaciones</label>
+                            <textarea id="observaciones" name="observaciones" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="expense-primary-button">
+                            <i class="bi bi-save"></i> Guardar movimiento
+                        </button>
+                        <a href="{% url 'lista_materiales' %}" class="secondary-button">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

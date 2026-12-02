@@ -1,0 +1,106 @@
+{% if not assistant_full_page and request.resolver_match.url_name == 'dashboard' and not request.GET.modulo %}
+<button type="button" id="boton-ia" class="chat-launcher" aria-label="Abrir Asistente IIC IA"
+        aria-controls="chat-ia" aria-expanded="false" title="Asistente IIC IA">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/><path d="m20 3 .5 1.5L22 5l-1.5.5L20 7l-.5-1.5L18 5l1.5-.5L20 3Z"/></svg>
+    <span>Asistente IA</span>
+    <span class="chat-launcher-dot" aria-hidden="true"></span>
+</button>
+{% endif %}
+
+<section id="chat-ia" class="chat-ia{% if assistant_full_page %} chat-page{% endif %}" role="{% if assistant_full_page %}region{% else %}dialog{% endif %}" aria-labelledby="chat-ia-titulo"
+         data-user-id="{{ request.user.pk|default:user.pk }}"{% if assistant_full_page %} data-full-page="true"{% else %} hidden{% endif %}>
+    <header class="chat-header">
+        <div class="chat-heading">
+            <span class="chat-avatar chat-avatar-header" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/></svg>
+            </span>
+            <div>
+                {% if assistant_full_page %}<h1 id="chat-ia-titulo">Asistente IIC <span>IA</span></h1>{% else %}<h2 id="chat-ia-titulo">Asistente IIC <span>IA</span></h2>{% endif %}
+                <p>Tus proyectos y una buena conversación</p>
+            </div>
+        </div>
+        {% if assistant_full_page %}
+        <span class="chat-page-badge">Espacio de consulta</span>
+        {% else %}
+        <div class="chat-header-actions">
+            <a class="chat-icon-button" href="{% url 'dashboard' %}?modulo=asistente" aria-label="Abrir Asistente IA en pantalla completa" title="Abrir pantalla completa">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 3h7v7m0-7L10 14M10 3H4a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-6"/></svg>
+            </a>
+            <button type="button" id="chat-ia-ampliar" class="chat-icon-button" aria-label="Ampliar conversación" aria-pressed="false" title="Ampliar conversación">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M3 3l6 6m12-6-6 6M3 21l6-6m12 6-6-6"/></svg>
+            </button>
+            <button type="button" id="chat-ia-cerrar" class="chat-icon-button" aria-label="Cerrar asistente" title="Cerrar asistente">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+            </button>
+        </div>
+        {% endif %}
+    </header>
+
+    <div class="chat-toolbar">
+        <span><span class="chat-status-dot" aria-hidden="true"></span> Vista de esta pestaña · memoria guardada por usuario</span>
+        <div class="chat-toolbar-actions">
+        <button type="button" id="chat-ia-lectura" class="chat-audio-toggle" aria-pressed="true" aria-label="Silenciar respuestas de voz" title="Silenciar respuestas de voz" hidden>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="chat-audio-ondas" d="M16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/><path class="chat-audio-silencio" d="m16 10 5 5m0-5-5 5"/></svg>
+            <span>Voz</span>
+        </button>
+        <button type="button" id="chat-ia-limpiar" title="Iniciar una conversación nueva (la memoria guardada se conserva)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></svg>
+            {% if assistant_full_page %}Nueva conversación{% else %}Limpiar{% endif %}
+        </button>
+        </div>
+    </div>
+
+    <div id="chat-ia-mensajes" class="chat-mensajes" role="log" aria-live="polite"
+         aria-relevant="additions" aria-label="Conversación" tabindex="0">
+        <div id="chat-ia-bienvenida" class="chat-welcome">
+            <span class="chat-welcome-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="m12 3 2.4 6.6L21 12l-6.6 2.4L12 21l-2.4-6.6L3 12l6.6-2.4L12 3Z"/></svg>
+            </span>
+            <span class="chat-eyebrow">ASISTENTE DE CONSTRUCCIÓN</span>
+            <h3>Hola, qué bueno verte.</h3>
+            <p>Revisamos tus obras, resolvemos dudas o conversamos un momento. ¿Qué tienes en mente?</p>
+            <div class="chat-suggestions" aria-label="Preguntas sugeridas">
+                <button type="button" data-assistant-question="¿Qué proyectos están activos?">
+                    <span class="chat-suggestion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 21h18M5 21V7l7-4v18m0-11h7v11M8 9v2m0 3v2m7-3v2m0 3v2"/></svg></span>
+                    <span><strong>Revisar mis proyectos</strong><small>Obras activas y su estado</small></span><span class="chat-suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" data-assistant-question="¿Qué materiales tienen poco stock?">
+                    <span class="chat-suggestion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m12 3 9 5-9 5-9-5 9-5Zm-9 5v9l9 5 9-5V8m-9 5v9M7.5 5.5l9 5"/></svg></span>
+                    <span><strong>Controlar materiales</strong><small>Existencias que necesitan atención</small></span><span class="chat-suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+                <button type="button" data-assistant-question="¿Cuál es el avance del proyecto ">
+                    <span class="chat-suggestion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 3v17h17M8 15l4-5 4 2 5-7M17 5h4v4"/></svg></span>
+                    <span><strong>Consultar el avance</strong><small>Selecciona el proyecto en el chat</small></span><span class="chat-suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+                {% if assistant_full_page %}
+                <button type="button" data-assistant-question="¿Cuáles son los gastos del proyecto ">
+                    <span class="chat-suggestion-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 7h18v13H3zM3 7V4h15v3M16 11h5v5h-5z"/></svg></span>
+                    <span><strong>Revisar los gastos</strong><small>Selecciona el proyecto en el chat</small></span><span class="chat-suggestion-arrow" aria-hidden="true">↗</span>
+                </button>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div id="chat-ia-escribiendo" class="chat-typing" aria-hidden="true" hidden>
+        <span></span><span></span><span></span><small>Preparando tu respuesta</small>
+    </div>
+    <p id="chat-ia-estado" class="chat-estado" role="status"></p>
+    <div class="chat-composer">
+        <form id="chat-ia-form" class="chat-input" action="{% url 'chat_ia' %}" method="post">
+            {% csrf_token %}
+            <label for="chat-ia-pregunta" class="chat-label">Escribe tu pregunta</label>
+            <textarea id="chat-ia-pregunta" name="pregunta" rows="1" placeholder="¿En qué te ayudo?"
+                      autocomplete="off" maxlength="2000" required></textarea>
+            <button type="button" id="chat-ia-microfono" class="chat-microphone" data-transcripcion-url="{% url 'transcribir_voz_ia' %}" aria-label="Dictar pregunta por voz" aria-pressed="false" aria-describedby="chat-ia-voz-estado" title="Dictar pregunta por voz" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3m-4 0h8"/></svg>
+            </button>
+            <button type="submit" id="chat-ia-enviar" aria-label="Enviar pregunta" title="Enviar pregunta">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6"/></svg>
+            </button>
+        </form>
+        <span id="chat-ia-voz-estado" class="chat-label" role="status" aria-live="polite"></span>
+        <span id="chat-ia-voz-parcial" hidden></span>
+        <p class="chat-composer-note">{% if assistant_full_page %}Enter para enviar · Shift + Enter para una nueva línea.{% else %}Pregunta y selecciona tu proyecto cuando el asistente lo solicite.{% endif %}</p>
+    </div>
+</section>

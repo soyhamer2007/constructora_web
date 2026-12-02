@@ -1,0 +1,20 @@
+{% extends 'base_app.html' %}{% load static %}
+{% block title %}{% if accion == 'eliminar' %}Eliminar cuenta rechazada{% else %}Retirar acceso{% endif %} | IIC INGENIEROS{% endblock %}
+{% block page_title %}Gestión de acceso{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/solicitudes.css' %}?v=20261116-1">{% endblock %}
+{% block content %}
+<section class="access-panel access-confirmation">
+<a href="{% url 'solicitudes_acceso' %}">Volver a solicitudes</a>
+<header><span class="access-eyebrow">CONFIRMACIÓN DE CUENTA</span><h1>{% if accion == 'eliminar' %}Eliminar cuenta rechazada{% else %}Retirar acceso al sistema{% endif %}</h1></header>
+<div class="access-account-identity"><strong>{{ solicitud.nombre_completo }}</strong><p>{{ solicitud.usuario.email }}</p><span class="access-status access-status--{{ solicitud.estado }}">{{ solicitud.get_estado_display }}</span></div>
+{% if accion == 'eliminar' %}<p>Se eliminarán la cuenta rechazada, su solicitud y sus códigos de verificación. Esta acción es definitiva. Si tiene historial de trabajo, el sistema impedirá su eliminación.</p>{% else %}<p>La persona dejará de tener acceso al sistema, incluso si ya inició sesión. Sus registros, documentos e historial de trabajo se conservarán.</p>{% endif %}
+{{ form.non_field_errors }}
+{% if permitida %}
+<form method="post" action="{% url 'gestionar_cuenta' solicitud.pk accion %}">{% csrf_token %}
+{% if accion == 'retirar' %}<label for="{{ form.motivo.id_for_label }}">{{ form.motivo.label }} *</label>{{ form.motivo }}{{ form.motivo.errors }}{% endif %}
+<label class="access-confirm-check" for="{{ form.confirmar.id_for_label }}">{{ form.confirmar }}<span>{{ form.confirmar.label }}</span></label>{{ form.confirmar.errors }}
+<div class="access-confirm-buttons"><a class="secondary-button" href="{% url 'solicitudes_acceso' %}">Cancelar</a><button type="submit" class="primary-button">{% if accion == 'eliminar' %}Eliminar cuenta rechazada{% else %}Confirmar retiro de acceso{% endif %}</button></div>
+</form>
+{% else %}<p role="alert">Esta acción no está disponible para el estado actual o para una cuenta protegida.</p>{% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,88 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Nueva actividad | Constructora{% endblock %}
+{% block page_title %}Avance de obra{% endblock %}
+{% block body_class %}gastos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel" data-modal-content data-modal-size="medium">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-clipboard-check"></i> Avance de obra</p>
+                    <h1>Nueva actividad</h1>
+                    <p>Registra una actividad nueva para una obra.</p>
+                </div>
+                <a href="{% url 'lista_avances' %}" class="expense-primary-button">
+                    <i class="bi bi-arrow-left"></i> Volver
+                </a>
+            </header>
+
+            <div class="expense-table-wrap">
+                <form method="post" class="expense-form">
+                    {% csrf_token %}
+                    <div class="form-grid">
+                        <div class="form-field">
+                            <label for="proyecto">Proyecto</label>
+                            <select id="proyecto" name="proyecto" required>
+                                {% for proyecto in proyectos %}
+                                    <option value="{{ proyecto.id }}">{{ proyecto.nombre }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="nombre">Actividad</label>
+                            <input type="text" id="nombre" name="nombre" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="responsable">Responsable</label>
+                            <input type="text" id="responsable" name="responsable">
+                        </div>
+                        <div class="form-field">
+                            <label for="estado">Estado</label>
+                            <select id="estado" name="estado" required>
+                                {% for value, label in estados %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div class="form-field">
+                            <label for="fecha_inicio">Fecha inicio</label>
+                            <input type="date" id="fecha_inicio" name="fecha_inicio" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="fecha_fin_programada">Fecha fin</label>
+                            <input type="date" id="fecha_fin_programada" name="fecha_fin_programada" required>
+                        </div>
+                        <div class="form-field">
+                            <label for="porcentaje_avance">Avance %</label>
+                            <input type="number" step="1" min="0" max="100" id="porcentaje_avance" name="porcentaje_avance" value="0" required>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="descripcion">Descripción</label>
+                            <textarea id="descripcion" name="descripcion" rows="4"></textarea>
+                        </div>
+                        <div class="form-field form-field-full">
+                            <label for="observaciones">Observaciones</label>
+                            <textarea id="observaciones" name="observaciones" rows="4"></textarea>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="expense-primary-button">
+                            <i class="bi bi-save"></i> Guardar actividad
+                        </button>
+                        <a href="{% url 'lista_avances' %}" class="secondary-button">
+                            <i class="bi bi-x-lg"></i> Cancelar
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

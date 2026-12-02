@@ -1,0 +1,8 @@
+{% if page_obj.has_other_pages %}
+<nav class="table-pagination" aria-label="Paginación de registros">
+    <span>{{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ page_obj.paginator.count }}</span>
+    <div>{% if page_obj.has_previous %}<a class="secondary-button" href="?{{ pagination_query }}&amp;page={{ page_obj.previous_page_number }}">Anterior</a>{% endif %}
+    <span>{{ page_obj.number }} / {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}<a class="secondary-button" href="?{{ pagination_query }}&amp;page={{ page_obj.next_page_number }}">Siguiente</a>{% endif %}</div>
+</nav>
+{% endif %}

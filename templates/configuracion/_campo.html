@@ -1,0 +1,16 @@
+{% if field.is_hidden %}
+    {{ field }}
+    {% if field.errors %}<div class="settings-field-error" role="alert">{{ field.label }}: {{ field.errors }}</div>{% endif %}
+{% elif field.name != 'DELETE' %}
+    <div class="settings-field{% if field.field.widget.input_type == 'checkbox' %} settings-field--switch{% endif %}{% if field.errors %} settings-field--error{% endif %}{% if field.field.widget.input_type == 'file' %} settings-field--wide{% endif %}">
+        {% if field.field.widget.input_type == 'checkbox' %}
+        <div class="settings-field-copy"><label for="{{ field.id_for_label }}">{{ field.label }}</label>{% if field.help_text %}<p class="settings-field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}</div>
+        <span class="settings-switch">{{ field }}<span class="settings-switch-track" aria-hidden="true"></span></span>
+        {% else %}
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="settings-required" aria-hidden="true"> *</span>{% endif %}</label>
+        <div class="settings-field-control">{{ field }}</div>
+        {% if field.help_text %}<p class="settings-field-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</p>{% endif %}
+        {% endif %}
+        {% if field.errors %}<div class="settings-field-error" id="{{ field.auto_id }}_error" role="alert">{{ field.errors }}</div>{% endif %}
+    </div>
+{% endif %}

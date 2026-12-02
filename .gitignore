@@ -1,0 +1,35 @@
+.env
+.env.*
+!.env.example
+venv/
+__pycache__/
+*.py[cod]
+media/
+.ui-review/
+*.sqlite3
+staticfiles/
+backups/
+iot_ambiental/administracion/logs/
+*.log
+.vscode/
+.qodo/
+.pytest_cache/
+.coverage
+htmlcov/
+# Modelos entrenados generados localmente.
+*.pkl
+# Documentación Markdown e imágenes locales.
+*.md
+*.MD
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.svg
+*.ico
+*.bmp
+*.avif
+*.tif
+*.tiff
+img/

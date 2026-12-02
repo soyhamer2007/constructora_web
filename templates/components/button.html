@@ -1,0 +1,1 @@
+{% if href %}<a class="ui-button ui-button-{{ variant|default:'primary' }}" href="{{ href }}">{% else %}<button class="ui-button ui-button-{{ variant|default:'primary' }}" type="{{ type|default:'button' }}">{% endif %}{% if icon %}<i class="bi bi-{{ icon }}" aria-hidden="true"></i>{% endif %}<span>{{ label }}</span>{% if href %}</a>{% else %}</button>{% endif %}

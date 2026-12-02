@@ -1,0 +1,5 @@
+<fieldset class="settings-catalog-row" data-catalog-row>
+    <legend>Opción <span data-catalog-number>{{ numero|default:'nueva' }}</span></legend>
+    {% if fila.non_field_errors %}<div class="settings-form-errors" role="alert">{{ fila.non_field_errors }}</div>{% endif %}
+    <div class="settings-fields">{% for field in fila %}{% include 'configuracion/_campo.html' with field=field %}{% endfor %}</div>
+</fieldset>

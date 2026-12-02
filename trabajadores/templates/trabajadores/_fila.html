@@ -1,0 +1,147 @@
+                                <tr
+                                    data-trabajador-row
+                                    data-worker-id="{{ trabajador.id }}"
+
+                                    data-search-text="
+                                        {{ trabajador.dni|lower }}
+                                        {{ trabajador.nombres|lower }}
+                                        {{ trabajador.apellidos|lower }}
+                                    "
+
+                                    data-cargo="{{ trabajador.cargo|lower }}"
+
+                                    data-tipo="{{ trabajador.tipo_trabajador }}"
+
+                                    data-estado="{{ trabajador.estado|lower }}"
+                                >
+
+                                    <!-- ID visual -->
+                                    <td>
+                                        {{ forloop.counter }}
+                                    </td>
+
+
+                                    <!-- DNI -->
+                                    <td>
+                                        {{ trabajador.dni }}
+                                    </td>
+
+
+                                    <!-- TRABAJADOR -->
+                                    <td>
+
+                                        <div class="worker-cell">
+
+                                            <div class="avatar">
+
+                                                {{ trabajador.nombres|slice:":1"|upper }}{{ trabajador.apellidos|slice:":1"|upper }}
+
+                                            </div>
+
+                                            <div>
+
+                                                <strong>
+                                                    {{ trabajador.nombres }}
+                                                    {{ trabajador.apellidos }}
+                                                </strong>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- CARGO -->
+                                    <td>
+                                        {{ trabajador.cargo }}
+                                    </td>
+
+
+                                    <!-- TELÉFONO -->
+                                    <td>
+                                        {{ trabajador.telefono|default:"--" }}
+                                    </td>
+
+
+                                    <!-- CORREO -->
+                                    <td>
+                                        {{ trabajador.correo|default:"--" }}
+                                    </td>
+
+
+                                    <!-- ESTADO -->
+                                    <td>
+
+                                        <span
+                                            class="badge
+                                            {% if trabajador.estado == 'activo' %}
+                                                activo
+                                            {% else %}
+                                                inactivo
+                                            {% endif %}
+                                            "
+                                        >
+
+                                            {% if trabajador.estado == 'activo' %}
+                                                Activo
+                                            {% else %}
+                                                Inactivo
+                                            {% endif %}
+
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- FECHA -->
+                                    <td>
+                                        {{ trabajador.fecha_registro|date:"d/m/Y" }}
+                                    </td>
+
+
+                                    <!-- ACCIONES -->
+{% if grupo.tipo == 'obra' %}
+<td class="worker-project-cell"><div class="worker-project-list">{% for asignacion in trabajador.asignaciones_vigentes %}<a href="{% url 'asignaciones:lista' %}?trabajador={{ trabajador.id }}&amp;estado=activo">{{ asignacion.proyecto.nombre }}</a>{% empty %}Sin asignación vigente{% endfor %}</div></td>
+{% endif %}
+
+                                    <td>
+
+                                        <div class="actions">
+
+                                            <!-- QR -->
+                                            <a
+                                                href="{% url 'ver_credencial' trabajador.id %}"
+                                                class="action-btn qr"
+                                                title="Generar código QR"
+                                                aria-label="Generar código QR"
+                                            >
+                                                <i class="bi bi-qr-code"></i>
+                                            </a>
+
+                                            <!-- EDITAR -->
+                                            <a
+                                                href="{% url 'editar_trabajador' trabajador.id %}" data-modal-url
+                                                class="action-btn edit"
+                                                title="Editar trabajador"
+                                                aria-label="Editar trabajador"
+                                            >
+                                                <i class="bi bi-pencil-square"></i>
+                                            </a>
+
+
+                                            <!-- ELIMINAR -->
+                                            <a
+                                                href="{% url 'eliminar_trabajador' trabajador.id %}" data-modal-url
+                                                class="action-btn delete"
+                                                title="Eliminar trabajador"
+                                                aria-label="Eliminar trabajador"
+                                            >
+                                                <i class="bi bi-trash"></i>
+                                            </a>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>

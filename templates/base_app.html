@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#1e2c32">
+    <title>{% block title %}Constructora Inteligente | IIC. INGENIEROS{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/base.css' %}?v=20261111-4">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    {% block extra_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/app.css' %}?v=20261111-4">
+    <link rel="stylesheet" href="{% static 'css/asistente_ia.css' %}?v=20261125-voz4">
+    <link rel="stylesheet" href="{% static 'css/footer.css' %}?v=20261111-4">
+    <link rel="stylesheet" href="{% static 'css/theme.css' %}">
+    <link rel="stylesheet" href="{% static 'css/enterprise.css' %}">
+    <link rel="stylesheet" href="{% static 'css/preferencias.css' %}">
+    {% block final_css %}{% endblock %}
+    <link rel="stylesheet" href="{% static 'css/modales.css' %}">
+    <link rel="stylesheet" href="{% static 'css/palette.css' %}?v=20261111-4">
+    <link rel="stylesheet" href="{% static 'css/experience.css' %}?v=20261111-4">
+    <link rel="stylesheet" href="{% static 'css/workspace.css' %}?v=20261112-1">
+    <meta name="csrf-token" content="{{ csrf_token }}">
+</head>
+<body class="enterprise-app {% block layout_class %}app-module{% endblock %} {% block body_class %}{% endblock %}" data-user-id="{{ request.user.pk }}" data-preferences-url="{% url 'configuracion:preferencias_rapidas' %}">
+    {% if erp_preferencias %}{{ erp_preferencias|json_script:'erp-preferences' }}{% endif %}
+    <a class="app-skip" href="#app-content">Ir al contenido</a>
+    {% block sidebar %}
+    {% if not legal_public %}<template id="app-navigation-index">{% include 'components/navigation_links.html' %}</template>{% endif %}
+    {% endblock %}
+    <div class="app-workspace">
+        {% block app_header %}{% if legal_public %}{% include 'legal/public_header.html' %}{% else %}{% include 'components/header.html' %}{% endif %}{% endblock %}
+        <div class="app-content" id="app-content" role="main" tabindex="-1">
+            {% block module_header %}
+            <header class="module-toolbar">
+                <div><span class="module-eyebrow">MÓDULO</span><h2>{% block page_title %}Gestión{% endblock %}</h2></div>
+                {% url 'dashboard' as dashboard_url %}
+                {% include 'components/button.html' with href=dashboard_url label='Volver al Dashboard' icon='grid-1x2' variant='secondary' %}
+            </header>
+            {% endblock %}
+            {% block content %}{% endblock %}
+            {% if server_pagination %}{% include 'components/server_pagination.html' %}{% endif %}
+        </div>
+        {% include 'components/footer.html' %}
+    </div>
+    {% if not legal_public %}
+    {% include 'components/modal.html' %}
+    <dialog class="app-settings" id="app-settings" aria-labelledby="app-settings-title">
+        <form method="dialog"><button class="app-icon-button app-settings-close" aria-label="Cerrar configuración"><i class="bi bi-x-lg" aria-hidden="true"></i></button></form>
+        <span class="app-settings-icon"><i class="bi bi-sliders" aria-hidden="true"></i></span>
+        <h2 id="app-settings-title">Tu espacio de trabajo</h2><p>Personaliza cómo ves la información. Las preferencias se guardan en tu cuenta.</p>
+        <label class="app-preference" data-sidebar-preference><span><strong>Menú compacto</strong><small>Más espacio para tus proyectos.</small></span><input id="app-setting-sidebar" type="checkbox" role="switch"></label>
+        <label class="app-preference"><span><strong>Tablas compactas</strong><small>Muestra más registros en pantalla.</small></span><input id="app-setting-density" type="checkbox" role="switch"></label>
+        <label class="app-preference"><span><strong>Filas por página</strong><small>Se aplica a las tablas de esta interfaz.</small></span><select id="app-setting-pagesize" aria-label="Filas por página"><option value="10">10</option><option value="25">25</option><option value="50">50</option></select></label>
+        <p id="app-preferences-status" role="status" aria-live="polite"></p>
+        <a href="{% url 'configuracion:inicio' %}" class="secondary-button">Abrir centro de configuración</a>
+        <form method="dialog"><button class="primary-button" type="submit">Listo</button></form>
+    </dialog>
+    {% if erp_ia_habilitada %}{% if request.resolver_match.url_name != 'dashboard' or request.GET.modulo != 'asistente' %}{% include 'asistente_ia/chat.html' %}{% endif %}{% endif %}
+    <script src="{% static 'js/app.js' %}"></script>
+    <script src="{% static 'js/workspace.js' %}?v=20261112-1" defer></script>
+    <script src="{% static 'js/asistente_ia_lectura.js' %}?v=20261125-voz1"></script>
+    <script src="{% static 'js/asistente_ia.js' %}?v=20261125-voz4"></script>
+    <script src="{% static 'js/asistente_ia_voz.js' %}?v=20261125-voz3" defer></script>
+    <script src="{% static 'js/configuracion.js' %}"></script>
+    <script src="{% static 'js/modales.js' %}" defer></script>
+    <script src="{% static 'js/evidencias.js' %}" defer></script>
+    <script src="{% static 'js/validacion_trabajadores.js' %}" defer></script>
+    <script src="{% static 'js/asistencias.js' %}?v=20261116-1" defer></script>
+    {% endif %}
+    {% block extra_js %}{% endblock %}
+</body>
+</html>

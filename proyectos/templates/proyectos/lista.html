@@ -1,0 +1,108 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Proyectos y Obras - Constructora{% endblock %}
+{% block page_title %}Proyectos y obras{% endblock %}
+{% block body_class %}proyectos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/proyectos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="proyectos-shell">
+    <section class="proyectos-panel">
+        <header class="proyectos-header ui-page-heading">
+            <div>
+                <p class="eyebrow"><i class="bi bi-buildings"></i> Portafolio de obras</p>
+                <h1>Proyectos y Obras</h1>
+                <p>Gestión y seguimiento de las obras de la empresa.</p>
+            </div>
+            <a class="project-primary-button" href="{% url 'nuevo_proyecto' %}" data-modal-url>
+                <i class="bi bi-plus-lg" aria-hidden="true"></i> Nuevo proyecto
+            </a>
+    </header>
+
+        <section class="project-summary ui-kpis" aria-label="Resumen de proyectos">
+            <article class="ui-kpi summary-card summary-total">
+                <span class="summary-label">Total de proyectos</span>
+                <strong class="summary-value">{{ proyectos|length }}</strong>
+            </article>
+            <article class="ui-kpi summary-card summary-planning">
+                <span class="summary-label">En planificación</span>
+                <strong class="summary-value"><span data-project-count="planificacion">—</span></strong>
+            </article>
+            <article class="ui-kpi summary-card summary-running">
+                <span class="summary-label">En ejecución</span>
+                <strong class="summary-value"><span data-project-count="ejecucion">—</span></strong>
+            </article>
+            <article class="ui-kpi summary-card summary-finished">
+                <span class="summary-label">Finalizados</span>
+                <strong class="summary-value"><span data-project-count="finalizado">—</span></strong>
+            </article>
+            <article class="ui-kpi summary-card summary-cancelled">
+                <span class="summary-label">Cancelados</span>
+                <strong class="summary-value"><span data-project-count="cancelado">—</span></strong>
+            </article>
+    </section>
+
+        {% if proyectos %}
+            <div class="project-toolbar" role="search" aria-label="Buscar y filtrar proyectos">
+                <label class="project-search" for="project-search"><i class="bi bi-search" aria-hidden="true"></i><input type="search" id="project-search" placeholder="Buscar proyecto o ubicación…" autocomplete="off" aria-label="Buscar por nombre, descripción o ubicación"></label>
+                <label class="project-filter" for="project-state"><span>Estado</span><select id="project-state"><option value="">Todos los estados</option><option value="planificacion">En planificación</option><option value="ejecucion">En ejecución</option><option value="finalizado">Finalizado</option><option value="cancelado">Cancelado</option></select></label>
+                <label class="project-filter" for="project-sort"><span>Ordenar por</span><select id="project-sort"><option value="recent">Más recientes</option><option value="name">Nombre A–Z</option><option value="progress">Mayor avance</option></select></label>
+                <button class="secondary-button" id="project-clear" type="button" aria-label="Limpiar búsqueda y filtros de proyectos"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Limpiar</button>
+            </div>
+            <div class="project-results">
+                <div><h2>Portafolio de proyectos</h2><span id="project-result-count" role="status">{{ proyectos|length }} proyectos</span></div>
+                <div class="project-view-switch" role="group" aria-label="Cambiar vista de proyectos">
+                    <button type="button" data-project-view="cards" aria-pressed="true"><i class="bi bi-grid-3x3-gap" aria-hidden="true"></i> Vista tarjetas</button>
+                    <button type="button" data-project-view="table" aria-pressed="false"><i class="bi bi-table" aria-hidden="true"></i> Vista tabla</button>
+                </div>
+            </div>
+            <div class="project-grid" id="project-grid">
+                {% for proyecto in proyectos %}
+                    {% include 'proyectos/tarjeta.html' with proyecto=proyecto %}
+                {% endfor %}
+            </div>
+            <div class="project-empty" id="project-no-results" hidden>
+                <i class="bi bi-search" aria-hidden="true"></i>
+                <strong>No hay proyectos que coincidan.</strong>
+                <span>Prueba otro nombre, ubicación o estado.</span>
+            </div>
+            <div class="project-table-view" id="project-table-view" hidden>
+                <div class="project-table-wrap" role="region" aria-label="Listado administrativo de proyectos" tabindex="0">
+                    <table class="project-table">
+                        <thead><tr><th scope="col">Proyecto</th><th scope="col">Estado</th><th scope="col">Ubicación</th><th scope="col">Fecha inicio</th><th scope="col">Fecha fin</th><th scope="col">Avance</th><th scope="col">Gastos</th><th scope="col">Acciones</th></tr></thead>
+                        <tbody>{% for proyecto in proyectos %}
+                            <tr data-project-row data-project-id="{{ proyecto.pk }}" data-project-state="{{ proyecto.estado }}" data-project-search="{{ proyecto.nombre }} {{ proyecto.ubicacion }} {{ proyecto.descripcion }}" data-project-name="{{ proyecto.nombre }}">
+                                <td><a class="project-table-name" href="{% url 'detalle_proyecto' proyecto.pk %}">{{ proyecto.nombre }}</a><small>Proyecto #{{ proyecto.pk }}</small></td>
+                                <td><span class="project-badge {{ proyecto.estado }}">{{ proyecto.get_estado_display }}</span></td>
+                                <td>{{ proyecto.ubicacion }}</td>
+                                <td class="project-date">{{ proyecto.fecha_inicio|date:'d/m/Y' }}</td>
+                                <td class="project-date">{{ proyecto.fecha_fin|date:'d/m/Y'|default:'Por definir' }}</td>
+                                <td data-project-table-progress>Sin actividades</td>
+                                <td><a class="project-table-link" href="{% url 'detalle_proyecto' proyecto.pk %}?pestana=gastos">Consultar gastos</a></td>
+                                <td><div class="project-table-actions">
+                                    <a href="{% url 'detalle_proyecto' proyecto.pk %}" aria-label="Ver detalle de {{ proyecto.nombre }}" title="Ver detalle"><i class="bi bi-eye" aria-hidden="true"></i></a>
+                                    <a data-modal-url href="{% url 'editar_proyecto' proyecto.pk %}" aria-label="Editar {{ proyecto.nombre }}" title="Editar"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                    <a href="{% url 'reportes:inicio' %}" aria-label="Abrir reportes para {{ proyecto.nombre }}" title="Reportes"><i class="bi bi-file-earmark-bar-graph" aria-hidden="true"></i></a>
+                                    <a href="{% url 'evidencias_proyecto' proyecto.pk %}" aria-label="Ver galería de {{ proyecto.nombre }}" title="Evidencias"><i class="bi bi-images" aria-hidden="true"></i></a>
+                                    <a href="{% url 'dashboard' %}?modulo=asistente&amp;consulta=evaluacion&amp;proyecto={{ proyecto.nombre|urlencode }}" aria-label="Analizar {{ proyecto.nombre }} con IA" title="Analizar con IA"><i class="bi bi-stars" aria-hidden="true"></i></a>
+                                    <a data-modal-url href="{% url 'eliminar_proyecto' proyecto.pk %}" aria-label="Eliminar {{ proyecto.nombre }}" title="Eliminar"><i class="bi bi-trash3" aria-hidden="true"></i></a>
+                                </div></td>
+                            </tr>
+                        {% endfor %}</tbody>
+                    </table>
+                </div>
+            </div>
+        {% else %}
+            <div class="project-empty">
+                <i class="bi bi-building-exclamation"></i>
+                <strong>No existen proyectos registrados.</strong>
+                <span>Comienza agregando la primera obra de la empresa.</span>
+            </div>
+        {% endif %}
+    </section>
+</main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/proyectos.js' %}"></script>
+{% endblock %}

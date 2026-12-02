@@ -1,0 +1,29 @@
+<div class="assistant-workspace">
+    {% include 'asistente_ia/chat.html' with assistant_full_page=True %}
+    <aside class="assistant-context" aria-labelledby="assistant-context-title">
+        <div class="assistant-context-intro">
+            <span class="assistant-context-icon" aria-hidden="true"><i class="bi bi-stars"></i></span>
+            <span class="assistant-context-eyebrow">INTELIGENCIA PARA TU OBRA</span>
+            <h2 id="assistant-context-title">La información que necesitas, en una conversación.</h2>
+            <p>Consulta los datos registrados en el sistema y mantén el contexto de tus proyectos.</p>
+        </div>
+        <div class="assistant-context-section">
+            <h3>Una conversación a tu ritmo</h3>
+            <ol class="assistant-tips">
+                <li><span>01</span><div><strong>Habla con naturalidad</strong><p>Una conversación cercana, con el mundo de la construcción siempre presente.</p></div></li>
+                <li><span>02</span><div><strong>Dale tu estilo</strong><p>Pide más detalle, una respuesta breve u otra idea. El asistente sigue el hilo de esta conversación.</p></div></li>
+                <li><span>03</span><div><strong>Retoma tu proyecto</strong><p>Seguimos con la obra que estabas consultando cuando lo necesites.</p></div></li>
+            </ol>
+        </div>
+        <div class="assistant-context-section">
+            <h3>Ir a los registros</h3>
+            <nav class="assistant-module-links" aria-label="Módulos relacionados con el asistente">
+                <a href="{% url 'lista_proyectos' %}"><i class="bi bi-buildings" aria-hidden="true"></i><span>Proyectos</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                <a href="{% url 'lista_materiales' %}"><i class="bi bi-box-seam" aria-hidden="true"></i><span>Materiales</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                <a href="{% url 'lista_gastos' %}"><i class="bi bi-wallet2" aria-hidden="true"></i><span>Gastos</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+                <a href="{% url 'lista_avances' %}"><i class="bi bi-bar-chart-line" aria-hidden="true"></i><span>Avance de obra</span><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>
+            </nav>
+        </div>
+        <p class="assistant-history-note"><i class="bi bi-chat-left-text" aria-hidden="true"></i>Tu conversación se conserva al navegar entre módulos en esta pestaña.</p>
+    </aside>
+</div>

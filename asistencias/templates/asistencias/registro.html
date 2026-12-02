@@ -1,0 +1,21 @@
+{% extends 'base_app.html' %}{% load static %}
+{% block title %}Registrar asistencia | IIC INGENIEROS{% endblock %}
+{% block page_title %}Registrar asistencia{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/gastos.css' %}"><style>[data-attendance-project][hidden]{display:none!important}</style>{% endblock %}
+{% block content %}
+<section class="form-card gastos-panel" data-modal-content data-modal-size="medium">
+  <header class="gastos-header"><h1>Registrar asistencia</h1></header>
+  <form method="post" class="expense-form" data-attendance-form data-worker-url="{% url 'buscar_trabajador_qr' %}">
+    {% csrf_token %}
+    {% if form.errors %}<div role="alert">Revisa los campos indicados. {{ form.non_field_errors }}</div>{% endif %}
+    <div class="form-grid">
+      <div class="form-field"><label for="{{ form.trabajador.id_for_label }}">Trabajador *</label>{{ form.trabajador }}{{ form.trabajador.errors }}</div>
+      <div class="form-field"><label for="{{ form.tipo.id_for_label }}">Registro *</label>{{ form.tipo }}{{ form.tipo.errors }}</div>
+      <div class="form-field" data-attendance-project><label for="{{ form.proyecto.id_for_label }}">Obra asignada</label>{{ form.proyecto }}{{ form.proyecto.errors }}</div>
+    </div>
+    <p data-attendance-status role="status" aria-live="polite">Selecciona al trabajador para identificar su lugar de asistencia.</p>
+    <noscript><p>El personal de oficina registra sin proyecto. Para personal de obra, selecciona al trabajador y pulsa Guardar para cargar sus obras asignadas.</p></noscript>
+    <div class="form-actions"><a href="{% url 'lista_asistencias' %}" class="secondary-button">Cancelar</a><button type="submit" class="primary-button">Guardar</button></div>
+  </form>
+</section>
+{% endblock %}

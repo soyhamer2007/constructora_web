@@ -1,0 +1,25 @@
+{% extends 'registration/auth_base.html' %}
+{% block title %}Verificar código{% endblock %}
+{% block content %}
+    <span class="auth-eyebrow">Verificación de cuenta</span>
+    <h1 id="auth-title">Verifica tu correo</h1>
+    <p class="subtitle">Ingresa el código de 6 dígitos que enviamos a:</p>
+    <p class="auth-email">{{ email_masked|default:'Tu correo' }}</p>
+    {% if error %}<div class="error-box" role="alert">{{ error }}</div>{% endif %}
+    <form method="POST">
+        {% csrf_token %}
+        <div class="field-group">
+            <label for="codigo">Código de verificación</label>
+            <div class="input-wrap">
+                <i class="bi bi-shield-lock input-icon" aria-hidden="true"></i>
+                <input id="codigo" type="text" name="codigo" placeholder="Ingresa los 6 dígitos" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" required>
+            </div>
+        </div>
+        <button type="submit" class="login-btn">Verificar código</button>
+    </form>
+    <form method="POST" action="{% url 'reenviar_codigo' %}">
+        {% csrf_token %}
+        <button type="submit" class="login-btn register-btn">Reenviar código</button>
+    </form>
+    <p class="signup-text"><a href="{% url 'login' %}">Volver al inicio de sesión</a></p>
+{% endblock %}

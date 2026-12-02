@@ -1,0 +1,24 @@
+/* Presentación del control de personal, dentro de la identidad IIC. */
+.operations-page .attendance-filters{display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(3,minmax(150px,1fr)) auto;align-items:end;gap:16px;padding:20px;margin:20px 0 24px;background:#f7f8f7;border:1px solid #dce3e1;border-radius:12px}
+.attendance-filters label{display:grid;gap:8px;min-width:0;font-size:12px;font-weight:700;color:#29434c}
+.operations-page .attendance-filters input,.operations-page .attendance-filters select{box-sizing:border-box;width:100%;height:42px;padding:0 12px;border:1px solid #d4deda;border-radius:8px;background:white;color:#29434c;font:13px Arial,sans-serif}
+.attendance-filters input:focus,.attendance-filters select:focus{outline:2px solid #b79a63;outline-offset:2px}
+.attendance-filter-actions{display:flex;align-items:center;gap:12px;min-height:42px}
+.attendance-filter-actions a{font-size:12px;font-weight:700;color:#52636b;text-decoration:none}
+.operations-page .operations-attendance-callout{background:#f0f4f3;border:1px solid #d6e2de;border-left:4px solid #b79a63;padding:20px 24px}
+.operations-page .operations-attendance-callout>.bi{background:#29434c;color:#e0c58e}
+.operations-page .module-kpis .ui-kpi{border-top:3px solid #c9b17e;background:linear-gradient(120deg,#fff,#f8faf9);box-shadow:none}
+.operations-page .operations-heading{margin-top:30px}
+.operations-page .operations-count{background:#eff3f2;border:0;color:#29434c;padding:8px 12px;font-weight:700}
+.operations-page .data-table thead th{background:#eef3f1;color:#425a60;padding-top:15px;padding-bottom:15px}
+.operations-page .data-table tbody td{padding-top:16px;padding-bottom:16px}
+.operations-page .empty-state{padding:44px 20px;border:1px dashed #cbd8d3;border-radius:12px;background:#fafbf9;color:#52676d}
+.operations-page .qr-header{border-bottom:1px solid #dce3e1;padding-bottom:22px;margin-bottom:26px}
+.operations-page #reader{border:1px solid #d4deda!important;background:#f7faf9;border-radius:12px;padding:12px}
+.operations-page .qr-status{border:1px solid #d8e3de;background:#eff5f2;color:#29434c;line-height:1.6}
+.operations-page .worker-result{border:1px solid #d6e2de;background:white;border-left:4px solid #b79a63}
+.operations-page #qr-project-field{padding:18px;border:1px solid #dce3e1;border-radius:12px;background:#f7faf9}
+.operations-page #proyecto{font:14px Arial,sans-serif;color:#29434c;border:1px solid #cddad4;background:white}
+.worker-fotocheck{white-space:nowrap;font-size:11px!important;gap:5px!important;padding:7px 9px!important;min-height:32px!important}
+@media(max-width:1100px){.operations-page .attendance-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.attendance-filter-actions{grid-column:1/-1}}
+@media(max-width:600px){.operations-page .attendance-filters{grid-template-columns:1fr;padding:16px}.operations-page .operations-attendance-callout{align-items:flex-start;flex-wrap:wrap;padding:18px}.operations-attendance-callout>div{flex:1;min-width:180px}.operations-page .operations-attendance-callout a{margin-left:0}.operations-page .operations-heading{align-items:flex-start}}

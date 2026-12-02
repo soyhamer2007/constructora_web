@@ -1,0 +1,6 @@
+{% if page_obj.has_other_pages %}
+<nav class="settings-pagination" aria-label="Paginación">
+    <span>{{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ page_obj.paginator.count }} registros</span>
+    <div>{% if page_obj.has_previous %}<a href="?{% if filtros_paginacion %}{{ filtros_paginacion }}&amp;{% endif %}page={{ page_obj.previous_page_number }}" aria-label="Página anterior"><i class="bi bi-chevron-left" aria-hidden="true"></i></a>{% endif %}<span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>{% if page_obj.has_next %}<a href="?{% if filtros_paginacion %}{{ filtros_paginacion }}&amp;{% endif %}page={{ page_obj.next_page_number }}" aria-label="Página siguiente"><i class="bi bi-chevron-right" aria-hidden="true"></i></a>{% endif %}</div>
+</nav>
+{% endif %}

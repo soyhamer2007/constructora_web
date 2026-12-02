@@ -1,0 +1,137 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Control de avance de obra | Constructora{% endblock %}
+{% block page_title %}Avance de obra{% endblock %}
+{% block body_class %}gastos-page operations-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+<link rel="stylesheet" href="{% static 'css/operaciones.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-graph-up-arrow"></i> Control de avance de obra</p>
+                    <h1>Avance de obra</h1>
+                    <p>Seguimiento del progreso de los proyectos de construcción.</p>
+                </div>
+                <div class="header-actions">
+                    <a data-modal-url class="expense-primary-button" href="{% url 'nueva_actividad' %}">
+                        <i class="bi bi-plus-lg"></i> Nueva actividad
+                    </a>
+                    <a data-modal-url class="expense-primary-button" href="{% url 'registrar_avance' %}">
+                        <i class="bi bi-bar-chart-line-fill"></i> Registrar avance
+                    </a>
+                </div>
+            </header>
+
+<form method="get" class="dash-filters"><div><label for="filtro-proyecto">Proyecto</label><select id="filtro-proyecto" name="proyecto"><option value="">Todos</option>{% for proyecto in proyectos %}<option value="{{ proyecto.pk }}"{% if proyecto_filtro == proyecto.pk|stringformat:"s" %} selected{% endif %}>{{ proyecto.nombre }}</option>{% endfor %}</select></div><div><label for="filtro-estado">Estado</label><select id="filtro-estado" name="estado"><option value="">Todos</option><option value="vencida"{% if estado_filtro == 'vencida' %} selected{% endif %}>Vencida por fecha</option>{% for valor, nombre in estados %}<option value="{{ valor }}"{% if estado_filtro == valor %} selected{% endif %}>{{ nombre }}</option>{% endfor %}</select></div><button type="submit" class="primary-button">Filtrar</button></form>
+<section class="ui-kpis module-kpis" aria-label="Resumen de ejecución de obra">
+<article class="ui-kpi"><span><i class="bi bi-graph-up-arrow" aria-hidden="true"></i> Avance promedio</span><strong>{{ resumen.promedio|floatformat:1|default:"Sin datos" }} %</strong><small>Promedio simple de las actividades</small></article>
+<article class="ui-kpi"><span><i class="bi bi-list-check" aria-hidden="true"></i> Actividades de obra</span><strong>{{ resumen.total }}</strong><small>Planificación y ejecución</small></article>
+<article class="ui-kpi"><span><i class="bi bi-clock-history" aria-hidden="true"></i> Actividades retrasadas</span><strong>{{ resumen.vencidas }}</strong><small>Fecha prevista vencida y sin completar</small></article>
+<article class="ui-kpi"><span><i class="bi bi-check2-circle" aria-hidden="true"></i> Actividades finalizadas</span><strong>{{ resumen.finalizadas }}</strong><small>Con estado registrado: finalizado</small></article>
+</section>
+            <nav class="operations-sections" aria-label="Secciones de avance de obra">
+                <a href="#activity-list"><i class="bi bi-list-task" aria-hidden="true"></i> Actividades</a>
+                {% if actividades %}<a href="#activity-timeline"><i class="bi bi-calendar3" aria-hidden="true"></i> Cronograma</a>{% endif %}
+                {% if historial %}<a href="#activity-history"><i class="bi bi-clock-history" aria-hidden="true"></i> Historial</a>{% endif %}
+            </nav>
+            <div class="operations-heading" id="activity-list"><div><h2>Actividades de obra</h2><p>Progreso registrado, responsables y fechas de ejecución.</p></div><span class="operations-count">{{ actividades|length }} actividades</span></div>
+            <div class="expense-table-wrap">
+                {% if actividades %}
+                    <table data-table-tools class="expense-table">
+                        <thead>
+                            <tr>
+                                <th>Proyecto</th>
+                                <th>Actividad</th>
+                                <th>Responsable</th>
+                                <th>Avance</th>
+                                <th>Estado</th>
+                                <th>Inicio</th>
+                                <th>Fin</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for actividad in actividades %}
+                                <tr data-activity-progress="{{ actividad.porcentaje_avance|unlocalize }}" data-activity-state="{{ actividad.estado }}">
+                                    <td><strong>{{ actividad.proyecto.nombre }}</strong></td>
+                                    <td>{{ actividad.nombre }}</td>
+                                    <td>{{ actividad.responsable|default:'Sin responsable' }}</td>
+                                    <td>
+                                        <div class="progress-compact">
+                                            <div class="progress-track">
+                                                <div class="progress-bar" role="progressbar" aria-label="Avance de {{ actividad.nombre }}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{ actividad.porcentaje_avance|unlocalize }}" style="width: {{ actividad.porcentaje_avance|unlocalize }}%;"></div>
+                                            </div>
+                                            <span>{{ actividad.porcentaje_avance|floatformat:0 }}%</span>
+                                        </div>
+                                    </td>
+                                    <td><span class="expense-badge {{ actividad.estado }}">{% if actividad.vencida %}Vencida{% else %}{{ actividad.get_estado_display }}{% endif %}</span></td>
+                                    <td>{{ actividad.fecha_inicio|date:'d/m/Y' }}</td>
+                                    <td>{{ actividad.fecha_fin_programada|date:'d/m/Y' }}</td>
+                                    <td>
+                                        <div class="expense-actions">
+                                            <a data-modal-url href="{% url 'editar_actividad' actividad.pk %}" title="Editar actividad" aria-label="Editar actividad {{ actividad.nombre }}"><i class="bi bi-pencil" aria-hidden="true"></i></a>
+                                            <a data-modal-url href="{% url 'registrar_avance' %}?actividad={{ actividad.pk }}" title="Registrar avance"><i class="bi bi-bar-chart-line-fill"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="expense-empty">
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <strong>No existen actividades de obra registradas.</strong>
+                        <span>Comienza creando la primera actividad.</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if actividades %}
+                <section class="operations-timeline" id="activity-timeline" aria-labelledby="activity-timeline-title" hidden>
+                    <div class="operations-heading"><div><h2 id="activity-timeline-title">Cronograma de actividades</h2><p>Fechas programadas y avance registrado en cada actividad.</p></div><span class="operations-count">Planificación de obra</span></div>
+                    <div class="operations-timeline-scale"><span id="plan-first-date"></span><span id="plan-last-date"></span></div>
+                    {% for actividad in actividades %}
+                        <div class="operations-plan" data-plan-start="{{ actividad.fecha_inicio|date:'Y-m-d' }}" data-plan-end="{{ actividad.fecha_fin_programada|date:'Y-m-d' }}" data-plan-progress="{{ actividad.porcentaje_avance|unlocalize }}" data-plan-state="{{ actividad.estado }}">
+                            <div><strong>{{ actividad.nombre }}</strong><small>{{ actividad.proyecto.nombre }} · {{ actividad.porcentaje_avance|floatformat:0 }}% · {{ actividad.get_estado_display }}</small></div>
+                            <div><div class="operations-plan-track" aria-hidden="true"><div class="operations-plan-bar"><span class="operations-plan-progress"></span></div></div><p class="operations-plan-dates">{{ actividad.fecha_inicio|date:'d/m/Y' }} — {{ actividad.fecha_fin_programada|date:'d/m/Y' }}</p></div>
+                        </div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+            {% if historial %}
+                <div class="operations-heading" id="activity-history"><div><h2>Historial de avances</h2><p>Últimas diez actualizaciones de ejecución.</p></div></div>
+                <div class="expense-table-wrap">
+                    <table data-table-tools class="expense-table">
+                        <thead>
+                            <tr>
+                                <th>Actividad</th>
+                                <th>Fecha</th>
+                                <th>Anterior</th>
+                                <th>Nuevo</th>
+                                <th>Comentario</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for registro in historial %}
+                                <tr>
+                                    <td><strong>{{ registro.actividad.nombre }}</strong></td>
+                                    <td>{{ registro.fecha|date:'d/m/Y' }}</td>
+                                    <td>{{ registro.porcentaje_anterior|floatformat:0 }}%</td>
+                                    <td>{{ registro.porcentaje_nuevo|floatformat:0 }}%</td>
+                                    <td>{{ registro.comentario|default:'-' }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/operaciones.js' %}"></script>
+{% endblock %}

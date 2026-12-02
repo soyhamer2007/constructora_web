@@ -1,0 +1,43 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}{{ categoria.titulo }} | Configuración{% endblock %}
+{% block page_title %}Configuración{% endblock %}
+{% block body_class %}configuracion-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/configuracion.css' %}">{% endblock %}
+{% block module_header %}{% endblock %}
+{% block content %}
+<div class="settings-container settings-container--form" {% if not catalogo %}data-modal-content data-modal-size="medium"{% endif %}>
+    <a class="settings-back" href="{% url 'configuracion:inicio' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i>Centro de configuración</a>
+    <header class="settings-heading">
+        <span class="settings-heading-icon"><i class="bi bi-{{ categoria.icono|default:'sliders' }}" aria-hidden="true"></i></span>
+        <div><span class="settings-eyebrow">{% if categoria.personal %}TU CUENTA{% else %}ADMINISTRACIÓN DE EMPRESA{% endif %}</span><h1>{{ categoria.titulo }}</h1><p>{{ categoria.descripcion }}</p></div>
+    </header>
+    {% include 'configuracion/_mensajes.html' %}
+    <form class="settings-form" method="post" enctype="multipart/form-data" data-settings-form>
+        {% csrf_token %}
+        {% if form.errors or catalogo.errors or catalogo.non_form_errors %}<div class="settings-message settings-message--error" role="alert" tabindex="-1" data-error-summary><i class="bi bi-exclamation-circle" aria-hidden="true"></i><span>Revisa los campos señalados para guardar tus cambios.</span></div>{% endif %}
+        <section class="settings-panel" aria-labelledby="settings-form-title">
+            <div class="settings-panel-heading"><div><h2 id="settings-form-title">{{ categoria.titulo }}</h2><p>{% if categoria.personal %}Ajusta tu espacio de trabajo a tu forma de trabajar.{% else %}Define los valores que utilizará tu empresa.{% endif %}</p></div><span class="settings-panel-note">* Campos obligatorios</span></div>
+            {% if form.non_field_errors %}<div class="settings-form-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+            {% if form.instance.logo %}<div class="settings-logo-preview"><img src="{{ form.instance.logo.url }}" alt="Logo actual de la empresa"><span><strong>Logo actual</strong><small>Selecciona una imagen nueva si deseas reemplazarlo.</small></span></div>{% endif %}
+            <div class="settings-fields">{% for field in form %}{% include 'configuracion/_campo.html' with field=field %}{% endfor %}</div>
+            {% if categoria.personal %}<p class="settings-preview-note" data-theme-preview-note hidden><i class="bi bi-palette" aria-hidden="true"></i>Estás viendo una vista previa. Guarda los cambios para conservar el tema.</p>{% endif %}
+        </section>
+        {% if catalogo %}
+        <section class="settings-panel" aria-labelledby="settings-catalog-title" data-catalog data-prefix="{{ catalogo.prefix }}">
+            <div class="settings-panel-heading"><div><h2 id="settings-catalog-title">{% if categoria.clave == 'proyectos' %}Estados de proyecto{% elif categoria.clave == 'evidencias' %}Categorías de evidencia{% else %}Categorías de gasto{% endif %}</h2><p>Administra las opciones disponibles. Desactiva las que ya no utilices para conservar los registros anteriores.</p></div></div>
+            {{ catalogo.management_form }}
+            {% if catalogo.non_form_errors %}<div class="settings-form-errors" role="alert">{{ catalogo.non_form_errors }}</div>{% endif %}
+            <div class="settings-catalog" data-catalog-list>{% for fila in catalogo %}{% include 'configuracion/_catalogo_fila.html' with fila=fila numero=forloop.counter %}{% endfor %}</div>
+            <template data-catalog-template>{% include 'configuracion/_catalogo_fila.html' with fila=catalogo.empty_form %}</template>
+            <button class="settings-button settings-button--secondary" type="button" data-catalog-add hidden><i class="bi bi-plus-lg" aria-hidden="true"></i>Añadir opción</button>
+            <span class="settings-sr-only" role="status" data-catalog-status></span>
+        </section>
+        {% endif %}
+        <div class="settings-savebar">
+            <span><i class="bi bi-check2-circle" aria-hidden="true"></i>Los cambios se aplican al guardar.</span>
+            <div><a class="settings-button settings-button--secondary" href="{% url 'configuracion:inicio' %}">Cancelar</a><button class="settings-button settings-button--primary" type="submit"><i class="bi bi-check-lg" aria-hidden="true"></i>Guardar cambios</button></div>
+        </div>
+    </form>
+</div>
+{% endblock %}

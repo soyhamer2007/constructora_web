@@ -1,0 +1,8 @@
+<footer class="app-footer site-footer">
+    <div class="site-footer-brand"><strong>IIC. INGENIEROS</strong><span>Sistema Inteligente de Gestión de Proyectos de Construcción</span></div>
+    <nav class="site-footer-links" aria-label="Información legal">
+        <a href="{% url 'politica_privacidad' %}"{% if request.resolver_match.url_name == 'politica_privacidad' %} aria-current="page"{% endif %}>Política de Privacidad</a>
+        <span aria-hidden="true">·</span>
+        <a href="{% url 'terminos_condiciones' %}"{% if request.resolver_match.url_name == 'terminos_condiciones' %} aria-current="page"{% endif %}>Términos y Condiciones</a>
+    </nav>
+</footer>

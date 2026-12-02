@@ -1,0 +1,40 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}Notificaciones | IIC INGENIEROS{% endblock %}
+{% block page_title %}Notificaciones{% endblock %}
+{% block body_class %}configuracion-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/configuracion.css' %}">{% endblock %}
+{% block module_header %}{% endblock %}
+{% block content %}
+<div class="settings-container settings-container--form">
+    <a class="settings-back" href="{% url 'configuracion:inicio' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i>Centro de configuración</a>
+    <header class="settings-heading"><span class="settings-heading-icon"><i class="bi bi-bell" aria-hidden="true"></i></span><div><span class="settings-eyebrow">SEGUIMIENTO DE LA OPERACIÓN</span><h1>Centro de notificaciones</h1><p>Las novedades de tus obras y los avisos que requieren tu atención.</p></div></header>
+    {% include 'configuracion/_mensajes.html' %}
+    <form method="get" class="settings-panel">
+        <label for="notificacion-estado">Estado</label>
+        <select id="notificacion-estado" name="estado">
+            <option value="">Todas</option>
+            <option value="pendientes"{% if estado == 'pendientes' %} selected{% endif %}>Pendientes de lectura</option>
+            <option value="leidas"{% if estado == 'leidas' %} selected{% endif %}>Leídas</option>
+        </select>
+        <label for="notificacion-tipo">Categoría</label>
+        <select id="notificacion-tipo" name="tipo">
+            <option value="">Todas las categorías</option>
+            {% for clave, etiqueta in tipos %}<option value="{{ clave }}"{% if tipo == clave %} selected{% endif %}>{{ etiqueta }}</option>{% endfor %}
+        </select>
+        <button class="settings-button" type="submit">Filtrar</button>
+    </form>
+    <section class="settings-panel settings-panel--flush" aria-label="Notificaciones recibidas">
+        {% for notificacion in page_obj %}
+        <article class="settings-notification{% if not notificacion.leida %} settings-notification--unread{% endif %}">
+            <span class="settings-notification-icon"><i class="bi bi-{% if notificacion.leida %}check2-circle{% else %}bell{% endif %}" aria-hidden="true"></i></span>
+            <div class="settings-notification-copy"><div class="settings-notification-heading"><h2>{{ notificacion.titulo }}</h2>{% if not notificacion.leida %}<span class="settings-unread-label">Sin leer</span>{% endif %}</div><p>{{ notificacion.mensaje|linebreaksbr }}</p><p>Prioridad: {{ notificacion.get_prioridad_display }}</p><time datetime="{{ notificacion.creado_en|date:'c' }}">{{ notificacion.creado_en|date:'d/m/Y H:i' }}</time>{% if notificacion.enlace %}<p><a href="{{ notificacion.enlace }}">Consultar registro</a></p>{% endif %}</div>
+            {% if not notificacion.leida %}<form method="post" action="{% url 'configuracion:marcar_leida' notificacion.pk %}">{% csrf_token %}<button class="settings-button settings-button--quiet" type="submit" aria-label="Marcar como leída: {{ notificacion.titulo }}"><i class="bi bi-check2" aria-hidden="true"></i>Marcar como leída</button></form>{% endif %}
+        </article>
+        {% empty %}
+        <div class="settings-empty"><span><i class="bi bi-bell" aria-hidden="true"></i></span><h2>Aún no hay notificaciones</h2><p>Los avisos de tu operación aparecerán aquí cuando se registren.</p><a class="settings-button settings-button--secondary" href="{% url 'configuracion:inicio' %}">Volver a configuración</a></div>
+        {% endfor %}
+    </section>
+    {% include 'configuracion/_paginacion.html' %}
+</div>
+{% endblock %}

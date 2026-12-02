@@ -1,0 +1,18 @@
+{% extends 'base_app.html' %}{% load static %}
+{% block title %}Credencial de {{ trabajador }} | IIC INGENIEROS{% endblock %}
+{% block page_title %}Credencial del trabajador{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/credencial.css' %}?v=1">{% endblock %}
+{% block content %}
+<section class="credential-panel">
+  <header><div><span class="credential-eyebrow">IDENTIFICACIÓN DEL PERSONAL</span><h1>Su identidad, siempre a mano.</h1><p>Consulta el QR y descarga la credencial para imprimir.</p></div><a href="{% url 'lista_trabajadores' %}" class="secondary-button">Volver a trabajadores</a></header>
+  <div class="credential-layout">
+    <article class="credential-card" aria-label="Vista de la credencial">
+      <div class="credential-brand"><strong>IIC INGENIEROS</strong><span>E.I.R.L. · CREDENCIAL DE PERSONAL</span></div>
+      <div class="credential-identity"><span class="credential-monogram" aria-hidden="true">{{ trabajador.nombres|first }}{{ trabajador.apellidos|first }}</span><h2>{{ trabajador }}</h2><p>{{ trabajador.cargo }}</p><strong>DNI {{ trabajador.dni }}</strong><span class="credential-area">{% if trabajador.tipo_trabajador == 'obra' %}PERSONAL DE OBRA{% else %}OFICINA ADMINISTRATIVA{% endif %}</span></div>
+      <img class="credential-qr" src="{% url 'generar_qr_trabajador' trabajador.pk %}" alt="Código QR de {{ trabajador }}" width="180" height="180">
+      <footer>ID {{ trabajador.pk }} <span>·</span> {{ trabajador.get_estado_display }}</footer>
+    </article>
+    <div class="credential-download"><span class="credential-eyebrow">FOTOCHECK CORPORATIVO</span><h2>Listo para llevar contigo</h2><p>El PDF incluye nombre, cargo, DNI, tipo de personal y el QR de asistencia. Se imprime en una hoja A4 con la credencial a tamaño real.</p><dl><div><dt>Formato</dt><dd>54 × 86 mm · Vertical</dd></div><div><dt>Impresión</dt><dd>Escala 100 % / tamaño real</dd></div></dl><a href="{% url 'descargar_fotocheck' trabajador.pk %}" class="primary-button"><i class="bi bi-download" aria-hidden="true"></i> Descargar fotocheck PDF</a><p class="credential-note">Presenta el código al registrar tu entrada o salida. El sistema comprueba el estado actual del trabajador.</p></div>
+  </div>
+</section>
+{% endblock %}

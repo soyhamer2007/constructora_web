@@ -1,0 +1,25 @@
+{% extends 'base_app.html' %}{% load static %}
+{% block title %}Revisar solicitud | IIC INGENIEROS{% endblock %}
+{% block page_title %}Revisión de acceso{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/solicitudes.css' %}?v=20261116-1">{% endblock %}
+{% block content %}
+<section class="access-panel">
+<a href="{% url 'solicitudes_acceso' %}">Volver a solicitudes</a>
+<header><span class="access-eyebrow">SOLICITUD #{{ solicitud.pk }}</span><h1>{{ solicitud.nombre_completo }}</h1><p>{{ solicitud.usuario.email }}</p></header>
+{% include 'configuracion/_mensajes.html' %}
+<dl class="access-facts"><div><dt>Estado</dt><dd><span class="access-status access-status--{{ solicitud.estado }}">{{ solicitud.get_estado_display }}</span></dd></div><div><dt>Correo verificado</dt><dd>{{ solicitud.correo_verificado|yesno:'Sí,No' }}</dd></div><div><dt>Fecha de solicitud</dt><dd>{{ solicitud.fecha_solicitud|date:'d/m/Y H:i' }}</dd></div><div><dt>Rol asignado</dt><dd>{{ solicitud.get_rol_asignado_display|default:'Sin asignar' }}</dd></div></dl>
+{% if pendiente %}
+<div class="access-decisions">
+<form method="post" action="{% url 'decidir_solicitud' solicitud.pk %}" class="access-decision">{% csrf_token %}<input type="hidden" name="decision" value="aprobar"><h2>Aprobar acceso</h2><p>Selecciona el rol que corresponde a sus responsabilidades.</p>{{ aprobar.non_field_errors }}<label for="{{ aprobar.rol.id_for_label }}">{{ aprobar.rol.label }}</label>{{ aprobar.rol }}{{ aprobar.rol.errors }}{% if solicitud.correo_verificado and solicitud.estado == 'pendiente_aprobacion' %}<button type="submit" class="primary-button">Aprobar solicitud</button>{% else %}<p class="access-notice">La aprobación estará disponible cuando se verifique el correo.</p><button type="submit" disabled>Aprobar solicitud</button>{% endif %}</form>
+<form method="post" action="{% url 'decidir_solicitud' solicitud.pk %}" class="access-decision">{% csrf_token %}<input type="hidden" name="decision" value="rechazar"><h2>Rechazar solicitud</h2><p>Registra el motivo para conservar la decisión en el historial.</p>{{ rechazar.non_field_errors }}<label for="{{ rechazar.motivo.id_for_label }}">{{ rechazar.motivo.label }}</label>{{ rechazar.motivo }}{{ rechazar.motivo.errors }}<button type="submit" class="secondary-button">Rechazar solicitud</button></form>
+</div>
+{% else %}
+{{ aprobar.non_field_errors }}{{ rechazar.non_field_errors }}
+<section class="access-decision"><h2>Revisión finalizada</h2><p>Revisado por: {% if solicitud.revisado_por %}{{ solicitud.revisado_por.get_full_name|default:solicitud.revisado_por.username }}{% else %}Registro anterior a la trazabilidad{% endif %}</p><p>Fecha: {{ solicitud.fecha_revision|date:'d/m/Y H:i'|default:'No registrada' }}</p>{% if solicitud.motivo_rechazo %}<h3>Motivo del rechazo</h3><p class="access-reason">{{ solicitud.motivo_rechazo }}</p>{% endif %}</section>
+{% endif %}
+{% if solicitud.estado == 'acceso_retirado' %}
+<section class="access-decision access-offboarding"><h2>Acceso retirado</h2><p>Esta persona ya no puede ingresar al sistema. Su historial de trabajo y la aprobación original se conservan.</p><p>Retirado por: {% if solicitud.acceso_retirado_por %}{{ solicitud.acceso_retirado_por.get_full_name|default:solicitud.acceso_retirado_por.username }}{% else %}Administrador no disponible{% endif %}</p><p>Fecha: {{ solicitud.fecha_retiro_acceso|date:'d/m/Y H:i' }}</p><h3>Motivo</h3><p class="access-reason">{{ solicitud.motivo_retiro_acceso }}</p></section>
+{% endif %}
+{% if accion_cuenta %}<div class="access-account-footer"><a class="access-account-action" href="{% url 'gestionar_cuenta' solicitud.pk accion_cuenta %}">{% if accion_cuenta == 'eliminar' %}Eliminar cuenta rechazada{% else %}Retirar acceso al sistema{% endif %}</a></div>{% endif %}
+</section>
+{% endblock %}

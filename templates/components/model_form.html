@@ -1,0 +1,15 @@
+{% extends "base_app.html" %}
+{% load static %}
+{% block title %}{{ titulo }} | IIC INGENIEROS{% endblock %}
+{% block page_title %}{{ titulo }}{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/gastos.css' %}">{% endblock %}
+{% block content %}
+<section class="form-card gastos-panel" data-modal-content data-modal-size="medium">
+    <header class="gastos-header"><h1>{{ titulo }}</h1></header>
+    <form method="post" class="expense-form">{% csrf_token %}
+        {% if form.errors %}<div role="alert">Revisa los campos indicados. {{ form.non_field_errors }}</div>{% endif %}
+        <div class="form-grid">{% for field in form %}<div class="form-field"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{{ field.errors }}{% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}</div>{% endfor %}</div>
+        <div class="form-actions"><a class="secondary-button" href="{% url volver %}">Cancelar</a><button class="primary-button" type="submit">Guardar</button></div>
+    </form>
+</section>
+{% endblock %}

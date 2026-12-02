@@ -1,0 +1,72 @@
+{% load reportes_tags %}
+<div class="dashboard-view dashboard-executive">
+  <header class="dash-heading">
+    <div class="dash-heading-copy">
+      <span class="dash-eyebrow"><span class="dash-status-dot"></span> TU ESPACIO DE TRABAJO</span>
+      <h1>Una visión clara.<br><span>Mejores decisiones.</span></h1>
+      <p>Todo lo que necesitas para seguir el avance de tus proyectos, en un solo lugar.</p>
+      <div class="dash-heading-meta"><span><i class="bi bi-calendar3" aria-hidden="true"></i> {% now "d F Y" %}</span><span><i class="bi bi-buildings" aria-hidden="true"></i> {{ proyecto_seleccionado.nombre|default:"Todos los proyectos" }}</span></div>
+    </div>
+  </header>
+
+  {% if filtro_valido %}
+  <nav class="dash-section-nav" aria-label="Secciones del dashboard">
+    <a href="#panorama" class="is-active"><i class="bi bi-grid-1x2" aria-hidden="true"></i> Panorama</a>
+    {% if permisos_dashboard.finanzas %}<a href="#finanzas"><i class="bi bi-graph-up" aria-hidden="true"></i> Finanzas</a>{% endif %}
+    {% if permisos_dashboard.avance or permisos_dashboard.inventario or permisos_dashboard.incidencias %}<a href="#operacion"><i class="bi bi-gear" aria-hidden="true"></i> Operación</a>{% endif %}
+    {% if permisos_dashboard.asistencias %}<a href="#equipo"><i class="bi bi-people" aria-hidden="true"></i> Equipo</a>{% endif %}
+    <span class="dash-nav-note"><i class="bi bi-database-check" aria-hidden="true"></i> Datos registrados</span>
+  </nav>
+  <noscript><p class="dash-empty">Activa JavaScript para visualizar los gráficos. Los indicadores y enlaces siguen disponibles.</p></noscript>
+
+  <section class="dash-kpis" aria-label="Indicadores principales">
+    <article class="dash-kpi"><div class="dash-kpi-top">Proyectos registrados<i class="bi bi-buildings dash-icon-blue" aria-hidden="true"></i></div><strong class="dash-kpi-value">{{ total_proyectos }}</strong><p><b>{{ proyectos_activos }} en ejecución</b><span>{{ proyectos_finalizados }} finalizados · {{ proyectos_planificacion }} en planificación</span></p></article>
+    {% if permisos_dashboard.finanzas %}<article class="dash-kpi"><div class="dash-kpi-top">Gastos del periodo<i class="bi bi-wallet2 dash-icon-teal" aria-hidden="true"></i></div>{% if monto_total_gastos is not None %}<strong class="dash-kpi-value dash-kpi-money"><small>S/</small> <span>{{ monto_total_gastos|floatformat:"2g" }}</span></strong>{% else %}<strong class="dash-no-data">Sin información registrada</strong>{% endif %}<p><b>{{ total_gastos }} registros</b><span>Excluye gastos anulados</span></p></article>{% endif %}
+    {% if permisos_dashboard.avance %}<article class="dash-kpi"><div class="dash-kpi-top">Obras con vencimientos<i class="bi bi-clock-history dash-icon-amber" aria-hidden="true"></i></div><strong class="dash-kpi-value">{{ proyectos_vencidos }}</strong><p><b>{{ obras_retrasadas }} actividades fuera de plazo</b><span>Sin completar y no suspendidas</span></p></article>{% endif %}
+    {% if permisos_dashboard.inventario %}<article class="dash-kpi"><div class="dash-kpi-top">Materiales bajo mínimo<i class="bi bi-box-seam dash-icon-violet" aria-hidden="true"></i></div><strong class="dash-kpi-value">{{ materiales_stock_bajo }}</strong><p><b>{{ materiales_sin_stock }} sin existencias</b><span>{{ materiales_en_minimo }} en el mínimo · almacén global</span></p></article>{% endif %}
+    {% if permisos_dashboard.incidencias %}<article class="dash-kpi"><div class="dash-kpi-top">Incidencias pendientes<i class="bi bi-exclamation-triangle dash-icon-rose" aria-hidden="true"></i></div><strong class="dash-kpi-value">{{ incidencias_pendientes }}</strong><p><b>Abiertas o en atención</b><span>Seguimiento de los proyectos seleccionados</span></p></article>{% elif permisos_dashboard.trabajadores %}<article class="dash-kpi"><div class="dash-kpi-top">Trabajadores registrados<i class="bi bi-people dash-icon-violet" aria-hidden="true"></i></div><strong class="dash-kpi-value">{{ total_trabajadores }}</strong><p><b>{{ trabajadores_activos }} activos</b><span>Registro de toda la empresa</span></p></article>{% endif %}
+  </section>
+
+  <section id="panorama" class="dash-section" aria-labelledby="panorama-title">
+    <div class="dash-section-heading"><div><span class="dash-section-kicker">PORTAFOLIO</span><h2 id="panorama-title">Panorama de proyectos</h2></div><a class="dash-text-link" href="{% url 'lista_proyectos' %}">Explorar proyectos <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div>
+    <div class="dash-grid dash-grid-overview">
+      {% if permisos_dashboard.avance %}<article class="dash-panel dash-panel-wide"><div class="dash-panel-heading"><div><h3>Avance por proyecto</h3><p>Media de actividades · hasta 12 proyectos</p></div><span class="dash-unit">%</span></div>{% include 'dashboard/chart.html' with chart_id='advance-project-chart' chart_label='Porcentaje de avance medio de actividades por proyecto' %}<div class="dash-panel-foot"><span><i class="bi bi-info-circle" aria-hidden="true"></i> Cada actividad tiene el mismo peso; no es avance físico ponderado.</span><a class="dash-text-link" href="{% url 'lista_avances' %}">Ver cronograma</a></div></article>{% endif %}
+      <article class="dash-panel"><div class="dash-panel-heading"><div><h3>Estado de los proyectos</h3><p>Distribución del portafolio seleccionado</p></div><span class="dash-unit">{{ total_proyectos }} obras</span></div>{% include 'dashboard/chart.html' with chart_id='projects-chart' chart_label='Cantidad de proyectos por estado' %}<div class="dash-panel-foot"><span>Planificación, ejecución, finalizados y cancelados.</span></div></article>
+    </div>
+  </section>
+
+  {% if permisos_dashboard.finanzas %}
+  <section id="finanzas" class="dash-section" aria-labelledby="finanzas-title">
+    <div class="dash-section-heading"><div><span class="dash-section-kicker">RECURSOS ECONÓMICOS</span><h2 id="finanzas-title">Visibilidad financiera</h2></div><span class="dash-section-meta">{% if periodo_desde %}Desde {{ periodo_desde|date:"d/m/Y" }} · {% endif %}Corte: {{ fecha_corte|date:"d/m/Y" }}</span></div>
+    <div class="dash-grid dash-grid-overview">
+      <article class="dash-panel dash-panel-wide"><div class="dash-panel-heading"><div><h3>Evolución mensual de gastos</h3><p>Gastos registrados en el periodo seleccionado</p></div><span class="dash-unit">PEN</span></div>{% include 'dashboard/chart.html' with chart_id='expense-chart' chart_label='Evolución de gastos mensuales en soles' %}<div class="dash-panel-foot"><span>Hasta 120 meses. Los intervalos sin registros quedan vacíos.</span></div></article>
+      <article class="dash-panel"><div class="dash-panel-heading"><div><h3>Destino de los gastos</h3><p>Distribución por categoría</p></div><span class="dash-unit">PEN</span></div>{% include 'dashboard/chart.html' with chart_id='expense-category-chart' chart_label='Gastos en soles agrupados por categoría' %}<div class="dash-panel-foot"><span>Importes registrados, excluyendo anulados.</span></div></article>
+    </div>
+    <article class="dash-panel dash-budget-panel"><div class="dash-panel-heading"><div><h3>Presupuesto frente a gasto</h3><p>Presupuesto vigente y gasto acumulado al corte · hasta 12 proyectos</p></div><span class="dash-unit">PEN</span></div>{% include 'dashboard/chart.html' with chart_id='budget-chart' chart_label='Comparación del presupuesto vigente y gasto acumulado por proyecto' %}<div class="dash-panel-foot"><span>Solo obras con presupuesto registrado. La fecha inicial del periodo no recorta el gasto acumulado.</span>{% if proyectos_sin_presupuesto %}<span class="dash-note-warning">{{ proyectos_sin_presupuesto }} proyecto{{ proyectos_sin_presupuesto|pluralize:"s" }} sin presupuesto</span>{% endif %}</div></article>
+  </section>
+  {% endif %}
+
+  {% if permisos_dashboard.avance or permisos_dashboard.inventario or permisos_dashboard.incidencias %}
+  <section id="operacion" class="dash-section" aria-labelledby="operacion-title">
+    <div class="dash-section-heading"><div><span class="dash-section-kicker">SEGUIMIENTO DIARIO</span><h2 id="operacion-title">Pulso de la operación</h2></div><span class="dash-section-meta">Situación actual · {% now "d/m/Y" %}</span></div>
+    <div class="dash-grid dash-grid-operational">
+      {% if permisos_dashboard.avance %}<article class="dash-panel"><div class="dash-panel-heading"><div><h3>Situación de actividades</h3><p>{{ actividades_completadas }} completadas de {{ total_actividades }}</p></div></div>{% include 'dashboard/chart.html' with chart_id='advance-states-chart' chart_label='Cantidad de actividades pendientes, en ejecución, completadas, vencidas y suspendidas' compact=True %}</article>{% endif %}
+      {% if permisos_dashboard.inventario %}<article class="dash-panel"><div class="dash-panel-heading"><div><h3>Salud del inventario</h3><p>{{ total_materiales }} materiales activos · almacén global</p></div></div>{% include 'dashboard/chart.html' with chart_id='inventory-chart' chart_label='Cantidad de materiales sin stock, bajo mínimo, en el mínimo y suficientes' compact=True %}</article>{% endif %}
+      {% if permisos_dashboard.incidencias %}<article class="dash-panel"><div class="dash-panel-heading"><div><h3>Prioridad de incidencias</h3><p>{{ incidencias_pendientes }} pendientes de resolver</p></div></div>{% include 'dashboard/chart.html' with chart_id='incident-priority-chart' chart_label='Incidencias pendientes por prioridad baja, media, alta y crítica' compact=True %}</article>{% endif %}
+    </div>
+    <div class="dash-grid dash-grid-equal">
+      {% if permisos_dashboard.inventario %}<article class="dash-panel"><div class="dash-panel-heading"><div><h3>Cobertura del stock mínimo</h3><p>Materiales que requieren reposición · hasta 12</p></div><a class="dash-text-link" href="{% url 'lista_materiales' %}">Almacén <i class="bi bi-arrow-up-right" aria-hidden="true"></i></a></div>{% include 'dashboard/chart.html' with chart_id='stock-coverage-chart' chart_label='Stock disponible como porcentaje del mínimo requerido por material' %}<div class="dash-panel-foot"><span>100 % = mínimo requerido. Consulta cantidades y unidades al señalar cada barra.</span></div><details class="dash-data-details"><summary>Consultar cantidades <i class="bi bi-chevron-down" aria-hidden="true"></i></summary><div class="dash-table-wrap"><table class="dash-table"><caption class="dash-sr-only">Materiales por debajo del stock mínimo</caption><thead><tr><th scope="col">Material</th><th scope="col">Disponible</th><th scope="col">Mínimo</th></tr></thead><tbody>{% for material in materiales_criticos %}<tr><td>{{ material.nombre }}<small>{{ material.unidad_medida }}</small></td><td>{{ material.stock_actual }}</td><td>{{ material.stock_minimo }}</td></tr>{% empty %}<tr><td colspan="3">No hay materiales registrados por debajo del mínimo.</td></tr>{% endfor %}</tbody></table></div></details></article>{% endif %}
+      {% if permisos_dashboard.avance %}<article class="dash-panel"><div class="dash-panel-heading"><div><h3>Actividades que requieren atención</h3><p>Hasta 8 vencimientos, del más antiguo al más reciente</p></div><span class="dash-attention-count">{{ obras_retrasadas }}</span></div><div class="dash-alert-list">{% for actividad in actividades_vencidas %}<a class="dash-alert" href="{% url 'detalle_proyecto' actividad.proyecto_id %}?pestana=avance#cronograma"><span class="dash-alert-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span><div><strong>{{ actividad.nombre }}</strong><p>{{ actividad.proyecto.nombre }}</p><small>Venció {{ actividad.fecha_fin_programada|date:"d M Y" }}</small></div><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>{% empty %}<div class="dash-list-empty"><i class="bi bi-calendar2-check" aria-hidden="true"></i><strong>Sin actividades vencidas</strong><p>Los plazos registrados no muestran tareas pendientes fuera de fecha.</p></div>{% endfor %}</div></article>{% endif %}
+    </div>
+    {% if permisos_dashboard.incidencias %}<article class="dash-panel" id="incidencias"><div class="dash-panel-heading"><div><h3>Incidencias por atender</h3><p>Hasta 8 registros ordenados por fecha límite</p></div><span class="dash-unit">{{ incidencias_pendientes }} pendientes</span></div><div class="dash-incident-list">{% for incidencia in incidencias_urgentes %}<a data-modal-url href="{% url 'detalle_incidencia' incidencia.pk %}" class="dash-incident"><span class="dash-priority dash-priority-{{ incidencia.prioridad }}">{{ incidencia.get_prioridad_display }}</span><div><strong>{{ incidencia.titulo }}</strong><p>{{ incidencia.proyecto.nombre }} · {{ incidencia.get_estado_display }}</p></div><i class="bi bi-arrow-up-right" aria-hidden="true"></i></a>{% empty %}<div class="dash-list-empty"><i class="bi bi-check2-circle" aria-hidden="true"></i><strong>Sin incidencias pendientes</strong><p>No hay incidencias abiertas o en atención en los proyectos seleccionados.</p></div>{% endfor %}</div></article>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if permisos_dashboard.asistencias %}
+  <section id="equipo" class="dash-section" aria-labelledby="equipo-title"><div class="dash-section-heading"><div><span class="dash-section-kicker">PERSONAL</span><h2 id="equipo-title">Actividad del equipo</h2></div><a class="dash-text-link" href="{% url 'lista_asistencias' %}">Ver asistencias <i class="bi bi-arrow-right" aria-hidden="true"></i></a></div><article class="dash-panel"><div class="dash-panel-heading"><div><h3>Registros de asistencia</h3><p>{{ total_asistencias }} entradas y salidas en el periodo · hasta 120 meses</p></div>{% if permisos_dashboard.trabajadores %}<span class="dash-unit">{{ trabajadores_activos }} trabajadores activos</span>{% endif %}</div>{% include 'dashboard/chart.html' with chart_id='attendance-chart' chart_label='Cantidad mensual de registros de entrada y salida del personal' %}<div class="dash-panel-foot"><span>Cada entrada y salida cuenta como un registro. No representa personas únicas ni horas trabajadas.</span></div></article></section>
+  {% endif %}
+  <footer class="dash-footer"><span><i class="bi bi-shield-check" aria-hidden="true"></i> IIC INGENIEROS · Información según los permisos de tu cuenta</span></footer>
+  {% else %}
+  <section class="dash-panel"><h2>No se pudo mostrar esta selección</h2>{{ filtro_dashboard.errors }}<a class="dash-text-link" href="{% url 'dashboard' %}">Ver dashboard completo</a></section>
+  {% endif %}
+</div>

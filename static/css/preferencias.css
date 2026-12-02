@@ -1,0 +1,44 @@
+/* Loaded after theme.css. User-selected dark theme; automatic mode resolves in JS. */
+body.enterprise-app[data-theme="oscuro"] {
+  color-scheme: dark;
+  --primary: #e6edf3; --primary-dark: #f3f6fa; --primary-soft: #253240;
+  --accent: #fbbf24; --accent-soft: #382d18; --accent-alt: #6ee7b7;
+  --background: #111820; --surface: #1b2631; --surface-alt: #202e3b; --surface-muted: #2a3846;
+  --border: #374755; --text: #e6edf3; --text-soft: #c2ced8; --text-muted: #a9bac8;
+  --success: #6ee7b7; --danger: #fca5a5; --warning: #fcd34d;
+  --brand-paper: #111820; --brand-line: #374755; --brand-muted: #a9bac8;
+  --shadow: 0 8px 24px #00000018; --shadow-soft: 0 3px 12px #00000012;
+  background: var(--background); color: var(--text);
+}
+body.enterprise-app[data-theme="oscuro"] :is(.app-topbar, .app-dropdown-panel, .app-search-results, .app-settings, .ui-panel, .ui-kpi, .dash-panel, .dash-kpi, .content-card, .form-card, .confirm-box, .project-card, .operations-chart, .operations-timeline, .legal-document, .assistant-context, .intelligence-assistant, .dash-intelligence, .search-filters-panel, .project-toolbar, .table-wrap, .project-table-wrap, .expense-table-wrap) { background: var(--surface); color: var(--text); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] :is(.app-account-copy strong, .app-breadcrumb > strong, .module-toolbar h2, .ui-page-heading h1, .ui-kpi > strong, .ui-empty-state strong, .dash-kpi-value, .dash-panel-heading h2, .dash-table td strong, .dash-attendance-stats strong, .dash-details summary strong, .project-card h3, .chat-welcome h3, .intelligence-heading h1) { color: var(--text); }
+body.enterprise-app[data-theme="oscuro"] :is(.app-account-copy small, .app-breadcrumb, .module-eyebrow, .project-reference, .ui-page-heading p:not(.eyebrow), .ui-kpi > span, .ui-kpi > small, .project-location, .project-description, .project-dates dt, .project-progress small, .table-pagination, .table-no-results, .ui-empty-state, .dash-kpi-top, .dash-kpi p, .dash-kpi-link, .dash-panel-foot, .dash-panel-foot small, .dash-section-heading p, .dash-details summary small, .dash-table td small, .dash-empty, .dash-footer, .dash-inventory-list span, .dash-inventory-list small) { color: var(--text-muted); }
+body.enterprise-app[data-theme="oscuro"] :is(.module-toolbar, .app-footer, .dash-panel-heading, .dash-panel-foot, .dash-details, .project-dates, .project-progress) { border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] :is(.app-global-search, .app-global-search:focus-within, .table-no-results, .dash-chart-fallback, .worker-cell .avatar, .dash-person-avatar, .dash-count, .chat-input, .chat-welcome, .chat-suggestions button) { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] :is(input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]), select, textarea) { background-color: var(--surface); color: var(--text); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] :is(input, textarea)::placeholder { color: #93a8b9; }
+body.enterprise-app[data-theme="oscuro"] :is(.app-global-search input, .chat-input input) { background: transparent; }
+body.enterprise-app[data-theme="oscuro"] :is(.app-search-results > a, .app-search-results > button, .app-dropdown-panel a, .app-dropdown-panel button) { color: var(--text); }
+body.enterprise-app[data-theme="oscuro"] :is(.app-search-results > a:hover, .app-search-results > button:hover, .app-dropdown-panel a:hover, .app-dropdown-panel button:hover, .dash-details summary:hover, .chat-suggestions button:hover) { background: var(--surface-muted); }
+body.enterprise-app[data-theme="oscuro"] :is(.secondary-button, .ghost-button, .ui-button-secondary, .dash-button-secondary, .clear-filters, .table-page-button) { background: var(--surface); color: var(--text); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] :is(.secondary-button:hover, .ghost-button:hover, .ui-button-secondary:hover, .dash-button-secondary:hover, .clear-filters:hover) { background: var(--surface-muted); color: var(--text); }
+body.enterprise-app[data-theme="oscuro"] .app-icon-button { color: var(--text-muted); }
+body.enterprise-app[data-theme="oscuro"] .app-icon-button:hover { color: var(--accent); background: var(--accent-soft); }
+body.enterprise-app[data-theme="oscuro"] :is(th, .dash-table th) { background: var(--surface-alt); color: var(--text-muted); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] td { color: var(--text); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] tbody tr:hover { background: var(--surface-alt); }
+body.enterprise-app[data-theme="oscuro"] :is(.ui-inline-link, .dash-text-link, .dash-text-blue, .settings-back:hover) { color: var(--accent); }
+body.enterprise-app[data-theme="oscuro"] :is(.settings-category-icon, .settings-heading-icon, .settings-preview-note, .settings-unread-label, .app-settings-icon, .dash-ai-icon, .dash-ai-badge, .dash-details-icon, .assistant-context-icon, .intelligence-spark, .intelligence-alert-icon, .project-card-icon, .operations-material-icon, .chat-ia .chat-welcome-mark, .chat-ia .chat-suggestion-icon) { color: var(--accent); background: var(--accent-soft); border-color: #695021; }
+body.enterprise-app[data-theme="oscuro"] .settings-switch-track { border-color: #627485; background: #627485; }
+body.enterprise-app[data-theme="oscuro"] .settings-switch input:checked + .settings-switch-track { border-color: #d58a08; background: #d58a08; }
+body.enterprise-app[data-theme="oscuro"] .settings-message--success { color: #a7f3d0; background: #143a2f; border-color: #2b6552; }
+body.enterprise-app[data-theme="oscuro"] .settings-message--error { color: #fecaca; background: #402426; border-color: #714047; }
+body.enterprise-app[data-theme="oscuro"] .settings-message--warning { color: #fde68a; background: #3b301c; border-color: #6a552e; }
+body.enterprise-app[data-theme="oscuro"] :is(.errorlist, .settings-field-error, .settings-form-errors) { color: var(--danger); }
+body.enterprise-app[data-theme="oscuro"] :is(input, select, textarea)[aria-invalid="true"] { background-color: #402426; border-color: var(--danger); }
+body.enterprise-app[data-theme="oscuro"] .dashboard-view { --dash-ink: #e6edf3; --dash-muted: #a9bac8; --dash-line: #374755; --dash-blue: #fbbf24; }
+body.enterprise-app[data-theme="oscuro"] :is(.chat-ia, .chat-messages, .chat-body, .assistant-page) { background: var(--surface); color: var(--text); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] .chat-message-assistant .chat-bubble { background: var(--surface-alt); color: var(--text); border-color: var(--border); }
+body.enterprise-app[data-theme="oscuro"] .chat-ia :is(.chat-welcome > p, .chat-suggestions small, .chat-composer-note) { color: var(--text-muted); }
+body.enterprise-app[data-theme="oscuro"] :focus-visible { outline-color: #fbbf24; }
+@media print { body.enterprise-app[data-theme="oscuro"] { color-scheme: light; --background: #fff; --surface: #fff; --surface-alt: #f4f5f7; --surface-muted: #edf0f2; --border: #dce1e5; --text: #17212b; --text-soft: #526170; --text-muted: #526170; --accent: #92400e; --accent-soft: #fff4d6; } }

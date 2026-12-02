@@ -1,0 +1,14 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}{{ titulo }} | IIC INGENIEROS{% endblock %}
+{% block page_title %}Control de obra{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/gastos.css' %}">{% endblock %}
+{% block content %}
+<main class="gastos-shell gastos-form-shell"><section class="gastos-panel" data-modal-content data-modal-size="medium">
+<header class="gastos-header"><div><p class="eyebrow">CONTROL DE OBRA{% if proyecto %} · {{ proyecto.nombre }}{% endif %}</p><h1>{{ titulo }}</h1></div></header>
+<form method="post" class="expense-form">{% csrf_token %}
+{% if form.errors %}<div class="evidence-form-errors" role="alert">Revisa los campos indicados. {{ form.non_field_errors }}</div>{% endif %}
+<div class="form-grid">{% for field in form %}<div class="form-field{% if field.name == 'descripcion' or field.name == 'comentario' or field.name == 'evidencias' %} form-full{% endif %}"><label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>{{ field }}{% if field.help_text %}<small>{{ field.help_text }}</small>{% endif %}{{ field.errors }}</div>{% endfor %}</div>
+<div class="form-actions">{% if proyecto %}<a href="{% url 'detalle_proyecto' proyecto.pk %}?pestana=incidencias">Cancelar</a>{% else %}<a href="{% url volver %}">Cancelar</a>{% endif %}<button type="submit" class="expense-primary-button">Guardar</button></div>
+</form></section></main>
+{% endblock %}

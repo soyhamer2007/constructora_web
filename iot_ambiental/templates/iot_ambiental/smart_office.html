@@ -1,0 +1,22 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}IIC Smart Office{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/smart_office.css' %}?v=20261116-live">{% endblock %}
+{% block module_header %}{% endblock %}
+{% block content %}
+<main class="office" id="smart-office" data-url="{% url 'iot_ambiental:smart_office_datos' %}">
+  <header class="office-hero"><div><span class="office-eyebrow">IIC · MONITOREO AMBIENTAL</span><h1>Smart Office</h1><p>{{ oficina.nombre }} · Seguimiento de condiciones y actividad</p></div><div class="office-hero-status"><span class="office-dot" id="office-mqtt-dot"></span> <span id="office-mqtt">MQTT: conexión no verificada</span><small id="office-mqtt-help">Consultando la conexión y las lecturas.</small></div></header>
+  <div class="office-summary"><div><strong>Estado de los sensores</strong><p>Última lectura recibida por cada dispositivo</p></div><span id="office-refresh" role="status">Consultando mediciones…</span></div>
+  <section class="office-grid" aria-label="Últimas mediciones">
+    {% for sensor in sensores %}<article class="office-card office-{{ sensor.clave }}" data-sensor="{{ sensor.clave }}">
+      <div class="office-card-top"><span>{{ sensor.nombre }}</span><span class="office-sensor-icon" aria-hidden="true">{% if sensor.clave == 'temperatura' %}<i class="bi bi-thermometer-half"></i>{% elif sensor.clave == 'humedad' %}<i class="bi bi-droplet"></i>{% elif sensor.clave == 'iluminacion' %}<i class="bi bi-brightness-high"></i>{% else %}<i class="bi bi-person-walking"></i>{% endif %}</span></div>
+      <div class="office-value" data-value>—</div><div class="office-origin" data-origin>Sin lecturas</div><div class="office-reading-status" data-reading-status>Sin lectura registrada</div><div class="office-meta" data-capture>Captura: no verificada</div><div class="office-meta" data-date>Recepción: —</div><div class="office-meta" data-age>Antigüedad de recepción: —</div><div class="office-meta" data-connection>Conexión MQTT: no verificada</div>
+    </article>{% endfor %}
+  </section>
+  <section class="office-history"><div class="office-section-head"><div><span class="office-eyebrow">DATOS HISTÓRICOS</span><h2>Evolución de las lecturas</h2><p>Fecha y hora de recepción · Datos simulados</p></div><label>Período <select id="office-period"><option value="todo">Todo el historial</option><option value="24h">Últimas 24 horas</option><option value="7d">Últimos 7 días</option><option value="30d">Últimos 30 días</option></select></label></div>
+    <div class="office-charts">{% for sensor in sensores %}<article class="office-chart office-{{ sensor.clave }}" data-chart="{{ sensor.clave }}"><div class="office-chart-heading"><div><h3>{{ sensor.nombre }}</h3><p>Lecturas registradas</p></div><span>{{ sensor.unidad }}</span></div><div class="office-canvas"><canvas aria-label="Historial de {{ sensor.nombre }}" role="img"></canvas><p data-empty>Sin lecturas para este período.</p></div><div class="office-pages"><button type="button" data-prev>Más recientes</button><span data-page>Página 1</span><button type="button" data-next>Más antiguas</button></div></article>{% endfor %}</div>
+  </section>
+  <section class="office-alerts"><div><span class="office-eyebrow">SUPERVISIÓN</span><h2>Alertas ambientales</h2><p>Alertas registradas para esta oficina.</p></div><ul id="office-alerts"><li>Consultando alertas…</li></ul></section>
+</main>
+{% endblock %}
+{% block extra_js %}<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script src="{% static 'js/smart_office.js' %}?v=20261117-live" defer></script>{% endblock %}

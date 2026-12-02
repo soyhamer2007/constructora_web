@@ -1,0 +1,72 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Registrar asistencia{% endblock %}
+{% block page_title %}Asistencias y control QR{% endblock %}
+{% block body_class %}trabajadores-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">
+{% endblock %}
+{% block content %}
+<main class="page-shell">
+            <section class="form-card ui-panel" data-modal-content data-modal-size="standard">
+                    <div class="section-header ui-page-heading">
+                        <div>
+                            <h1>Registrar asistencia</h1>
+                            <p>Registra la entrada o salida de un trabajador.</p>
+                        </div>
+                        <a href="{% url 'lista_asistencias' %}" class="secondary-button">Volver</a>
+                    </div>
+
+            <form method="post">
+                {% csrf_token %}
+                        <div class="form-section">
+                            <div class="form-grid">
+                                <div class="field">
+                                    <label for="trabajador">Trabajador</label>
+                                    <select id="trabajador" name="trabajador" required>
+                                        <option value="">Seleccionar trabajador</option>
+                                        {% for trabajador in trabajadores %}
+                                            <option value="{{ trabajador.id }}">
+                                                {{ trabajador.nombres }} {{ trabajador.apellidos }} - DNI {{ trabajador.dni }}
+                                            </option>
+                                        {% empty %}
+                                            <option value="" disabled>No hay trabajadores activos</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="proyecto">Proyecto</label>
+                                    <select id="proyecto" name="proyecto" required>
+                                        <option value="">Seleccionar proyecto</option>
+                                        {% for proyecto in proyectos %}
+                                            <option value="{{ proyecto.id }}">
+                                                {{ proyecto.id }} - {{ proyecto.nombre }}
+                                            </option>
+                                        {% empty %}
+                                            <option value="" disabled>No hay proyectos registrados</option>
+                                        {% endfor %}
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="tipo">Tipo de registro</label>
+                                    <select id="tipo" name="tipo" required>
+                                        <option value="entrada">Entrada</option>
+                                        <option value="salida">Salida</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <a href="{% url 'lista_asistencias' %}" class="secondary-button">Cancelar</a>
+                            <button type="submit" class="primary-button">Registrar asistencia</button>
+                        </div>
+            </form>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

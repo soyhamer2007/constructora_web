@@ -1,0 +1,26 @@
+{% extends 'base_app.html' %}
+{% load static %}
+{% block title %}Auditoría | IIC INGENIEROS{% endblock %}
+{% block page_title %}Auditoría{% endblock %}
+{% block body_class %}configuracion-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/configuracion.css' %}">{% endblock %}
+{% block module_header %}{% endblock %}
+{% block content %}
+<div class="settings-container">
+    <a class="settings-back" href="{% url 'configuracion:inicio' %}"><i class="bi bi-arrow-left" aria-hidden="true"></i>Centro de configuración</a>
+    <header class="settings-heading"><span class="settings-heading-icon"><i class="bi bi-clock-history" aria-hidden="true"></i></span><div><span class="settings-eyebrow">TRAZABILIDAD DEL SISTEMA</span><h1>Registro de auditoría</h1><p>Consulta los accesos y cambios registrados para dar seguimiento a la actividad de tu empresa.</p></div></header>
+    {% include 'configuracion/_mensajes.html' %}
+    <section class="settings-panel settings-panel--flush" aria-label="Actividad registrada">
+        {% if page_obj %}
+        <div class="settings-audit-wrap" role="region" aria-label="Tabla de auditoría" tabindex="0">
+            <table class="settings-audit-table" data-table-external="server">
+                <thead><tr><th scope="col">Fecha y hora</th><th scope="col">Usuario</th><th scope="col">Acción</th><th scope="col">Recurso</th><th scope="col">Detalle</th></tr></thead>
+                <tbody>{% for evento in page_obj %}<tr><td><time datetime="{{ evento.creado_en|date:'c' }}">{{ evento.creado_en|date:'d/m/Y' }}<small>{{ evento.creado_en|date:'H:i:s' }}</small></time></td><td>{{ evento.usuario.get_full_name|default:evento.usuario|default:'Sistema' }}</td><td><span class="settings-event-label">{{ evento.get_accion_display|default:evento.accion }}</span></td><td>{{ evento.recurso|default:'—' }}</td><td class="settings-audit-detail">{{ evento.detalle|default:'Sin detalle adicional' }}</td></tr>{% endfor %}</tbody>
+            </table>
+        </div>
+        {% else %}<div class="settings-empty"><span><i class="bi bi-clock-history" aria-hidden="true"></i></span><h2>Aún no hay actividad registrada</h2><p>Los eventos de auditoría aparecerán aquí a medida que se utilice el sistema.</p></div>{% endif %}
+    </section>
+    {% include 'configuracion/_paginacion.html' %}
+    <p class="settings-footnote"><i class="bi bi-shield-check" aria-hidden="true"></i>Registro de consulta para administradores. Los eventos anteriores se conservan.</p>
+</div>
+{% endblock %}

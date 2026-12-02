@@ -1,0 +1,195 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Escanear QR | IIC. INGENIEROS{% endblock %}
+{% block page_title %}Asistencias y control QR{% endblock %}
+{% block body_class %}trabajadores-page operations-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">
+<link rel="stylesheet" href="{% static 'css/operaciones.css' %}">
+<style>
+    .qr-card {
+        max-width: 700px;
+        margin: 0 auto;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 22px;
+        box-shadow: var(--shadow-soft);
+        padding: 28px;
+    }
+
+    .qr-header {
+        text-align: center;
+        margin-bottom: 24px;
+    }
+
+    .qr-header h1 {
+        margin: 0;
+        color: var(--primary);
+        font-size: 2rem;
+    }
+
+    .qr-header p {
+        margin-top: 8px;
+        color: var(--text-muted);
+    }
+
+    .scanner-container {
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    #reader {
+        width: 100%;
+        border: 2px solid var(--border);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #f8fafc;
+    }
+
+    .qr-status {
+        margin-top: 20px;
+        padding: 14px;
+        border-radius: 12px;
+        background: #f8fafc;
+        color: var(--text-muted);
+        text-align: center;
+        font-weight: 600;
+    }
+
+    .qr-actions {
+        display: flex;
+        justify-content: center;
+        margin-top: 20px;
+    }
+
+    .worker-result {
+        display: none;
+        margin-top: 24px;
+        padding: 20px;
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        background: #f8fafc;
+    }
+
+    .worker-result h2 {
+        margin-top: 0;
+        color: var(--primary);
+    }
+
+    .worker-info {
+        display: grid;
+        gap: 8px;
+        margin-top: 12px;
+    }
+
+    .worker-info strong {
+        color: var(--primary);
+    }
+
+    @media (max-width: 768px) {
+        .qr-card {
+            padding: 18px;
+        }
+
+        .qr-header h1 {
+            font-size: 1.6rem;
+        }
+    }
+</style>
+{% endblock %}
+{% block final_css %}<link rel="stylesheet" href="{% static 'css/asistencias.css' %}?v=20261116-3">{% endblock %}
+{% block content %}
+<main class="page-shell">
+
+    <section class="qr-card ui-panel" data-qr-attendance data-worker-url="{% url 'buscar_trabajador_qr' %}" data-register-url="{% url 'registrar_asistencia_qr' %}">
+    {% csrf_token %}
+
+        <div class="qr-header">
+
+            <p class="eyebrow"><i class="bi bi-qr-code-scan" aria-hidden="true"></i> Asistencia de oficina y obra</p><h1>Escanear asistencia QR</h1>
+
+            <p>
+                Escanea el QR. El sistema reconoce si el trabajador pertenece a oficina o a obra.
+            </p>
+
+        </div>
+    <div class="operations-scanner-grid">
+    <div>
+    <div id="qr-project-field" hidden style="margin-bottom:20px">
+      <label for="proyecto"><strong>Obra asignada</strong></label>
+      <select id="proyecto" style="width:100%;padding:12px;margin-top:8px;border-radius:10px" disabled><option value="">Selecciona la obra</option></select>
+      <button id="qr-register" class="primary-button" type="button" style="margin-top:12px">Registrar en esta obra</button>
+    </div>
+        <div class="scanner-container">
+
+            <div id="reader"></div>
+
+            <div id="qr-status" class="qr-status" role="status" aria-live="polite">
+                Esperando código QR...
+            </div>
+
+        </div>
+
+
+        <div id="worker-result" class="worker-result" aria-live="polite">
+
+            <h2>Trabajador identificado</h2><p id="worker-area"></p>
+
+            <div class="worker-info">
+
+                <div>
+                    <strong>Nombre:</strong>
+                    <span id="worker-name"></span>
+                </div>
+
+                <div>
+                    <strong>DNI:</strong>
+                    <span id="worker-dni"></span>
+                </div>
+
+                <div>
+                    <strong>Cargo:</strong>
+                    <span id="worker-cargo"></span>
+                </div>
+
+                <div>
+                    <strong>ID:</strong>
+                    <span id="worker-id"></span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="qr-actions" style="gap:12px;flex-wrap:wrap"><button id="qr-next" class="primary-button" type="button" hidden>Escanear siguiente</button>
+
+            <a href="{% url 'lista_asistencias' %}"
+               class="secondary-button">
+                Ver historial de asistencias
+            </a>
+
+        </div>
+    </div>
+    <aside class="operations-scanner-guide" aria-labelledby="qr-guide-title">
+        <h2 id="qr-guide-title">Control de acceso en tres pasos</h2>
+        <ol>
+          <li><strong>Escanea el QR</strong>Identificamos al trabajador y su tipo de personal.</li>
+          <li><strong>Confirma el lugar</strong>Oficina registra sin proyecto. Para obra, el encargado confirma una asignación vigente.</li>
+          <li><strong>Revisa la marcación</strong>Se registra entrada o salida. Pulsa Escanear siguiente cuando retires el código de la cámara.</li>
+        </ol>
+        <a data-modal-url href="{% url 'registrar_asistencia' %}" class="secondary-button"><i class="bi bi-person-check" aria-hidden="true"></i> Registrar manualmente</a>
+    </aside>
+    </div>
+
+    </section>
+
+</main>
+
+
+<!-- Biblioteca para leer códigos QR -->
+{% endblock %}
+{% block extra_js %}
+<script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="{% static 'js/asistencias_qr.js' %}?v=20261116-1"></script>
+{% endblock %}

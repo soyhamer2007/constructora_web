@@ -1,0 +1,82 @@
+/* Native Django administration, with the same IIC construction identity. */
+:root, html[data-theme="light"] {
+  --primary: #354452;
+  --secondary: #17212b;
+  --accent: #fbbf24;
+  --body-fg: #263442;
+  --body-quiet-color: #526170;
+  --body-medium-color: #43515e;
+  --body-loud-color: #17212b;
+  --header-color: #d4dce2;
+  --header-branding-color: #fbbf24;
+  --header-bg: #17212b;
+  --header-link-color: #fff;
+  --breadcrumbs-fg: #c7d0d7;
+  --breadcrumbs-link-fg: #fff;
+  --breadcrumbs-bg: #263442;
+  --link-fg: #92400e;
+  --link-hover-color: #78350f;
+  --link-selected-fg: #92400e;
+  --hairline-color: #e9edf0;
+  --border-color: #dce1e5;
+  --darkened-bg: #f4f5f7;
+  --selected-bg: #edf0f2;
+  --selected-row: #fff4d6;
+  --button-fg: #17212b;
+  --button-bg: #f59e0b;
+  --button-hover-bg: #fbbf24;
+  --default-button-bg: #f59e0b;
+  --default-button-hover-bg: #fbbf24;
+  --object-tools-fg: #17212b;
+  --object-tools-bg: #f59e0b;
+  --object-tools-hover-bg: #fbbf24;
+  --delete-button-bg: #b91c1c;
+  --delete-button-hover-bg: #991b1b;
+}
+html[data-theme="dark"] {
+  --primary: #354452;
+  --secondary: #17212b;
+  --accent: #fbbf24;
+  --body-bg: #111820;
+  --body-fg: #e5e9ec;
+  --body-quiet-color: #bdc8d0;
+  --body-medium-color: #d4dce2;
+  --body-loud-color: #fff;
+  --header-bg: #17212b;
+  --header-color: #d4dce2;
+  --header-branding-color: #fbbf24;
+  --breadcrumbs-bg: #263442;
+  --breadcrumbs-fg: #c7d0d7;
+  --breadcrumbs-link-fg: #fff;
+  --link-fg: #fbbf24;
+  --link-hover-color: #fde68a;
+  --link-selected-fg: #fbbf24;
+  --hairline-color: #303b46;
+  --border-color: #46535e;
+  --darkened-bg: #17212b;
+  --selected-bg: #263442;
+  --selected-row: #3f321c;
+  --button-fg: #17212b;
+  --button-bg: #f59e0b;
+  --button-hover-bg: #fbbf24;
+  --default-button-bg: #f59e0b;
+  --default-button-hover-bg: #fbbf24;
+  --object-tools-fg: #17212b;
+  --object-tools-bg: #f59e0b;
+  --object-tools-hover-bg: #fbbf24;
+}
+#header { border-bottom: 3px solid #f59e0b; }
+#site-name > a { display: flex; align-items: center; gap: 12px; color: #fff; font-size: 18px; font-weight: 700; letter-spacing: .04em; }
+#site-name small { display: block; margin-top: 4px; color: #c7d0d7; font-size: 11px; font-weight: 400; letter-spacing: .02em; }
+.admin-brand-mark { display: grid; place-items: center; flex-shrink: 0; width: 42px; height: 42px; border-radius: 7px; color: #17212b; background: #fbbf24; font-size: 17px; font-weight: 800; }
+.module { border-radius: 7px; overflow: hidden; }
+.module h2, .module caption { padding-top: 12px; padding-bottom: 12px; }
+.button, input[type="submit"], input[type="button"], .submit-row input { border-radius: 6px; font-weight: 600; }
+.button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline: 3px solid #b45309; outline-offset: 3px; }
+#header :focus-visible, html[data-theme="dark"] :focus-visible { outline-color: #fbbf24; }
+.deletelink, a.deletelink { color: #b91c1c; }
+.submit-row a.deletelink { color: #fff; }
+@media (max-width: 767px) {
+  #site-name > a { font-size: 15px; }
+  #site-name small { font-size: 10px; }
+}

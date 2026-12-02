@@ -1,0 +1,63 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Reportes | IIC INGENIEROS{% endblock %}
+{% block page_title %}Reportes{% endblock %}
+{% block body_class %}reports-page{% endblock %}
+{% block extra_css %}<link rel="stylesheet" href="{% static 'css/reportes.css' %}">{% endblock %}
+{% block content %}
+<div class="reports-workspace">
+    <header class="reports-hero">
+        <div>
+            <span class="reports-eyebrow">INFORMACIÓN PARA DECIDIR</span>
+            <h1>Centro de reportes</h1>
+            <p>Convierte los datos de tus obras en informes claros, listos para presentar, imprimir y compartir.</p>
+        </div>
+        <div class="reports-format" aria-label="Formatos disponibles"><span><i class="bi bi-file-earmark-pdf" aria-hidden="true"></i> PDF</span><span><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> EXCEL</span></div>
+    </header>
+
+    <section class="reports-selection" aria-labelledby="selection-title">
+        <div class="reports-step" aria-hidden="true">01</div>
+        <div class="reports-selection-copy"><h2 id="selection-title">Define el alcance</h2><p>Elige una obra para generar sus informes o exporta los datos generales.</p></div>
+        <form method="get" class="reports-filter">
+            <div><label for="{{ form.proyecto.id_for_label }}">{{ form.proyecto.label }}</label>{{ form.proyecto }}{% if form.proyecto.errors %}<div class="reports-error" role="alert">{{ form.proyecto.errors }}</div>{% endif %}</div>
+            <button type="submit" class="reports-button">Aplicar <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+        </form>
+    </section>
+
+    {% if seleccion_valida %}
+    <div class="reports-scope" role="status"><i class="bi bi-building" aria-hidden="true"></i><div>{% if proyecto %}<strong>{{ proyecto.nombre }}</strong><span>{{ proyecto.ubicacion }} · {{ proyecto.get_estado_display }}</span>{% else %}<strong>Vista general de la empresa</strong><span>Selecciona una obra para habilitar los PDF de proyecto. Las exportaciones Excel incluyen todos los registros autorizados.</span>{% endif %}</div>{% if proyecto %}<a href="{% url 'reportes:inicio' %}">Quitar selección</a>{% endif %}</div>
+    {% endif %}
+
+    {% if reportes_pdf %}
+    <section aria-labelledby="pdf-title">
+        <div class="reports-section-title"><div><span class="reports-eyebrow">DOCUMENTOS EJECUTIVOS</span><h2 id="pdf-title">Informes en PDF</h2></div><span>Formato listo para imprimir</span></div>
+        <div class="reports-grid">
+            {% for reporte in reportes_pdf %}
+            <article class="report-card">
+                <div class="report-card-top"><span class="report-icon"><i class="bi bi-{{ reporte.icono }}" aria-hidden="true"></i></span><span class="report-format-tag">PDF</span></div>
+                <h3>{{ reporte.titulo }}</h3><p>{{ reporte.descripcion }}</p>
+                <div class="report-card-action">
+                    {% if seleccion_valida %}
+                        {% if proyecto or reporte.tipo == 'materiales' %}
+                        <a class="reports-button" href="{% url 'reportes:pdf' reporte.tipo %}{% if proyecto %}?proyecto={{ proyecto.pk|unlocalize }}{% endif %}" aria-label="{% if reporte.tipo == 'general' %}Generar reporte PDF{% else %}Descargar PDF: {{ reporte.titulo }}{% endif %}"><i class="bi bi-download" aria-hidden="true"></i> {% if reporte.tipo == 'general' %}Generar reporte PDF{% else %}Descargar PDF{% endif %}</a>
+                        {% else %}<button class="reports-button" disabled>Selecciona un proyecto</button>{% endif %}
+                    {% else %}<button class="reports-button" disabled>Revisa la selección</button>{% endif %}
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </section>
+    {% endif %}
+
+    <section aria-labelledby="excel-title">
+        <div class="reports-section-title"><div><span class="reports-eyebrow">DATOS PARA TU EQUIPO</span><h2 id="excel-title">Exportaciones Excel</h2></div><span>Tablas con filtros y formato de impresión</span></div>
+        <div class="reports-export-list">
+            {% for exportacion in exportaciones %}
+            <article class="reports-export-row"><span class="report-icon report-icon-excel"><i class="bi bi-{{ exportacion.icono }}" aria-hidden="true"></i></span><div><h3>{{ exportacion.titulo }}</h3><p>{{ exportacion.descripcion }}</p></div>{% if seleccion_valida %}<a class="reports-button reports-button-outline" href="{% url 'reportes:excel' exportacion.tipo %}{% if proyecto %}?proyecto={{ proyecto.pk|unlocalize }}{% endif %}" aria-label="Exportar Excel: {{ exportacion.titulo }}"><i class="bi bi-file-earmark-excel" aria-hidden="true"></i> Exportar Excel</a>{% else %}<button class="reports-button" disabled>Revisa la selección</button>{% endif %}</article>
+            {% endfor %}
+        </div>
+    </section>
+
+    <aside class="reports-notes" aria-label="Criterios de los reportes"><i class="bi bi-info-circle" aria-hidden="true"></i><div><strong>Información actualizada al momento de descargar</strong><p>Los gastos anulados no se incluyen en los totales. El stock corresponde al inventario general; el consumo por obra se obtiene de sus salidas de materiales. El avance es el promedio de las actividades registradas.</p></div></aside>
+</div>
+{% endblock %}

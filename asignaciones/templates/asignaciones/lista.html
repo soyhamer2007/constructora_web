@@ -1,0 +1,215 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Asignaciones a proyectos | IIC. INGENIEROS E.I.R.L.{% endblock %}
+{% block page_title %}Asignaciones a proyectos{% endblock %}
+{% block body_class %}trabajadores-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/trabajadores.css' %}">
+<link rel="stylesheet" href="{% static 'css/asignaciones.css' %}">
+{% endblock %}
+{% block content %}
+<div class="trabajadores-page asignaciones-page"
+      data-list-url="{% url 'asignaciones:lista' %}{% if querystring %}?{{ querystring }}{% endif %}">
+<main class="page-shell">
+        <div class="content-card ui-panel">
+            <header class="section-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-person-workspace" aria-hidden="true"></i> Organización de obra</p>
+                    <h1>Asignaciones a proyectos</h1>
+                    <p>Gestiona el personal de obra y su historial de participación en cada proyecto.</p>
+                </div>
+                <div class="header-actions">
+                    <a href="{% url 'lista_trabajadores' %}" class="secondary-button">
+                        <i class="bi bi-people" aria-hidden="true"></i> Trabajadores
+                    </a>
+                    <a data-modal-url id="nueva-asignacion" href="{% url 'asignaciones:crear' %}{% if querystring %}?{{ querystring }}{% endif %}" class="primary-button">
+                        <i class="bi bi-plus-circle" aria-hidden="true"></i> Nueva asignación
+                    </a>
+                </div>
+            </header>
+
+            {% if messages %}
+                <div class="asignaciones-messages" aria-live="polite">
+                    {% for message in messages %}
+                        <p class="asignaciones-message {{ message.tags }}">{{ message }}</p>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <section class="ui-kpis module-kpis" aria-label="Resumen de las asignaciones de la página">
+                <article class="ui-kpi"><span><i class="bi bi-person-workspace" aria-hidden="true"></i> Asignaciones encontradas</span><strong>{{ page_obj.paginator.count }}</strong><small>Total según los filtros aplicados</small></article>
+                <article class="ui-kpi"><span><i class="bi bi-person-check" aria-hidden="true"></i> Asignaciones activas</span><strong data-assignment-count="active">—</strong><small>En esta página</small></article>
+                <article class="ui-kpi"><span><i class="bi bi-people" aria-hidden="true"></i> Trabajadores asignados</span><strong data-assignment-count="workers">—</strong><small>Personas distintas en esta página</small></article>
+                <article class="ui-kpi"><span><i class="bi bi-buildings" aria-hidden="true"></i> Proyectos con personal</span><strong data-assignment-count="projects">—</strong><small>Proyectos distintos en esta página</small></article>
+            </section>
+
+            <form method="get" action="{% url 'asignaciones:lista' %}" class="asignaciones-filters" aria-label="Filtrar asignaciones">
+                {% for field in filtro_form %}
+                    <div class="field">
+                        <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.errors %}<div class="asignaciones-errors" role="alert">{{ field.errors }}</div>{% endif %}
+                    </div>
+                {% endfor %}
+                <div class="asignaciones-filter-actions">
+                    <button type="submit" class="primary-button"><i class="bi bi-funnel" aria-hidden="true"></i> Filtrar</button>
+                    <a href="{% url 'asignaciones:lista' %}" class="secondary-button">Limpiar</a>
+                </div>
+                {% if filtro_form.non_field_errors %}
+                    <div class="asignaciones-errors" role="alert">{{ filtro_form.non_field_errors }}</div>
+                {% endif %}
+            </form>
+
+            <div class="asignaciones-results"><h2>Personal por proyecto</h2><span>{% if page_obj.paginator.count %}{{ page_obj.start_index }}–{{ page_obj.end_index }} de {{ page_obj.paginator.count }} asignaciones{% else %}Sin asignaciones{% endif %}</span></div>
+
+            {% if asignaciones %}
+                <div class="table-wrap" tabindex="0" role="region" aria-label="Asignaciones de trabajadores a proyectos">
+                    <table data-table-external="server" class="data-table">
+                        <caption class="asignaciones-sr-only">Personal asignado a cada proyecto y su historial de participación</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">DNI</th>
+                                <th scope="col">Trabajador</th>
+                                <th scope="col">Proyecto</th>
+                                <th scope="col">Cargo en obra</th>
+                                <th scope="col">Inicio</th>
+                                <th scope="col">Fin</th>
+                                <th scope="col">Estado</th>
+                                <th scope="col">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for asignacion in asignaciones %}
+                                <tr data-assignment-row data-assignment-state="{{ asignacion.estado }}" data-assignment-worker="{{ asignacion.trabajador_id }}" data-assignment-project="{{ asignacion.proyecto_id }}">
+                                    <td>{{ asignacion.pk }}</td>
+                                    <td>{{ asignacion.trabajador.dni }}</td>
+                                    <td>
+                                        <div class="worker-cell">
+                                            <div class="avatar" aria-hidden="true">{{ asignacion.trabajador.nombres|slice:":1"|upper }}{{ asignacion.trabajador.apellidos|slice:":1"|upper }}</div>
+                                            <strong>{{ asignacion.trabajador.nombres }} {{ asignacion.trabajador.apellidos }}</strong>
+                                        </div>
+                                    </td>
+                                    <td><span class="assignment-project"><i class="bi bi-building" aria-hidden="true"></i><strong>{{ asignacion.proyecto.nombre }}</strong></span></td>
+                                    <td>{{ asignacion.cargo_en_obra }}</td>
+                                    <td class="asignaciones-date">{{ asignacion.fecha_inicio|date:"d/m/Y" }}</td>
+                                    <td class="asignaciones-date">{{ asignacion.fecha_fin|date:"d/m/Y"|default:"—" }}</td>
+                                    <td><span class="badge {% if asignacion.estado == 'activo' %}activo{% else %}finalizado{% endif %}"><i class="bi {% if asignacion.estado == 'activo' %}bi-circle-fill{% else %}bi-check2-circle{% endif %}" aria-hidden="true"></i>{{ asignacion.get_estado_display }}</span></td>
+                                    <td>
+                                        <div class="actions">
+                                            <a data-modal-url href="{% url 'asignaciones:editar' asignacion.pk %}{% if querystring %}?{{ querystring }}{% endif %}"
+                                               class="asignaciones-action edit" aria-label="Editar asignación de {{ asignacion.trabajador }} a {{ asignacion.proyecto }}">
+                                                <i class="bi bi-pencil-square" aria-hidden="true"></i> Editar
+                                            </a>
+                                            {% if asignacion.estado == 'activo' %}
+                                                <a data-modal-url href="{% url 'asignaciones:finalizar' asignacion.pk %}{% if querystring %}?{{ querystring }}{% endif %}"
+                                                   class="asignaciones-action finish" aria-label="Finalizar asignación de {{ asignacion.trabajador }} a {{ asignacion.proyecto }}">
+                                                    <i class="bi bi-check-circle" aria-hidden="true"></i> Finalizar
+                                                </a>
+                                            {% endif %}
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% else %}
+                <div class="empty-state">
+                    <i class="bi bi-person-workspace" aria-hidden="true"></i>
+                    <h2>No se encontraron asignaciones</h2>
+                    <p>Crea una asignación para vincular un trabajador de obra con un proyecto o ajusta los filtros.</p>
+                </div>
+            {% endif %}
+
+            {% if page_obj.has_other_pages %}
+                <nav class="asignaciones-pagination" aria-label="Páginas de asignaciones">
+                    {% if page_obj.has_previous %}
+                        <a class="secondary-button" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Anterior</a>
+                    {% endif %}
+                    <span>Página {{ page_obj.number }} de {{ page_obj.paginator.num_pages }}</span>
+                    {% if page_obj.has_next %}
+                        <a class="secondary-button" href="?{% if querystring %}{{ querystring }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Siguiente</a>
+                    {% endif %}
+                </nav>
+            {% endif %}
+        </div>
+    </main>
+
+    <div id="asignacion-modal" class="modal-overlay{% if modal_abierto == 'asignacion-modal' %} is-open{% endif %}"
+         aria-hidden="{% if modal_abierto == 'asignacion-modal' %}false{% else %}true{% endif %}">
+        <section class="modal-card" data-modal-content data-modal-size="medium" aria-labelledby="asignacion-modal-title" tabindex="-1">
+            <a href="{% url 'asignaciones:lista' %}{% if querystring %}?{{ querystring }}{% endif %}"
+               class="modal-close" data-close-modal aria-label="Cerrar formulario">&times;</a>
+            <div class="modal-header">
+                <p class="eyebrow">Personal de obra</p>
+                <h2 id="asignacion-modal-title">{% if asignacion_edicion %}Editar asignación{% else %}Nueva asignación{% endif %}</h2>
+                <p class="asignaciones-help">Selecciona un trabajador registrado y su cargo para este proyecto.</p>
+            </div>
+            <form method="post" action="{{ form_action }}" class="modal-form">
+                {% csrf_token %}
+                {% for hidden in form.hidden_fields %}{{ hidden }}{% endfor %}
+                {% if form.non_field_errors %}<div class="asignaciones-errors" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+                <div class="modal-form-grid">
+                    {% for field in form.visible_fields %}
+                        <div class="modal-field{% if field.name == 'trabajador' or field.name == 'proyecto' or field.name == 'cargo_en_obra' %} modal-field-full{% endif %}">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span aria-hidden="true">*</span>{% endif %}</label>
+                            {{ field }}
+                            {% if field.help_text %}<small class="asignaciones-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+                            {% if field.errors %}<div class="asignaciones-errors" role="alert">{{ field.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                </div>
+                <p class="asignaciones-help">* Campos obligatorios.</p>
+                <div class="modal-actions">
+                    <a href="{% url 'asignaciones:lista' %}{% if querystring %}?{{ querystring }}{% endif %}" class="secondary-button" data-close-modal>Cancelar</a>
+                    <button type="submit" class="primary-button">Guardar asignación</button>
+                </div>
+            </form>
+        </section>
+    </div>
+
+    {% if asignacion_finalizar %}
+        <div id="finalizar-modal" class="modal-overlay{% if modal_abierto == 'finalizar-modal' %} is-open{% endif %}"
+             aria-hidden="{% if modal_abierto == 'finalizar-modal' %}false{% else %}true{% endif %}">
+            <section class="modal-card modal-card--compact" data-modal-content data-modal-size="small" aria-labelledby="finalizar-modal-title" aria-describedby="finalizar-modal-description" tabindex="-1">
+                <a href="{% url 'asignaciones:lista' %}{% if querystring %}?{{ querystring }}{% endif %}"
+                   class="modal-close" data-close-modal aria-label="Cerrar confirmación">&times;</a>
+                <div class="modal-header">
+                    <p class="eyebrow">Historial de participación</p>
+                    <h2 id="finalizar-modal-title">Finalizar asignación</h2>
+                </div>
+                <div class="confirm-details">
+                    <span>Trabajador</span>
+                    <strong>{{ asignacion_finalizar.trabajador }}</strong>
+                    <span>Proyecto</span>
+                    <strong>{{ asignacion_finalizar.proyecto.nombre }}</strong>
+                    <span>Cargo en obra</span>
+                    <strong>{{ asignacion_finalizar.cargo_en_obra }}</strong>
+                </div>
+                <p id="finalizar-modal-description" class="asignaciones-help">La asignación quedará registrada como finalizada en el historial del proyecto.</p>
+                <form method="post" action="{% url 'asignaciones:finalizar' asignacion_finalizar.pk %}{% if querystring %}?{{ querystring }}{% endif %}" class="modal-form">
+                    {% csrf_token %}
+                    {% for hidden in finalizar_form.hidden_fields %}{{ hidden }}{% endfor %}
+                    {% if finalizar_form.non_field_errors %}<div class="asignaciones-errors" role="alert">{{ finalizar_form.non_field_errors }}</div>{% endif %}
+                    {% for field in finalizar_form.visible_fields %}
+                        <div class="modal-field">
+                            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                            {{ field }}
+                            {% if field.help_text %}<small class="asignaciones-help" id="{{ field.auto_id }}_helptext">{{ field.help_text }}</small>{% endif %}
+                            {% if field.errors %}<div class="asignaciones-errors" role="alert">{{ field.errors }}</div>{% endif %}
+                        </div>
+                    {% endfor %}
+                    <div class="modal-actions">
+                        <a href="{% url 'asignaciones:lista' %}{% if querystring %}?{{ querystring }}{% endif %}" class="secondary-button" data-close-modal>Cancelar</a>
+                        <button type="submit" class="primary-button">Finalizar asignación</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/asignaciones.js' %}" defer></script>
+{% endblock %}

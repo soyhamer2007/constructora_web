@@ -1,0 +1,33 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}{% if gasto %}Editar{% else %}Nuevo{% endif %} gasto{% endblock %}
+{% block page_title %}Gastos de obra{% endblock %}
+{% block body_class %}gastos-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell gastos-form-shell">
+        <section class="gastos-panel gastos-form-panel" data-modal-content data-modal-size="medium">
+            <header class="gastos-header ui-page-heading"><div><p class="eyebrow"><i class="bi bi-wallet2"></i> Control financiero</p><h1>{% if gasto %}Editar gasto{% else %}Nuevo gasto{% endif %}</h1><p>Completa la información del movimiento.</p></div></header>
+            <form method="post" class="expense-form">
+                {% csrf_token %}
+                <div class="form-grid">
+                    <label>Proyecto<select name="proyecto" required><option value="">Selecciona un proyecto</option>{% for proyecto in proyectos %}<option value="{{ proyecto.id }}" {% if gasto.proyecto_id == proyecto.id %}selected{% endif %}>{{ proyecto.nombre }}</option>{% endfor %}</select></label>
+                    <label>Categoría<select name="categoria" required>{% for value, label in categorias %}<option value="{{ value }}" {% if gasto.categoria == value %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+                    <label class="form-full">Descripción<input type="text" name="descripcion" value="{{ gasto.descripcion|default:'' }}" required maxlength="255"></label>
+                    <label>Monto<input type="number" name="monto" value="{{ gasto.monto|default:'' }}" min="0.01" step="0.01" required></label>
+                    <label>Fecha<input type="date" name="fecha" value="{{ gasto.fecha|date:'Y-m-d'|default:'' }}" required></label>
+                    <label>Estado<select name="estado" required>{% for value, label in estados %}<option value="{{ value }}" {% if gasto.estado == value or not gasto and value == 'registrado' %}selected{% endif %}>{{ label }}</option>{% endfor %}</select></label>
+                    <label>Proveedor<input type="text" name="proveedor" value="{{ gasto.proveedor|default:'' }}" maxlength="150"></label>
+                    <label>Comprobante<input type="text" name="comprobante" value="{{ gasto.comprobante|default:'' }}" maxlength="100"></label>
+                    <label class="form-full">Observaciones<textarea name="observaciones" rows="4">{{ gasto.observaciones|default:'' }}</textarea></label>
+                </div>
+                <div class="form-actions"><a href="{% url 'lista_gastos' %}">Cancelar</a><button type="submit"><i class="bi bi-check2"></i> Guardar gasto</button></div>
+            </form>
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+
+{% endblock %}

@@ -1,0 +1,222 @@
+/* Consistent, compact spacing for the operational modules. */
+@media screen {
+  body.enterprise-app {
+    --workspace-gap: 12px;
+    --workspace-padding: 18px;
+    --workspace-radius: 10px;
+  }
+  body.enterprise-app .app-content { padding: 20px 24px 28px; }
+  body.enterprise-app .app-topbar { min-height: 64px; padding-inline: 24px; }
+  body.enterprise-app .app-global-search { height: 36px; }
+  body.enterprise-app .app-footer { margin-inline: 24px; padding-block: 14px; }
+  body.enterprise-app .module-toolbar { gap: 14px; margin: 0 0 18px; padding-bottom: 13px; }
+  body.enterprise-app .module-toolbar h2 { font-size: 15px; }
+  body.enterprise-app :is(.section-header, .proyectos-header, .gastos-header) { gap: 14px; margin-bottom: 18px; padding-bottom: 16px; }
+  body.enterprise-app :is(.ui-page-heading, .section-header, .proyectos-header, .gastos-header) h1 { font-size: clamp(21px, 1.8vw, 26px); line-height: 1.25; }
+  body.enterprise-app :is(.section-header, .proyectos-header, .gastos-header) p:not(.eyebrow) { margin-top: 6px; font-size: 12px; }
+  body.enterprise-app :is(.section-header, .proyectos-header, .gastos-header) > div { min-width: 0; }
+  body.enterprise-app :is(.section-header, .proyectos-header, .gastos-header) h1 { overflow-wrap: anywhere; }
+
+  /* Panels and grids share one spacing scale. */
+  body.enterprise-app .app-content :is(.content-card, .form-card, .gastos-panel, .ui-panel, .operations-chart, .operations-timeline, .report-card, .office-card, .office-chart, .office-alerts, .settings-panel) {
+    min-width: 0; padding: var(--workspace-padding); border-color: var(--border);
+    border-radius: var(--workspace-radius); background: var(--surface); box-shadow: var(--shadow-soft);
+  }
+  body.enterprise-app :is(.ui-kpis, .module-kpis, .project-summary, .dashboard-executive .dash-kpis) {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+    gap: var(--workspace-gap); margin-bottom: 20px;
+  }
+  body.enterprise-app :is(.ui-kpi, .dashboard-executive .dash-kpi):nth-child(n) {
+    min-width: 0; min-height: 110px; padding: 14px 16px;
+    border: 1px solid var(--border); border-radius: var(--workspace-radius);
+    background: var(--surface); box-shadow: var(--shadow-soft);
+  }
+  body.enterprise-app .ui-kpi { gap: 4px; justify-content: flex-start; }
+  body.enterprise-app .ui-kpi > span { font-size: 11px; line-height: 1.5; }
+  body.enterprise-app .ui-kpi > small { font-size: 11px; line-height: 1.45; }
+  body.enterprise-app :is(.ui-kpi > strong, .dash-kpi-value, .office-value, .dash-finance-values strong) {
+    display: block; min-width: 0; max-width: 100%; margin-block: 4px;
+    font-size: 24px; line-height: 1.25; letter-spacing: -.025em;
+    font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+  }
+  body.enterprise-app #app-content [data-fit-value] {
+    font-size: var(--fitted-font-size, 24px); white-space: nowrap;
+    overflow: visible; text-overflow: clip;
+  }
+  body.enterprise-app #app-content [data-fit-value].metric-wrap { white-space: normal; overflow-wrap: anywhere; }
+  body.enterprise-app #app-content [data-fit-value] > small { font-size: .65em; letter-spacing: 0; }
+  body.enterprise-app .dash-kpi-money small { margin-right: 5px; }
+  body.enterprise-app .dash-kpi-money { min-height: 0; }
+  body.enterprise-app .dashboard-executive .dash-kpi-top { font-size: 11px; }
+  body.enterprise-app .dashboard-executive .dash-kpi-top > i { width: 28px; height: 28px; flex-basis: 28px; border-radius: 8px; font-size: 13px; }
+  body.enterprise-app .dashboard-executive .dash-kpi p { margin-top: 5px; line-height: 1.5; }
+  body.enterprise-app :is(.project-grid, .reports-grid, .settings-categories, .office-grid, .office-charts, .operations-chart-grid, .evidence-grid) { gap: var(--workspace-gap); }
+  body.enterprise-app :is(.project-grid, .settings-categories) { grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); }
+  body.enterprise-app :is(.reports-grid, .office-grid) { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
+  body.enterprise-app .office-charts { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+  body.enterprise-app .operations-chart-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body.enterprise-app :is(.office, .reports-workspace, .settings-container) { max-width: 100%; }
+
+  /* Controls stay readable while taking less vertical space. */
+  body.enterprise-app :is(.primary-button, .secondary-button, .ghost-button, .project-primary-button, .gasto-primary-button, .expense-primary-button, .danger-button, .ui-button, .reports-button, .settings-button, .evidence-button) {
+    min-height: 36px; gap: 7px; padding: 8px 12px; border-radius: 7px;
+    font-size: 12px; line-height: 1.4;
+  }
+  body.enterprise-app :is(.header-actions, .actions, .project-actions, .expense-actions) { gap: 6px; }
+  body.enterprise-app :is(.action-btn, .project-action, .expense-actions a) { width: 32px; height: 32px; border-radius: 7px; }
+  body.enterprise-app :is(.project-toolbar, .search-filters-panel, .table-toolbar) { gap: 10px; margin-bottom: 14px; }
+  body.enterprise-app .project-toolbar { padding: 14px; border-radius: var(--workspace-radius); }
+  body.enterprise-app :is(.table-toolbar, .search-filters-panel) > * { min-width: 0; }
+  body.enterprise-app :is(.table-toolbar, .search-filters-panel, .project-toolbar) select { max-width: 100%; min-height: 36px; padding-block: 7px; font-size: 12px; }
+  body.enterprise-app :is(.project-search, .search-panel, .table-search) { min-height: 36px; }
+  body.enterprise-app :is(.project-search, .search-panel, .table-search) input { min-width: 0; padding-block: 8px; font-size: 12px; }
+  body.enterprise-app :is(.form-grid, .modal-form-grid, .trabajador-grid, .settings-fields) { gap: 14px 16px; }
+  body.enterprise-app :is(.field, .form-field, .modal-field, .form-grid > label) { gap: 6px; }
+  body.enterprise-app .app-content :is(.field, .form-field, .modal-field, .form-grid, .settings-field) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea) {
+    min-width: 0; min-height: 38px; padding: 8px 10px; border-radius: 7px; font-size: 13px;
+  }
+  body.enterprise-app .app-content :is(.field, .form-field, .modal-field, .settings-field) textarea { min-height: 76px; }
+  body.enterprise-app .expense-form { padding: 0; }
+  body.enterprise-app .form-actions { margin-top: 18px; padding-top: 14px; gap: 8px; }
+
+  /* Tables keep complete values; wide records scroll inside their table. */
+  body.enterprise-app :is(.table-wrap, .table-responsive, .project-table-wrap, .expense-table-wrap, .settings-table-wrap, .dash-table-wrap) {
+    min-width: 0; max-width: 100%; overflow-x: auto; border-radius: 9px; scrollbar-width: thin;
+  }
+  body.enterprise-app .app-content :is(th, td) { padding: 10px 12px; line-height: 1.45; vertical-align: middle; }
+  body.enterprise-app .app-content th { font-size: 10px; letter-spacing: .04em; }
+  body.enterprise-app .app-content td { max-width: 340px; font-size: 12px; overflow-wrap: anywhere; }
+  body.enterprise-app.table-compact .app-content :is(th, td) { padding-block: 7px; }
+  body.enterprise-app .app-content :is(.expense-amount, .project-date, .project-id, .settings-table .numeric) {
+    white-space: nowrap; font-variant-numeric: tabular-nums; overflow-wrap: normal;
+  }
+  body.enterprise-app .expense-amount { color: var(--text) !important; }
+  body.enterprise-app .worker-cell .avatar { width: 30px; height: 30px; border-radius: 7px; }
+  body.enterprise-app :is(.table-pagination, .settings-pagination) { gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 11px; }
+  body.enterprise-app :is(.badge, .project-badge, .expense-badge, .worker-type) { padding: 4px 7px; font-size: 10px; }
+
+  /* Dashboard and operational summaries. */
+  body.enterprise-app.dashboard-page .dashboard-executive .dash-heading { min-height: 0; padding: 25px 28px; border-radius: 13px; box-shadow: var(--shadow-soft); }
+  body.enterprise-app.dashboard-page .dashboard-executive .dash-heading h1 { font-size: clamp(26px, 2.2vw, 32px); }
+  body.enterprise-app.dashboard-page .dashboard-executive .dash-eyebrow { margin-bottom: 10px; }
+  body.enterprise-app .dashboard-executive .dash-heading-meta { margin-top: 14px; }
+  body.enterprise-app .dashboard-executive .dash-section-nav { margin-block: 12px 16px; }
+  body.enterprise-app .dashboard-executive .dash-section { margin-bottom: 22px; }
+  body.enterprise-app .dashboard-executive .dash-section-heading { margin-bottom: 12px; }
+  body.enterprise-app .dashboard-executive .dash-section-heading h2 { font-size: 18px; }
+  body.enterprise-app .dashboard-executive .dash-grid { gap: var(--workspace-gap); margin-bottom: 12px; }
+  body.enterprise-app .dashboard-executive .dash-panel { padding: var(--workspace-padding); border-radius: var(--workspace-radius); }
+  body.enterprise-app .dashboard-executive .dash-panel-heading { margin-bottom: 16px; }
+  body.enterprise-app .dashboard-executive .dash-chart-wrap { height: 230px; }
+  body.enterprise-app .dashboard-executive .dash-chart-compact { height: 220px; }
+  body.enterprise-app .dashboard-executive .dash-panel-foot { margin-top: 14px; padding-top: 10px; }
+  body.enterprise-app .operations-heading { margin: 18px 0 10px; flex-wrap: wrap; gap: 10px; }
+  body.enterprise-app .operations-chart-grid { margin-bottom: 18px; }
+  body.enterprise-app .operations-chart > p { margin-bottom: 16px; }
+  body.enterprise-app .operations-bars { gap: 11px; }
+  body.enterprise-app .operations-bar-label { flex-wrap: wrap; gap: 4px 12px; font-size: 11px; }
+  body.enterprise-app .operations-bar-label > strong { margin-left: auto; max-width: 100%; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+  body.enterprise-app .operations-bar-track { height: 7px; }
+  body.enterprise-app .operations-bar-fill { background: #a47d43; }
+  body.enterprise-app .operations-bar:nth-child(2n) .operations-bar-fill { background: #4d7e78; }
+  body.enterprise-app .operations-bar:nth-child(3n) .operations-bar-fill { background: #6a8090; }
+  body.enterprise-app .operations-timeline { margin-block: 18px; }
+  body.enterprise-app .operations-plan { padding-block: 11px; }
+  body.enterprise-app .operations-sections { margin-bottom: 16px; padding-bottom: 12px; }
+  body.enterprise-app .operations-sections a { min-height: 36px; padding: 8px 11px; }
+
+  /* Projects, reports, settings and environmental monitoring. */
+  body.enterprise-app .project-card { padding: 16px; border-radius: var(--workspace-radius); }
+  body.enterprise-app .project-card-top { margin-bottom: 12px; }
+  body.enterprise-app .project-card-icon { width: 34px; height: 34px; font-size: 17px; }
+  body.enterprise-app .project-card-heading h3 { margin-block: 5px 8px; font-size: 15px; }
+  body.enterprise-app .project-description { margin-block: 12px; font-size: 12px; }
+  body.enterprise-app .project-dates { gap: 10px; margin-bottom: 12px; padding-top: 12px; }
+  body.enterprise-app .project-progress { margin-bottom: 14px; }
+  body.enterprise-app .project-card-actions { gap: 7px; padding-top: 12px; }
+  body.enterprise-app :is(.project-team-link, .project-edit-link, .project-evidence-link) { min-height: 32px; font-size: 11px; }
+  body.enterprise-app .project-results { margin-block: 18px 12px; }
+  body.enterprise-app :is(.reports-hero, .settings-hero, .office-hero) { padding: 22px 26px; gap: 20px; border-radius: 12px; box-shadow: var(--shadow-soft); }
+  body.enterprise-app :is(.reports-hero, .settings-hero, .office-hero) h1 { font-size: clamp(23px, 2.1vw, 29px); }
+  body.enterprise-app :is(.reports-hero, .settings-hero, .office-hero) p { margin-block: 8px 12px; font-size: 12px; line-height: 1.6; }
+  body.enterprise-app .reports-workspace { gap: 20px; }
+  body.enterprise-app .reports-selection { padding: 16px 18px; gap: 14px; }
+  body.enterprise-app .reports-format span { min-width: 58px; padding: 12px; }
+  body.enterprise-app .report-icon { width: 34px; height: 34px; flex-basis: 34px; font-size: 17px; }
+  body.enterprise-app .report-card h3 { font-size: 14px; }
+  body.enterprise-app .report-card p { margin-bottom: 16px; line-height: 1.6; }
+  body.enterprise-app .reports-export-row { padding: 14px 16px; gap: 12px; }
+  body.enterprise-app .settings-hero-symbol { width: 64px; height: 64px; flex-basis: 64px; border-radius: 15px; font-size: 30px; }
+  body.enterprise-app .settings-section-heading { margin-block: 22px 14px; }
+  body.enterprise-app .settings-category { min-height: 178px; padding: 16px; border-radius: var(--workspace-radius); }
+  body.enterprise-app :is(.settings-category-icon, .settings-heading-icon) { width: 34px; height: 34px; font-size: 17px; }
+  body.enterprise-app .settings-category h3 { margin-block: 12px 6px; font-size: 14px; }
+  body.enterprise-app .settings-category p { min-height: 0; margin-bottom: 14px; line-height: 1.55; }
+  body.enterprise-app .settings-quick-links { gap: 12px; margin-top: 18px; }
+  body.enterprise-app .settings-quick-links a { padding: 14px 16px; }
+  body.enterprise-app .settings-heading { gap: 12px; margin-bottom: 18px; }
+  body.enterprise-app .settings-panel { margin-bottom: 16px; }
+  body.enterprise-app .settings-field--switch { min-height: 64px; padding: 10px 12px; }
+  body.enterprise-app .office-value { margin-block: 12px 6px; }
+  body.enterprise-app :is(.office-summary, .office-section-head) { margin-block: 22px 14px; flex-wrap: wrap; }
+  body.enterprise-app .office-history { margin-top: 24px; }
+  body.enterprise-app .office-canvas { height: 210px; margin-top: 16px; }
+  body.enterprise-app .office-chart-heading h3 { font-size: 14px; }
+  body.enterprise-app .office { color: var(--text); }
+  body.enterprise-app :is(.office-card-top, .office-chart-heading, .office-value) { color: var(--text); }
+  body.enterprise-app .evidence-info-grid { gap: 16px; }
+  body.enterprise-app .evidence-gallery-summary { padding-block: 14px; margin-bottom: 16px; }
+  body.enterprise-app .evidence-upload-grid { gap: 20px; }
+  body.enterprise-app :is(.intelligence-layout, .assistant-layout) { gap: 16px; }
+  body.enterprise-app .intelligence-alert { padding-block: 16px; }
+  body.enterprise-app .intelligence-assistant { padding: 20px; }
+
+  /* Modal forms use the same spacing, without nested panel padding. */
+  body.enterprise-app :is(.iic-modal__header, .iic-modal__body) { padding: 16px 18px; }
+  body.enterprise-app .iic-modal__footer { padding: 12px 18px; gap: 8px; }
+  body.enterprise-app .iic-modal .iic-modal__header h2 { font-size: 18px; }
+  body.enterprise-app .iic-modal .iic-modal__body :is(.form-grid, .modal-form-grid, .trabajador-grid, .settings-fields, .evidence-upload-grid) { gap: 12px 14px; }
+  body.enterprise-app .iic-modal .iic-modal__body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select) { min-height: 38px; height: 38px; padding: 8px 10px; }
+  body.enterprise-app .iic-modal .iic-modal__body textarea { min-height: 72px; height: 72px; }
+  body.enterprise-app .iic-modal__footer :is(button, a) { min-height: 36px; padding: 8px 13px; }
+
+  @media (min-width: 1101px) {
+    body.enterprise-app:not(.app-sidebar-compact) { --sidebar-width: 232px; }
+  }
+  @media (max-width: 1100px) {
+    body.enterprise-app .app-content { padding: 18px; }
+    body.enterprise-app .app-topbar { padding-inline: 18px; }
+  }
+  @media (max-width: 760px) {
+    body.enterprise-app { --workspace-padding: 15px; --workspace-gap: 10px; }
+    body.enterprise-app .app-content { padding: 16px 12px 24px; }
+    body.enterprise-app .app-topbar { padding-inline: 12px; }
+    body.enterprise-app .app-footer { margin-inline: 12px; }
+    body.enterprise-app :is(.section-header, .proyectos-header, .gastos-header) { align-items: flex-start; flex-wrap: wrap; }
+    body.enterprise-app :is(.ui-kpis, .module-kpis, .project-summary, .dashboard-executive .dash-kpis) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    body.enterprise-app :is(.ui-kpi, .dashboard-executive .dash-kpi):nth-child(n) { padding: 13px; }
+    body.enterprise-app :is(.office-charts, .operations-chart-grid) { grid-template-columns: minmax(0, 1fr); }
+    body.enterprise-app .dashboard-executive .dash-grid { grid-template-columns: minmax(0, 1fr); }
+    body.enterprise-app :is(.table-toolbar, .search-filters-panel) { flex-wrap: wrap; }
+    body.enterprise-app :is(.table-toolbar, .search-filters-panel) > select { flex: 1 1 140px; width: 100%; }
+    body.enterprise-app .table-search { flex: 1 1 100%; width: 100%; }
+    body.enterprise-app :is(.reports-hero, .settings-hero, .office-hero) { padding: 20px; }
+    body.enterprise-app.dashboard-page .dashboard-executive .dash-heading { padding: 22px; }
+    body.enterprise-app .reports-selection { padding: 15px; }
+    body.enterprise-app .settings-section-heading { align-items: flex-start; flex-wrap: wrap; }
+    body.enterprise-app :is(.primary-button, .secondary-button, .ghost-button, .project-primary-button, .expense-primary-button, .danger-button, .ui-button, .reports-button, .settings-button, .evidence-button, .operations-sections a) { min-height: 42px; }
+    body.enterprise-app :is(.action-btn, .project-action, .expense-actions a, .project-table-actions a) { width: 38px; height: 38px; }
+    body.enterprise-app .app-content :is(.field, .form-field, .modal-field, .form-grid, .settings-field) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea) { min-height: 44px; font-size: 16px; }
+    body.enterprise-app .iic-modal .iic-modal__body :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="file"]), select, textarea) { min-height: 44px; height: auto; font-size: 16px; }
+    body.enterprise-app .iic-modal__footer :is(button, a) { min-height: 44px; }
+  }
+  @media (max-width: 420px) {
+    body.enterprise-app :is(.ui-kpis, .module-kpis, .project-summary, .dashboard-executive .dash-kpis) { grid-template-columns: minmax(0, 1fr); }
+    body.enterprise-app :is(.ui-kpi, .dashboard-executive .dash-kpi):nth-child(n) { min-height: 0; padding: 12px 14px; }
+    body.enterprise-app .ui-kpi { gap: 3px; }
+    body.enterprise-app .module-toolbar { align-items: center; gap: 10px; }
+    body.enterprise-app .module-toolbar .ui-button { padding-inline: 8px; font-size: 10px; }
+    body.enterprise-app :is(.iic-modal__header, .iic-modal__body) { padding: 14px; }
+    body.enterprise-app .iic-modal__footer { padding: 12px 14px; }
+  }
+}

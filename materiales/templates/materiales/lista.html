@@ -1,0 +1,127 @@
+{% extends 'base_app.html' %}
+{% load static l10n %}
+{% block title %}Materiales | Constructora{% endblock %}
+{% block page_title %}Materiales e inventario{% endblock %}
+{% block body_class %}gastos-page operations-page{% endblock %}
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/gastos.css' %}">
+<link rel="stylesheet" href="{% static 'css/operaciones.css' %}">
+{% endblock %}
+{% block content %}
+<main class="gastos-shell">
+        <section class="gastos-panel">
+            <header class="gastos-header ui-page-heading">
+                <div>
+                    <p class="eyebrow"><i class="bi bi-box-seam"></i> Control de materiales</p>
+                    <h1>Materiales</h1>
+                    <p>Administra el inventario, revisa existencias y controla los movimientos de obra.</p>
+                </div>
+                <div class="header-actions">
+                    <a class="expense-primary-button" href="{% url 'nuevo_material' %}" data-modal-url>
+                        <i class="bi bi-plus-lg"></i> Nuevo material
+                    </a>
+                    <a class="expense-primary-button" href="{% url 'nuevo_movimiento_material' %}" data-modal-url>
+                        <i class="bi bi-arrow-repeat"></i> Nuevo movimiento
+                    </a>
+                </div>
+            </header>
+
+<section class="ui-kpis module-kpis" aria-label="Resumen del almacén">
+<article class="ui-kpi"><span><i class="bi bi-boxes" aria-hidden="true"></i> Materiales en inventario</span><strong>{{ materiales|length }}</strong><small>Referencias registradas</small></article>
+<article class="ui-kpi"><span><i class="bi bi-exclamation-triangle" aria-hidden="true"></i> Stock crítico</span><strong id="material-critical">—</strong><small>Stock en mínimo o inferior</small></article>
+<article class="ui-kpi"><span><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Movimientos recientes</span><strong>{{ movimientos|length }}</strong><small>Últimos diez registros disponibles</small></article>
+</section>
+            <nav class="operations-sections" aria-label="Secciones de materiales">
+                <a href="#inventory"><i class="bi bi-box-seam" aria-hidden="true"></i> Inventario completo</a>
+                {% if movimientos %}<a href="#inventory-movements"><i class="bi bi-arrow-left-right" aria-hidden="true"></i> Movimientos</a>{% endif %}
+            </nav>
+            <aside class="operations-notice" id="material-stock-notice" hidden aria-label="Alerta de inventario">
+                <i class="bi bi-exclamation-triangle" aria-hidden="true"></i>
+                <div><strong id="material-stock-notice-title"></strong><p id="material-stock-notice-detail"></p></div>
+                <a data-modal-url href="{% url 'nuevo_movimiento_material' %}">Registrar movimiento <i class="bi bi-arrow-right" aria-hidden="true"></i></a>
+            </aside>
+            <div class="operations-heading" id="inventory"><div><h2>Inventario completo</h2><p>Busca materiales y filtra por disponibilidad y estado.</p></div><span class="operations-count">{{ materiales|length }} referencias</span></div>
+            <div class="expense-table-wrap">
+                {% if materiales %}
+                    <table data-table-tools class="expense-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nombre</th>
+                                <th>Unidad</th>
+                                <th>Stock actual</th>
+                                <th>Stock mínimo</th>
+                                <th>Stock</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for material in materiales %}
+                                <tr data-material-stock="{{ material.stock_actual|unlocalize }}" data-material-min="{{ material.stock_minimo|unlocalize }}" data-material-name="{{ material.nombre }}">
+                                    <td><strong>{{ forloop.counter }}</strong></td>
+                                    <td><div class="operations-material-name"><span class="operations-material-icon"><i class="bi bi-box-seam" aria-hidden="true"></i></span><strong>{{ material.nombre }}</strong></div></td>
+                                    <td>{{ material.unidad_medida }}</td>
+                                    <td>{{ material.stock_actual }}</td>
+                                    <td>{{ material.stock_minimo }}</td>
+                                    <td><span class="expense-badge {% if material.stock_actual <= material.stock_minimo %}retrasado{% else %}pagado{% endif %}">{% if material.stock_actual <= material.stock_minimo %}Stock crítico{% else %}Disponible{% endif %}</span></td>
+                                    <td>{{ material.get_estado_display }}</td>
+                                    <td>
+                                        <div class="expense-actions">
+                                            <a data-modal-url href="{% url 'editar_material' material.id %}" title="Editar material"><i class="bi bi-pencil"></i></a>
+                                            <a data-modal-url href="{% url 'eliminar_material' material.id %}" class="delete" title="Eliminar material"><i class="bi bi-trash3"></i></a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                {% else %}
+                    <div class="expense-empty">
+                        <i class="bi bi-box-seam"></i>
+                        <strong>No existen materiales registrados.</strong>
+                        <span>Comienza agregando el primer material al inventario.</span>
+                    </div>
+                {% endif %}
+            </div>
+
+            {% if movimientos %}
+                <div class="operations-heading" id="inventory-movements"><div><h2>Últimos movimientos</h2><p>Entradas y salidas del almacén · últimos diez registros.</p></div></div>
+                <div class="expense-table-wrap">
+                    <table data-table-tools class="expense-table">
+                        <thead>
+                            <tr>
+                                <th>Material</th>
+                                <th>Tipo</th>
+                                <th>Cantidad</th>
+                                <th>Fecha</th>
+                                <th>Proyecto</th>
+                                <th>Observaciones</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for movimiento in movimientos %}
+                                <tr>
+                                    <td><strong>{{ movimiento.material.nombre }}</strong><small>ID {{ movimiento.material.id }}</small></td>
+                                    <td>{{ movimiento.get_tipo_display }}</td>
+                                    <td>{{ movimiento.cantidad }}</td>
+                                    <td>{{ movimiento.fecha|date:'d/m/Y' }}</td>
+                                    <td>{{ movimiento.proyecto.nombre|default:'Sin proyecto' }}</td>
+                                    <td>{{ movimiento.observaciones|default:'-' }}</td>
+                                </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+{% endblock %}
+{% block extra_js %}
+<script src="{% static 'js/operaciones.js' %}"></script>
+<script>
+(() => {
+document.getElementById('material-critical').textContent = [...document.querySelectorAll('[data-material-stock]')].filter(row => Number(row.dataset.materialStock) <= Number(row.dataset.materialMin)).length;
+})();
+</script>
+{% endblock %}
